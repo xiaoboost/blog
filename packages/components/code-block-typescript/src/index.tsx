@@ -40,6 +40,7 @@ export interface Options {
   platform?: Platform;
   showError?: boolean;
   visible?: boolean;
+  copyable?: boolean;
 }
 
 export function TsCodeBlock({
@@ -48,6 +49,7 @@ export function TsCodeBlock({
   showError = true,
   children = '',
   visible = true,
+  copyable,
   exportAs,
 }: React.PropsWithChildren<Options> = {}) {
   if (typeof children !== 'string') {
@@ -126,7 +128,7 @@ export function TsCodeBlock({
   return (
     <CodeBlockWrapper
       lang={lang}
-      copyText={code}
+      copyable={copyable}
       wrapperClassName={classes.codeBlockLs}
       lineCount={lines.length}
       highlightLines={highlight}

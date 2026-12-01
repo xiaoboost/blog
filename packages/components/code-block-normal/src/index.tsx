@@ -30,8 +30,8 @@ interface CustomLine {
 export interface WrapperProps {
   /** 代码语言 */
   lang?: string;
-  /** 已移除展示辅助标记的完整代码 */
-  copyText?: string;
+  /** 是否显示复制按钮，默认开启 */
+  copyable?: boolean;
   /** 代码共几行 */
   lineCount: number;
   /**
@@ -58,7 +58,7 @@ export function CodeBlockWrapper(props: React.PropsWithChildren<WrapperProps>) {
   const { classes } = styles;
   const {
     lang,
-    copyText,
+    copyable = true,
     lineCount,
     highlightLines = {},
     customLines = {},
@@ -90,12 +90,11 @@ export function CodeBlockWrapper(props: React.PropsWithChildren<WrapperProps>) {
     <pre className={stringifyClass(classes.codeBlockWrapper, props.wrapperClassName)}>
       <span className={classes.codeBlockActions}>
         {lang ? <span className={classes.codeBlockLabel}>{getLangLabel(lang)}</span> : null}
-        {copyText !== undefined
+        {copyable
           ? (
             <button
               type="button"
               className={classes.codeBlockCopy}
-              data-copy-code={copyText}
               data-copy-state="idle"
               aria-label="复制代码"
               title="复制代码"
@@ -124,6 +123,7 @@ export function CodeBlockWrapper(props: React.PropsWithChildren<WrapperProps>) {
 
 export interface CodeBlockProps {
   lang?: string;
+  copyable?: boolean;
 }
 
 function renderCode(code: string, language: string, tabWidth: number) {
@@ -131,7 +131,7 @@ function renderCode(code: string, language: string, tabWidth: number) {
   return addSplitLabel(rendered.value.trim(), tabWidth);
 }
 
-export function CodeBlock({ lang, children }: React.PropsWithChildren<CodeBlockProps>) {
+export function CodeBlock({ lang, copyable, children }: React.PropsWithChildren<CodeBlockProps>) {
   if (typeof children !== 'string') {
     throw new Error('代码块的子元素必须是字符串');
   }
@@ -167,7 +167,7 @@ export function CodeBlock({ lang, children }: React.PropsWithChildren<CodeBlockP
   return (
     <CodeBlockWrapper
       lang={lang}
-      copyText={code}
+      copyable={copyable}
       lineCount={lines.length}
       highlightLines={highlight}
     >

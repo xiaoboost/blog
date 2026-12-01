@@ -28,11 +28,18 @@ function active() {
 
   buttons.forEach((button) => {
     button.addEventListener('click', async () => {
-      const code = button.getAttribute('data-copy-code');
+      const list = button
+        .closest('pre')
+        ?.querySelector(`.${styles.classes.codeBlockCode}`);
 
-      if (code === null || pending.has(button)) {
+      if (!list || pending.has(button)) {
         return;
       }
+
+      const code = Array.from(list.children)
+        .filter((line) => !line.hasAttribute('data-copy-ignore'))
+        .map((line) => (line.textContent ?? '').trimEnd())
+        .join('\n');
 
       pending.add(button);
       clearTimeout(timers.get(button));
