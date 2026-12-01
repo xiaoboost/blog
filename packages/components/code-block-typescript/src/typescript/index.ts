@@ -60,6 +60,7 @@ function renderTsError(diagnostic: DiagnosticData): RenderedTsCodeLine[] {
       kind: RenderedTsCodeLineKind.Error,
       classNames,
       indexClassNames,
+      attributes: { 'data-copy-ignore': '' },
       noIndex: true,
     };
   });
