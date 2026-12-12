@@ -39,7 +39,7 @@ export function ExtraCultureRehab() {
   return (
     <AnalysisPage
       eyebrow="番外 · 短评用词和老片口碑"
-      title="“乐子”多了，“烂尾”却少了"
+      title="“烂尾”提得少了，当年挨骂的动画呢？"
       description="从约 286.5 万条带分短评中统计四组词，每条短评每组只算一次。下图另选六部老动画，比较两期短评均分。"
     >
       <div className={c.body}>
@@ -127,16 +127,16 @@ export function ExtraCultureRehab() {
           <div>
             <strong>“萌”这一组依然最常见</strong>
             <p>
-              每万条里，提到这组词的从 790 条降到约 334 条，还是“扭曲、乐子”等词的两倍多。提到“烂尾”或“高开低走”的比例也低了 <strong>30%</strong>。
+              每万条里，提到这组词的从 790 条降到约 334 条，还是“扭曲、乐子”等词的两倍多。提到“烂尾”或“高开低走”的比例也低了 <strong>30%</strong>。提到“乐子”的人，有时恰好在抱怨别人只顾着找乐子。
             </p>
           </div>
           <div>
             <strong>《刀剑神域》涨了半分</strong>
             <p>
-              《刀剑神域》涨了 <strong>0.52 分</strong>，《罪恶王冠》也涨了 0.16 分。几部催泪动画走向不同，《未闻花名》低了 1.09 分，《CLANNAD AS》却升至 9.20 分。
+              《刀剑神域》涨了 <strong>0.52 分</strong>。几部催泪动画走向不同，《未闻花名》低了 1.09 分，《CLANNAD AS》却升至 9.20 分。
             </p>
           </div>
-          <p className={c.transition}>近年短评写得更长，可用的词也更多。提到“乐子”的人，有时恰好是在抱怨别人只顾着找乐子。</p>
+          <p className={c.transition}>还有一部也涨了分。当年被吐槽得那么狠的《罪恶王冠》，现在大家更喜欢它的剧情了？</p>
         </aside>
       </div>
     </AnalysisPage>
