@@ -1,0 +1,129 @@
+---
+title: 动画真的没以前好看了吗？
+pathname: /posts/bangumi-anime-ratings/
+create: 2026/12/07
+template: slide
+description: 从 1980〜2026 年 Bangumi 上万余部动画的评分与三百多万条评论出发，观察这些年动画构成、观看习惯与观众评价的变化。
+tags: 数据分析
+draft: true
+toc: false
+---
+
+import { Slide } from '@blog/mdx-slide';
+import { Introduction } from './pages/introduction';
+import { Scope } from './pages/scope';
+import { OverviewChapter } from './pages/chapter-overview';
+import { RatedByFifty } from './pages/rated-by-fifty';
+import { ScoreBands } from './pages/score-bands';
+import { MeanAtLeastSix } from './pages/mean-at-least-six';
+import { CompositionChapter } from './pages/chapter-composition';
+import { CompositionGuide } from './pages/composition-guide';
+import { LowScoreSources } from './pages/low-score-sources';
+import { ChinaContrast } from './pages/china-contrast';
+import { PopularityTiers } from './pages/popularity-tiers';
+import { JpTvSources } from './pages/jp-tv-sources';
+import { NovelBreakdown } from './pages/novel-breakdown';
+import { GameAndOriginal } from './pages/game-and-original';
+import { LengthAndStudios } from './pages/length-and-studios';
+import { HighScore80 } from './pages/high-score-80';
+import { HighScore85 } from './pages/high-score-85';
+import { MidTierShift } from './pages/mid-tier-shift';
+import { CompositionSummary } from './pages/composition-summary';
+import { AudienceChapter } from './pages/chapter-audience';
+import { AudienceScope } from './pages/audience-scope';
+import { CohortDecomposition } from './pages/cohort-decomposition';
+import { PremiereAccounts } from './pages/premiere-accounts';
+import { WatchCountStrictness } from './pages/watch-count-strictness';
+import { ScoringHabits } from './pages/scoring-habits';
+import { AttentionAndTiers } from './pages/attention-and-tiers';
+import { AudienceSummary } from './pages/audience-summary';
+import { ReviewChapter } from './pages/chapter-reviews';
+import { ReviewScope } from './pages/review-scope';
+import { ReviewStyleShift } from './pages/review-style-shift';
+import { FocusTrend } from './pages/focus-trend';
+import { CriticismMatrix } from './pages/criticism-matrix';
+import { PraiseMatrix } from './pages/praise-matrix';
+import { ViewerFocusGap } from './pages/viewer-focus-gap';
+import { LongReviewEcosystem } from './pages/long-review-ecosystem';
+import { BlindScaleShift } from './pages/blind-scale-shift';
+import { ScaleBySentiment } from './pages/scale-by-sentiment';
+import { ReviewSummary } from './pages/review-summary';
+import { ReevalChapter } from './pages/chapter-reeval';
+import { ClassicsCooling } from './pages/classics-cooling';
+import { ClassicsEraHeatmap } from './pages/classics-era-heatmap';
+import { RatingCases } from './pages/classics-divergence';
+import { CriticismByWork } from './pages/criticism-by-work';
+import { SameWorkPrediction } from './pages/same-work-prediction';
+import { FinalSummary } from './pages/final-summary';
+import { ExtrasChapter } from './pages/chapter-extras';
+import { TsundereComparison } from './pages/extra-tsundere';
+import { ToradoraVoices } from './pages/classics-voices';
+import { ExtraCultureRehab } from './pages/extra-culture-rehab';
+import { Afterword } from './pages/afterword';
+
+<Slide>
+  <Introduction />
+  <Scope />
+
+  {/* 第一节：整体分析 */}
+  <OverviewChapter />
+  <RatedByFifty />
+  <ScoreBands />
+  <MeanAtLeastSix />
+
+  {/* 第二节：作品构成与分化 */}
+  <CompositionChapter />
+  <CompositionGuide />
+  <LowScoreSources />
+  <ChinaContrast />
+  <PopularityTiers />
+  <JpTvSources />
+  <NovelBreakdown />
+  <GameAndOriginal />
+  <LengthAndStudios />
+  <HighScore80 />
+  <HighScore85 />
+  <MidTierShift />
+  <CompositionSummary />
+
+  {/* 第三节：观众与打分行为 */}
+  <AudienceChapter />
+  <AudienceScope />
+  <CohortDecomposition />
+  <PremiereAccounts />
+  <WatchCountStrictness />
+  <ScoringHabits />
+  <AttentionAndTiers />
+  <AudienceSummary />
+
+  {/* 第四节：评论里的理由与标尺 */}
+  <ReviewChapter />
+  <ReviewScope />
+  <ReviewStyleShift />
+  <FocusTrend />
+  <CriticismMatrix />
+  <PraiseMatrix />
+  <ViewerFocusGap />
+  <LongReviewEcosystem />
+  <BlindScaleShift />
+  <ScaleBySentiment />
+  <ReviewSummary />
+
+  {/* 第五节：同一部动画，后来的人怎么评？ */}
+  <ReevalChapter />
+  <ClassicsCooling />
+  <RatingCases />
+  <RatingCases recent />
+  <ClassicsEraHeatmap kind="praise" />
+  <ClassicsEraHeatmap kind="criticism" />
+  <CriticismByWork />
+  <SameWorkPrediction />
+
+  {/* 全篇总结、番外与后记 */}
+  <FinalSummary />
+  <ExtrasChapter />
+  <TsundereComparison />
+  <ToradoraVoices />
+  <ExtraCultureRehab />
+  <Afterword />
+</Slide>

@@ -1,0 +1,1279 @@
+{
+  "meta": {
+    "lockedWorks": 1339,
+    "majorWorks": 599,
+    "llmPool": 191391
+  },
+  "cooling": {
+    "decades": [
+      {
+        "decade": "1980s",
+        "label": "1980 年代",
+        "works": 33,
+        "earlyMean": 7.94,
+        "lateMean": 7.63,
+        "delta": -0.3,
+        "dropShare": 78.8,
+        "genDelta": {
+          "08-14": -0.45,
+          "15-19": -0.3,
+          "20-26": -0.31
+        },
+        "llmPredEarly": 7.52,
+        "llmPredLate": 7.7,
+        "llmRPEarly": 0.62,
+        "llmRPLate": 0.25,
+        "anaEarly": 19.0,
+        "anaLate": 43.0
+      },
+      {
+        "decade": "1990s",
+        "label": "1990 年代",
+        "works": 86,
+        "earlyMean": 7.9,
+        "lateMean": 7.47,
+        "delta": -0.43,
+        "dropShare": 82.6,
+        "genDelta": {
+          "08-14": -0.47,
+          "15-19": -0.44,
+          "20-26": -0.42
+        },
+        "llmPredEarly": 7.6,
+        "llmPredLate": 7.65,
+        "llmRPEarly": 0.68,
+        "llmRPLate": 0.37,
+        "anaEarly": 18.2,
+        "anaLate": 41.5
+      },
+      {
+        "decade": "2000-07",
+        "label": "2000〜2007",
+        "works": 311,
+        "earlyMean": 7.5,
+        "lateMean": 7.05,
+        "delta": -0.45,
+        "dropShare": 88.4,
+        "genDelta": {
+          "08-14": -0.39,
+          "15-19": -0.48,
+          "20-26": -0.45
+        },
+        "llmPredEarly": 7.2,
+        "llmPredLate": 7.38,
+        "llmRPEarly": 0.6,
+        "llmRPLate": 0.24,
+        "anaEarly": 17.7,
+        "anaLate": 39.2
+      },
+      {
+        "decade": "2008-14",
+        "label": "2008〜2014",
+        "works": 909,
+        "earlyMean": 7.03,
+        "lateMean": 6.71,
+        "delta": -0.32,
+        "dropShare": 77.8,
+        "genDelta": {
+          "08-14": -0.28,
+          "15-19": -0.37,
+          "20-26": -0.31
+        },
+        "llmPredEarly": 6.87,
+        "llmPredLate": 7.19,
+        "llmRPEarly": 0.45,
+        "llmRPLate": 0.14,
+        "anaEarly": 17.9,
+        "anaLate": 32.1
+      }
+    ],
+    "genres": [
+      {
+        "genre": "科幻/机战",
+        "worksAll": 202,
+        "works07": 99,
+        "early": 7.48,
+        "late": 7.02,
+        "deltaAll": -0.46,
+        "delta07": -0.53
+      },
+      {
+        "genre": "悬疑/推理/智斗",
+        "worksAll": 80,
+        "works07": 31,
+        "early": 7.05,
+        "late": 6.62,
+        "deltaAll": -0.43,
+        "delta07": -0.48
+      },
+      {
+        "genre": "催泪/剧情",
+        "worksAll": 28,
+        "works07": 15,
+        "early": 7.59,
+        "late": 7.17,
+        "deltaAll": -0.43,
+        "delta07": -0.52
+      },
+      {
+        "genre": "运动/竞技",
+        "worksAll": 20,
+        "works07": 6,
+        "early": 7.57,
+        "late": 7.15,
+        "deltaAll": -0.42,
+        "delta07": -0.43
+      },
+      {
+        "genre": "搞笑/喜剧",
+        "worksAll": 232,
+        "works07": 42,
+        "early": 7.26,
+        "late": 6.87,
+        "deltaAll": -0.39,
+        "delta07": -0.57
+      },
+      {
+        "genre": "奇幻/异世界",
+        "worksAll": 143,
+        "works07": 45,
+        "early": 7.3,
+        "late": 6.98,
+        "deltaAll": -0.32,
+        "delta07": -0.35
+      },
+      {
+        "genre": "热血/战斗",
+        "worksAll": 192,
+        "works07": 66,
+        "early": 7.25,
+        "late": 6.98,
+        "deltaAll": -0.27,
+        "delta07": -0.33
+      },
+      {
+        "genre": "百合",
+        "worksAll": 149,
+        "works07": 32,
+        "early": 7.1,
+        "late": 6.83,
+        "deltaAll": -0.26,
+        "delta07": -0.4
+      },
+      {
+        "genre": "日常/治愈",
+        "worksAll": 208,
+        "works07": 49,
+        "early": 7.45,
+        "late": 7.21,
+        "deltaAll": -0.25,
+        "delta07": -0.3
+      },
+      {
+        "genre": "校园/恋爱",
+        "worksAll": 262,
+        "works07": 73,
+        "early": 7.11,
+        "late": 6.88,
+        "deltaAll": -0.23,
+        "delta07": -0.44
+      },
+      {
+        "genre": "音乐/偶像/乐队",
+        "worksAll": 26,
+        "works07": 7,
+        "early": 7.4,
+        "late": 7.19,
+        "deltaAll": -0.21,
+        "delta07": -0.58
+      },
+      {
+        "genre": "后宫/傲娇/党争",
+        "worksAll": 181,
+        "works07": 27,
+        "early": 6.52,
+        "late": 6.35,
+        "deltaAll": -0.17,
+        "delta07": -0.31
+      }
+    ]
+  },
+  "eraHeatmap": {
+    "posDelta": [
+      {
+        "genre": "日常/治愈",
+        "delta": {
+          "craft": -2.7,
+          "story": 3.2,
+          "novelty": 6.0,
+          "char": -5.7,
+          "fun": 0.8,
+          "adapt": -0.7,
+          "meta": -1.0
+        }
+      },
+      {
+        "genre": "搞笑/喜剧",
+        "delta": {
+          "craft": -1.3,
+          "story": 3.1,
+          "novelty": 5.5,
+          "char": -2.3,
+          "fun": -0.3,
+          "adapt": -0.8,
+          "meta": -4.0
+        }
+      },
+      {
+        "genre": "校园/恋爱",
+        "delta": {
+          "craft": -2.5,
+          "story": 2.5,
+          "novelty": 5.1,
+          "char": -2.3,
+          "fun": -0.3,
+          "adapt": -1.1,
+          "meta": -1.3
+        }
+      },
+      {
+        "genre": "百合",
+        "delta": {
+          "craft": -2.5,
+          "story": 2.1,
+          "novelty": 7.5,
+          "char": -4.7,
+          "fun": -0.7,
+          "adapt": -0.9,
+          "meta": -0.9
+        }
+      },
+      {
+        "genre": "音乐/偶像/乐队",
+        "delta": {
+          "craft": -4.3,
+          "story": 2.3,
+          "novelty": 5.9,
+          "char": 0.4,
+          "fun": -1.4,
+          "adapt": -0.8,
+          "meta": -2.0
+        }
+      },
+      {
+        "genre": "运动/竞技",
+        "delta": {
+          "craft": 6.5,
+          "story": 8.2,
+          "novelty": 10.0,
+          "char": -14.6,
+          "fun": -0.8,
+          "adapt": -1.8,
+          "meta": -7.4
+        }
+      },
+      {
+        "genre": "热血/战斗",
+        "delta": {
+          "craft": -1.6,
+          "story": 5.2,
+          "novelty": 6.8,
+          "char": -6.7,
+          "fun": 0.2,
+          "adapt": -2.1,
+          "meta": -1.9
+        }
+      },
+      {
+        "genre": "奇幻/异世界",
+        "delta": {
+          "craft": -4.3,
+          "story": 2.7,
+          "novelty": 8.4,
+          "char": -4.0,
+          "fun": 1.6,
+          "adapt": -2.3,
+          "meta": -2.2
+        }
+      },
+      {
+        "genre": "科幻/机战",
+        "delta": {
+          "craft": -2.2,
+          "story": 2.3,
+          "novelty": 9.0,
+          "char": -5.1,
+          "fun": -1.5,
+          "adapt": -0.4,
+          "meta": -2.0
+        }
+      },
+      {
+        "genre": "悬疑/推理/智斗",
+        "delta": {
+          "craft": -0.4,
+          "story": 6.5,
+          "novelty": 3.9,
+          "char": -5.7,
+          "fun": -1.5,
+          "adapt": -1.4,
+          "meta": -1.5
+        }
+      },
+      {
+        "genre": "后宫/傲娇/党争",
+        "delta": {
+          "craft": -3.2,
+          "story": 2.6,
+          "novelty": 4.5,
+          "char": -2.9,
+          "fun": 1.6,
+          "adapt": -1.1,
+          "meta": -1.5
+        }
+      },
+      {
+        "genre": "催泪/剧情",
+        "delta": {
+          "craft": -1.2,
+          "story": 5.5,
+          "novelty": 3.3,
+          "char": -6.8,
+          "fun": 1.2,
+          "adapt": 0.1,
+          "meta": -2.1
+        }
+      }
+    ],
+    "negDelta": [
+      {
+        "genre": "日常/治愈",
+        "delta": {
+          "craft": -2.9,
+          "story": 2.5,
+          "novelty": 0.6,
+          "char": 4.0,
+          "fun": 1.4,
+          "adapt": -2.3,
+          "meta": -3.4
+        }
+      },
+      {
+        "genre": "搞笑/喜剧",
+        "delta": {
+          "craft": -0.5,
+          "story": 5.7,
+          "novelty": 1.4,
+          "char": 4.4,
+          "fun": 0.8,
+          "adapt": -5.3,
+          "meta": -6.4
+        }
+      },
+      {
+        "genre": "校园/恋爱",
+        "delta": {
+          "craft": -4.2,
+          "story": 3.4,
+          "novelty": 0.9,
+          "char": 4.9,
+          "fun": 0.5,
+          "adapt": -2.4,
+          "meta": -3.0
+        }
+      },
+      {
+        "genre": "百合",
+        "delta": {
+          "craft": -0.1,
+          "story": -3.8,
+          "novelty": 4.0,
+          "char": 3.4,
+          "fun": 1.1,
+          "adapt": -1.6,
+          "meta": -2.9
+        }
+      },
+      {
+        "genre": "音乐/偶像/乐队",
+        "delta": {
+          "craft": -11.9,
+          "story": 5.6,
+          "novelty": 1.3,
+          "char": 11.3,
+          "fun": -1.0,
+          "adapt": -0.6,
+          "meta": -4.7
+        }
+      },
+      {
+        "genre": "运动/竞技",
+        "delta": {
+          "craft": -1.5,
+          "story": -7.9,
+          "novelty": 4.7,
+          "char": 1.9,
+          "fun": -7.9,
+          "adapt": 9.0,
+          "meta": 1.6
+        }
+      },
+      {
+        "genre": "热血/战斗",
+        "delta": {
+          "craft": -1.2,
+          "story": 1.3,
+          "novelty": 3.1,
+          "char": 3.1,
+          "fun": 0.4,
+          "adapt": -3.5,
+          "meta": -3.1
+        }
+      },
+      {
+        "genre": "奇幻/异世界",
+        "delta": {
+          "craft": -4.2,
+          "story": 0.9,
+          "novelty": 1.7,
+          "char": 6.8,
+          "fun": 2.2,
+          "adapt": -4.2,
+          "meta": -3.1
+        }
+      },
+      {
+        "genre": "科幻/机战",
+        "delta": {
+          "craft": -2.1,
+          "story": 0.2,
+          "novelty": 3.7,
+          "char": 3.0,
+          "fun": 0.4,
+          "adapt": -3.5,
+          "meta": -1.7
+        }
+      },
+      {
+        "genre": "悬疑/推理/智斗",
+        "delta": {
+          "craft": -0.2,
+          "story": 1.4,
+          "novelty": 1.5,
+          "char": 3.6,
+          "fun": 0.4,
+          "adapt": -3.2,
+          "meta": -3.5
+        }
+      },
+      {
+        "genre": "后宫/傲娇/党争",
+        "delta": {
+          "craft": -1.9,
+          "story": 4.3,
+          "novelty": 0.9,
+          "char": 5.9,
+          "fun": -1.3,
+          "adapt": -3.4,
+          "meta": -4.5
+        }
+      },
+      {
+        "genre": "催泪/剧情",
+        "delta": {
+          "craft": -0.3,
+          "story": 4.9,
+          "novelty": 1.3,
+          "char": -1.1,
+          "fun": -0.3,
+          "adapt": -1.8,
+          "meta": -2.7
+        }
+      }
+    ]
+  },
+  "divergence": {
+    "gainers": [
+      {
+        "id": 3774,
+        "name": "轻音少女 第二季",
+        "year": 2010,
+        "nEarly": 399,
+        "nLate": 2494,
+        "early": 7.77,
+        "late": 8.84,
+        "delta": 1.07,
+        "early12": 2.0,
+        "late12": 0.3,
+        "early910": 33.6,
+        "late910": 65.6,
+        "label": "轻音少女 第二季"
+      },
+      {
+        "id": 72942,
+        "name": "中二病也要谈恋爱！恋",
+        "year": 2014,
+        "nEarly": 273,
+        "nLate": 1220,
+        "early": 6.09,
+        "late": 6.9,
+        "delta": 0.81,
+        "early12": 4.0,
+        "late12": 0.2,
+        "early910": 2.9,
+        "late910": 8.1,
+        "label": "中二病 恋"
+      },
+      {
+        "id": 75521,
+        "name": "中二病也要谈恋爱！剧场版 小鸟游六花・改",
+        "year": 2013,
+        "nEarly": 89,
+        "nLate": 184,
+        "early": 5.89,
+        "late": 6.61,
+        "delta": 0.73,
+        "early12": 2.2,
+        "late12": 0.5,
+        "early910": 2.2,
+        "late910": 3.8,
+        "label": "中二病 剧场版"
+      },
+      {
+        "id": 93714,
+        "name": "东京喰种",
+        "year": 2014,
+        "nEarly": 368,
+        "nLate": 1419,
+        "early": 6.19,
+        "late": 6.85,
+        "delta": 0.66,
+        "early12": 3.3,
+        "late12": 0.9,
+        "early910": 4.1,
+        "late910": 8.3,
+        "label": "东京喰种"
+      },
+      {
+        "id": 2782,
+        "name": "火影忍者疾风传",
+        "year": 2007,
+        "nEarly": 125,
+        "nLate": 765,
+        "early": 6.95,
+        "late": 7.6,
+        "delta": 0.65,
+        "early12": 3.2,
+        "late12": 0.9,
+        "early910": 19.2,
+        "late910": 20.8,
+        "label": "火影忍者疾风传"
+      },
+      {
+        "id": 21032,
+        "name": "猎人",
+        "year": 2011,
+        "nEarly": 286,
+        "nLate": 702,
+        "early": 7.6,
+        "late": 8.25,
+        "delta": 0.65,
+        "early12": 1.0,
+        "late12": 0.7,
+        "early910": 28.3,
+        "late910": 44.4,
+        "label": "全职猎人 2011"
+      },
+      {
+        "id": 76325,
+        "name": "约会大作战 第二季",
+        "year": 2014,
+        "nEarly": 163,
+        "nLate": 628,
+        "early": 5.51,
+        "late": 6.15,
+        "delta": 0.64,
+        "early12": 4.9,
+        "late12": 0.5,
+        "early910": 1.2,
+        "late910": 2.7,
+        "label": "约会大作战 第二季"
+      }
+    ],
+    "losers": [
+      {
+        "id": 804,
+        "name": "机动战士高达0083 星尘的回忆",
+        "year": 1991,
+        "nEarly": 86,
+        "nLate": 494,
+        "early": 7.62,
+        "late": 5.48,
+        "delta": -2.14,
+        "early12": 0.0,
+        "late12": 7.9,
+        "early910": 23.3,
+        "late910": 2.0,
+        "label": "高达 0083"
+      },
+      {
+        "id": 1899,
+        "name": "真月谭月姬",
+        "year": 2003,
+        "nEarly": 129,
+        "nLate": 179,
+        "early": 6.14,
+        "late": 4.6,
+        "delta": -1.54,
+        "early12": 3.1,
+        "late12": 15.6,
+        "early910": 6.2,
+        "late910": 1.7,
+        "label": "真月谭月姬"
+      },
+      {
+        "id": 827,
+        "name": "日在校园",
+        "year": 2007,
+        "nEarly": 382,
+        "nLate": 1236,
+        "early": 7.18,
+        "late": 5.68,
+        "delta": -1.5,
+        "early12": 2.4,
+        "late12": 7.6,
+        "early910": 20.2,
+        "late910": 5.5,
+        "label": "日在校园"
+      },
+      {
+        "id": 1905,
+        "name": "夏日大作战",
+        "year": 2009,
+        "nEarly": 491,
+        "nLate": 1076,
+        "early": 8.28,
+        "late": 6.98,
+        "delta": -1.3,
+        "early12": 0.0,
+        "late12": 1.2,
+        "early910": 45.6,
+        "late910": 10.4,
+        "label": "夏日大作战"
+      },
+      {
+        "id": 1030,
+        "name": "翼神传说",
+        "year": 2002,
+        "nEarly": 109,
+        "nLate": 193,
+        "early": 8.11,
+        "late": 6.81,
+        "delta": -1.3,
+        "early12": 0.0,
+        "late12": 0.5,
+        "early910": 39.4,
+        "late910": 7.3,
+        "label": "翼神传说"
+      },
+      {
+        "id": 1451,
+        "name": "东之伊甸",
+        "year": 2009,
+        "nEarly": 363,
+        "nLate": 317,
+        "early": 7.9,
+        "late": 6.63,
+        "delta": -1.26,
+        "early12": 0.6,
+        "late12": 1.3,
+        "early910": 32.2,
+        "late910": 5.4,
+        "label": "东之伊甸"
+      },
+      {
+        "id": 884,
+        "name": "混沌头",
+        "year": 2008,
+        "nEarly": 177,
+        "nLate": 174,
+        "early": 6.05,
+        "late": 4.79,
+        "delta": -1.26,
+        "early12": 2.3,
+        "late12": 8.0,
+        "early910": 2.3,
+        "late910": 1.1,
+        "label": "混沌头"
+      }
+    ],
+    "distributions": [
+      {
+        "name": "轻音少女 第二季",
+        "label": "轻音少女 第二季（逆势抬升）",
+        "nEarly": 399,
+        "nLate": 2494,
+        "early": [
+          1.8,
+          0.3,
+          0.8,
+          1.8,
+          4.5,
+          7.5,
+          17.3,
+          32.6,
+          19.8,
+          13.8
+        ],
+        "late": [
+          0.2,
+          0.1,
+          0.0,
+          0.3,
+          0.6,
+          1.6,
+          7.1,
+          24.5,
+          32.1,
+          33.5
+        ]
+      },
+      {
+        "name": "我们仍未知道那天所看见的花的名字。",
+        "label": "未闻花名（温和降温）",
+        "nEarly": 1272,
+        "nLate": 2468,
+        "early": [
+          0.9,
+          0.3,
+          1.3,
+          1.7,
+          2.8,
+          7.3,
+          13.7,
+          23.0,
+          26.3,
+          22.8
+        ],
+        "late": [
+          0.8,
+          0.9,
+          1.1,
+          3.0,
+          7.4,
+          19.6,
+          27.0,
+          24.8,
+          9.1,
+          6.3
+        ]
+      },
+      {
+        "name": "夏日大作战",
+        "label": "夏日大作战（温和降温）",
+        "nEarly": 491,
+        "nLate": 1076,
+        "early": [
+          0.0,
+          0.0,
+          1.0,
+          0.4,
+          1.2,
+          5.1,
+          13.6,
+          33.0,
+          29.3,
+          16.3
+        ],
+        "late": [
+          0.5,
+          0.7,
+          1.8,
+          3.2,
+          6.7,
+          17.8,
+          30.9,
+          28.1,
+          7.4,
+          3.0
+        ]
+      },
+      {
+        "name": "机动战士高达0083 星尘的回忆",
+        "label": "高达 0083（左移极化）",
+        "nEarly": 86,
+        "nLate": 494,
+        "early": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          7.0,
+          9.3,
+          25.6,
+          34.9,
+          19.8,
+          3.5
+        ],
+        "late": [
+          3.4,
+          4.5,
+          6.3,
+          13.6,
+          14.6,
+          25.1,
+          24.3,
+          6.3,
+          1.4,
+          0.6
+        ]
+      }
+    ]
+  },
+  "voices": [
+    {
+      "name": "轻音少女 第二季",
+      "label": "轻音少女 第二季",
+      "role": "逆势封神",
+      "fullEarly": 7.77,
+      "fullLate": 8.84,
+      "fullDelta": 1.07,
+      "nEarly": 399,
+      "nLate": 2494,
+      "predEarly": 7.28,
+      "predLate": 8.59,
+      "rpEarly": 0.4,
+      "rpLate": 0.22,
+      "anaEarly": 20.0,
+      "anaLate": 17.1,
+      "posEarly": {
+        "craft": 18.6,
+        "story": 8.8,
+        "novelty": 2.0,
+        "char": 38.2,
+        "fun": 20.6,
+        "adapt": 4.9,
+        "meta": 6.9
+      },
+      "posLate": {
+        "craft": 21.9,
+        "story": 10.0,
+        "novelty": 3.7,
+        "char": 31.7,
+        "fun": 20.0,
+        "adapt": 3.5,
+        "meta": 9.1
+      },
+      "negEarly": {
+        "craft": 7.4,
+        "story": 22.2,
+        "novelty": 14.8,
+        "char": 3.7,
+        "fun": 14.8,
+        "adapt": 25.9,
+        "meta": 11.1
+      },
+      "negLate": {
+        "craft": 9.1,
+        "story": 9.1,
+        "novelty": 0.0,
+        "char": 18.2,
+        "fun": 45.5,
+        "adapt": 9.1,
+        "meta": 9.1
+      },
+      "quotes": {
+        "early": "「相比“萌”更偏向于“废萌”一些，但毕业的最后几集非常好」（2014 · 8 分）",
+        "late": "「观众看的开心，就是最大的证明，我要看一辈子轻音。」（2025 · 9 分）"
+      }
+    },
+    {
+      "name": "钢之炼金术师 FULLMETAL ALCHEMIST",
+      "label": "钢之炼金术师 FA",
+      "role": "标尺收紧",
+      "fullEarly": 8.77,
+      "fullLate": 8.58,
+      "fullDelta": -0.19,
+      "nEarly": 642,
+      "nLate": 3163,
+      "predEarly": 8.08,
+      "predLate": 8.27,
+      "rpEarly": 0.81,
+      "rpLate": 0.23,
+      "anaEarly": 15.4,
+      "anaLate": 40.5,
+      "posEarly": {
+        "craft": 13.3,
+        "story": 25.1,
+        "novelty": 8.7,
+        "char": 24.1,
+        "fun": 6.8,
+        "adapt": 13.9,
+        "meta": 8.0
+      },
+      "posLate": {
+        "craft": 13.4,
+        "story": 36.9,
+        "novelty": 12.6,
+        "char": 24.0,
+        "fun": 5.3,
+        "adapt": 2.3,
+        "meta": 5.4
+      },
+      "negEarly": {
+        "craft": 0.0,
+        "story": 20.0,
+        "novelty": 0.0,
+        "char": 20.0,
+        "fun": 20.0,
+        "adapt": 40.0,
+        "meta": 0.0
+      },
+      "negLate": {
+        "craft": 8.8,
+        "story": 19.1,
+        "novelty": 11.8,
+        "char": 11.8,
+        "fun": 11.8,
+        "adapt": 2.9,
+        "meta": 33.8
+      },
+      "quotes": {
+        "early": "「世界观极其严密，充满了阴谋与伏笔，人性刻画也非常生动，好！」（2014 · 9 分）",
+        "late": "「仿佛是标准作文答案一样，很难感受到独特的地方」（2024 · 8 分）"
+      }
+    },
+    {
+      "name": "我们仍未知道那天所看见的花的名字。",
+      "label": "未闻花名",
+      "role": "温和降温",
+      "fullEarly": 8.14,
+      "fullLate": 7.05,
+      "fullDelta": -1.09,
+      "nEarly": 1272,
+      "nLate": 2468,
+      "predEarly": 7.03,
+      "predLate": 6.82,
+      "rpEarly": 0.44,
+      "rpLate": 0.12,
+      "anaEarly": 16.4,
+      "anaLate": 28.4,
+      "posEarly": {
+        "craft": 28.3,
+        "story": 10.5,
+        "novelty": 4.7,
+        "char": 52.9,
+        "fun": 3.1,
+        "adapt": 0.0,
+        "meta": 0.5
+      },
+      "posLate": {
+        "craft": 32.0,
+        "story": 11.1,
+        "novelty": 4.8,
+        "char": 47.3,
+        "fun": 3.3,
+        "adapt": 0.0,
+        "meta": 1.5
+      },
+      "negEarly": {
+        "craft": 9.0,
+        "story": 35.8,
+        "novelty": 4.5,
+        "char": 38.8,
+        "fun": 4.5,
+        "adapt": 0.0,
+        "meta": 7.5
+      },
+      "negLate": {
+        "craft": 5.1,
+        "story": 35.4,
+        "novelty": 7.2,
+        "char": 38.5,
+        "fun": 9.7,
+        "adapt": 0.5,
+        "meta": 3.6
+      },
+      "quotes": {
+        "early": "「看剧和番从不流泪的我竟然会有泪水」（2014 · 9 分）",
+        "late": "「只注重个别剧情的催泪效果而忽略了整体剧情的张弛」（2021 · 7 分）"
+      }
+    },
+    {
+      "name": "机动战士高达0083 星尘的回忆",
+      "label": "高达 0083",
+      "role": "真·口碑回落",
+      "fullEarly": 7.62,
+      "fullLate": 5.48,
+      "fullDelta": -2.14,
+      "nEarly": 86,
+      "nLate": 494,
+      "predEarly": 6.36,
+      "predLate": 5.2,
+      "rpEarly": 0.93,
+      "rpLate": 0.33,
+      "anaEarly": 35.4,
+      "anaLate": 46.0,
+      "posEarly": {
+        "craft": 48.4,
+        "story": 12.9,
+        "novelty": 12.9,
+        "char": 12.9,
+        "fun": 0.0,
+        "adapt": 0.0,
+        "meta": 12.9
+      },
+      "posLate": {
+        "craft": 60.2,
+        "story": 10.2,
+        "novelty": 13.6,
+        "char": 8.5,
+        "fun": 5.9,
+        "adapt": 0.0,
+        "meta": 1.7
+      },
+      "negEarly": {
+        "craft": 5.3,
+        "story": 36.8,
+        "novelty": 5.3,
+        "char": 31.6,
+        "fun": 10.5,
+        "adapt": 0.0,
+        "meta": 10.5
+      },
+      "negLate": {
+        "craft": 3.6,
+        "story": 36.2,
+        "novelty": 6.6,
+        "char": 34.7,
+        "fun": 3.0,
+        "adapt": 1.5,
+        "meta": 14.4
+      },
+      "quotes": {
+        "early": "「战斗场面做得很不错，机设很酷」（2014 · 8 分）",
+        "late": "「本来打的7，特意过来改成6分，还给到6分是因为作画以及战斗场面相当不错」（2023 · 6 分）"
+      }
+    }
+  ],
+  "extras": {
+    "tsundereGroup": [
+      {
+        "label": "龙与虎",
+        "nEarly": 682,
+        "nLate": 3042,
+        "early": 8.24,
+        "late": 7.89,
+        "delta": -0.35,
+        "early12": 0.1,
+        "late12": 1.1
+      },
+      {
+        "label": "零之使魔",
+        "nEarly": 189,
+        "nLate": 775,
+        "early": 6.9,
+        "late": 6.96,
+        "delta": 0.06,
+        "early12": 0.5,
+        "late12": 0.4
+      },
+      {
+        "label": "灼眼的夏娜",
+        "nEarly": 264,
+        "nLate": 646,
+        "early": 7.17,
+        "late": 7.07,
+        "delta": -0.1,
+        "early12": 1.1,
+        "late12": 0.3
+      },
+      {
+        "label": "旋风管家",
+        "nEarly": 239,
+        "nLate": 356,
+        "early": 7.57,
+        "late": 7.4,
+        "delta": -0.17,
+        "early12": 0.0,
+        "late12": 0.3
+      },
+      {
+        "label": "绯弹的亚里亚",
+        "nEarly": 309,
+        "nLate": 467,
+        "early": 6.01,
+        "late": 6.18,
+        "delta": 0.17,
+        "early12": 3.9,
+        "late12": 0.9
+      }
+    ],
+    "toradoraDetail": {
+      "negCharEarly": 30.6,
+      "negCharLate": 53.2,
+      "posCharEarly": 54.4,
+      "posCharLate": 56.5,
+      "dinggongEarly": 11.3,
+      "dinggongLate": 6.0,
+      "aojiaoEarly": 3.4,
+      "aojiaoLate": 7.4,
+      "baoliEarly": 0.3,
+      "baoliLate": 1.2
+    },
+    "emotionWords": [
+      {
+        "label": "萌/治愈/感动/燃",
+        "r08": 790.0,
+        "r15": 521.9,
+        "r20": 333.7,
+        "s08": 7.68,
+        "s20": 7.32,
+        "n20": 73234
+      },
+      {
+        "label": "扭曲/重力/假药/乐子",
+        "r08": 12.8,
+        "r15": 24.6,
+        "r20": 149.2,
+        "s08": 6.95,
+        "s20": 6.33,
+        "n20": 32739
+      },
+      {
+        "label": "厕纸/流水线/工业糖精",
+        "r08": 2.0,
+        "r15": 10.6,
+        "r20": 117.0,
+        "s08": 6.11,
+        "s20": 5.5,
+        "n20": 25667
+      },
+      {
+        "label": "烂尾/高开低走",
+        "r08": 60.5,
+        "r15": 52.6,
+        "r20": 42.2,
+        "s08": 6.81,
+        "s20": 6.29,
+        "n20": 9255
+      },
+      {
+        "label": "舔狗/龟/牛头人",
+        "r08": 21.8,
+        "r15": 15.1,
+        "r20": 20.5,
+        "s08": 6.9,
+        "s20": 5.65,
+        "n20": 4495
+      },
+      {
+        "label": "圣母/白左",
+        "r08": 5.6,
+        "r15": 9.7,
+        "r20": 17.5,
+        "s08": 6.03,
+        "s20": 5.39,
+        "n20": 3838
+      },
+      {
+        "label": "三观",
+        "r08": 9.1,
+        "r15": 17.0,
+        "r20": 10.3,
+        "s08": 6.78,
+        "s20": 6.12,
+        "n20": 2251
+      },
+      {
+        "label": "男女对立/女拳",
+        "r08": 2.5,
+        "r15": 3.2,
+        "r20": 5.4,
+        "s08": 6.42,
+        "s20": 5.95,
+        "n20": 1191
+      }
+    ],
+    "rehabilitated": [
+      {
+        "label": "刀剑神域",
+        "group": "rehab",
+        "nEarly": 714,
+        "nLate": 2799,
+        "early": 6.95,
+        "late": 7.46,
+        "delta": 0.52,
+        "early12": 2.7,
+        "late12": 0.7,
+        "early910": 14.6,
+        "late910": 19.8
+      },
+      {
+        "label": "罪恶王冠",
+        "group": "rehab",
+        "nEarly": 858,
+        "nLate": 1908,
+        "early": 6.3,
+        "late": 6.47,
+        "delta": 0.16,
+        "early12": 5.9,
+        "late12": 2.1,
+        "early910": 9.4,
+        "late910": 8.2
+      },
+      {
+        "label": "白色相簿 2",
+        "group": "rehab",
+        "nEarly": 255,
+        "nLate": 1248,
+        "early": 7.05,
+        "late": 7.22,
+        "delta": 0.17,
+        "early12": 2.4,
+        "late12": 1.2,
+        "early910": 15.3,
+        "late910": 13.5
+      },
+      {
+        "label": "CLANNAD AS",
+        "group": "tear",
+        "nEarly": 822,
+        "nLate": 4728,
+        "early": 9.05,
+        "late": 9.2,
+        "delta": 0.15,
+        "early12": 0.6,
+        "late12": 1.3,
+        "early910": 75.8,
+        "late910": 82.0
+      },
+      {
+        "label": "CLANNAD",
+        "group": "tear",
+        "nEarly": 693,
+        "nLate": 2827,
+        "early": 8.59,
+        "late": 8.08,
+        "delta": -0.52,
+        "early12": 0.7,
+        "late12": 0.9,
+        "early910": 60.9,
+        "late910": 41.0
+      },
+      {
+        "label": "未闻花名",
+        "group": "tear",
+        "nEarly": 1272,
+        "nLate": 2468,
+        "early": 8.14,
+        "late": 7.05,
+        "delta": -1.09,
+        "early12": 1.3,
+        "late12": 1.7,
+        "early910": 49.1,
+        "late910": 15.4
+      }
+    ]
+  }
+}

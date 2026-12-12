@@ -1,0 +1,975 @@
+{
+  "lowSources": [
+    {
+      "label": "日本普通 TV",
+      "count10": 722,
+      "low10": 112,
+      "mean10": 6.72,
+      "count20": 963,
+      "low20": 463,
+      "mean20": 5.96,
+      "lowDelta": 351
+    },
+    {
+      "label": "国产动画",
+      "count10": 163,
+      "low10": 57,
+      "mean10": 6.01,
+      "count20": 338,
+      "low20": 120,
+      "mean20": 6.11,
+      "lowDelta": 63
+    },
+    {
+      "label": "其他 / 未标地区",
+      "count10": 443,
+      "low10": 71,
+      "mean10": 6.47,
+      "count20": 333,
+      "low20": 135,
+      "mean20": 6.08,
+      "lowDelta": 64
+    },
+    {
+      "label": "日本剧场版 / OVA / WEB",
+      "count10": 232,
+      "low10": 40,
+      "mean10": 6.73,
+      "count20": 234,
+      "low20": 63,
+      "mean20": 6.5,
+      "lowDelta": 23
+    },
+    {
+      "label": "NSFW（里番）",
+      "count10": 272,
+      "low10": 176,
+      "mean10": 5.74,
+      "count20": 253,
+      "low20": 190,
+      "mean20": 5.28,
+      "lowDelta": 14
+    },
+    {
+      "label": "欧美动画",
+      "count10": 152,
+      "low10": 3,
+      "mean10": 7.06,
+      "count20": 79,
+      "low20": 13,
+      "mean20": 6.7,
+      "lowDelta": 10
+    }
+  ],
+  "chinaTrend": [
+    {
+      "period": "2000〜2009",
+      "total": 86,
+      "mean": 6.42,
+      "lowShare": 25.6,
+      "webNovel": 4,
+      "webNovelMean": 6.97,
+      "manga": 4,
+      "mangaMean": 6.65,
+      "original": 36,
+      "originalMean": 6.45
+    },
+    {
+      "period": "2010〜2014",
+      "total": 163,
+      "mean": 6.01,
+      "lowShare": 35.0,
+      "webNovel": 1,
+      "webNovelMean": 6.7,
+      "manga": 8,
+      "mangaMean": 6.11,
+      "original": 49,
+      "originalMean": 6.47
+    },
+    {
+      "period": "2015〜2019",
+      "total": 224,
+      "mean": 6.08,
+      "lowShare": 39.3,
+      "webNovel": 31,
+      "webNovelMean": 5.81,
+      "manga": 61,
+      "mangaMean": 6.05,
+      "original": 69,
+      "originalMean": 6.33
+    },
+    {
+      "period": "2020〜2024",
+      "total": 338,
+      "mean": 6.11,
+      "lowShare": 35.5,
+      "webNovel": 133,
+      "webNovelMean": 5.98,
+      "manga": 72,
+      "mangaMean": 6.23,
+      "original": 90,
+      "originalMean": 6.26
+    },
+    {
+      "period": "2025〜2026",
+      "total": 81,
+      "mean": 6.17,
+      "lowShare": 32.1,
+      "webNovel": 39,
+      "webNovelMean": 6.35,
+      "manga": 11,
+      "mangaMean": 6.44,
+      "original": 20,
+      "originalMean": 6.11
+    }
+  ],
+  "popularityTiers": [
+    {
+      "label": "50〜199 票",
+      "count10": 497,
+      "mean10": 6.01,
+      "lowShare10": 43.7,
+      "count20": 692,
+      "mean20": 5.61,
+      "lowShare20": 59.2
+    },
+    {
+      "label": "200〜499 票",
+      "count10": 495,
+      "mean10": 6.3,
+      "lowShare10": 30.3,
+      "count20": 448,
+      "mean20": 5.87,
+      "lowShare20": 51.1
+    },
+    {
+      "label": "500〜999 票",
+      "count10": 285,
+      "mean10": 6.52,
+      "lowShare10": 16.1,
+      "count20": 291,
+      "mean20": 6.06,
+      "lowShare20": 40.9
+    },
+    {
+      "label": "1,000〜2,999 票",
+      "count10": 385,
+      "mean10": 6.76,
+      "lowShare10": 8.3,
+      "count20": 424,
+      "mean20": 6.12,
+      "lowShare20": 40.6
+    },
+    {
+      "label": "3,000 票及以上",
+      "count10": 322,
+      "mean10": 7.23,
+      "lowShare10": 4.3,
+      "count20": 345,
+      "mean20": 6.8,
+      "lowShare20": 15.7
+    }
+  ],
+  "weightedPeriods": [
+    {
+      "period": "1990〜1999",
+      "unweighted": 6.69,
+      "weighted": 7.81
+    },
+    {
+      "period": "2000〜2004",
+      "unweighted": 6.5,
+      "weighted": 7.48
+    },
+    {
+      "period": "2005〜2009",
+      "unweighted": 6.6,
+      "weighted": 7.51
+    },
+    {
+      "period": "2010〜2014",
+      "unweighted": 6.5,
+      "weighted": 7.2
+    },
+    {
+      "period": "2015〜2019",
+      "unweighted": 6.24,
+      "weighted": 6.96
+    },
+    {
+      "period": "2020〜2024",
+      "unweighted": 6.01,
+      "weighted": 6.78
+    },
+    {
+      "period": "2025〜2026",
+      "unweighted": 5.83,
+      "weighted": 6.62
+    }
+  ],
+  "jpSourceDelta": [
+    {
+      "label": "漫画改",
+      "count10": 311,
+      "low10": 32,
+      "mean10": 6.89,
+      "count20": 454,
+      "low20": 153,
+      "mean20": 6.28,
+      "lowDelta": 121
+    },
+    {
+      "label": "Web轻改",
+      "count10": 10,
+      "low10": 1,
+      "mean10": 6.95,
+      "count20": 151,
+      "low20": 102,
+      "mean20": 5.57,
+      "lowDelta": 101
+    },
+    {
+      "label": "纯动画原创",
+      "count10": 116,
+      "low10": 16,
+      "mean10": 6.74,
+      "count20": 148,
+      "low20": 89,
+      "mean20": 5.6,
+      "lowDelta": 73
+    },
+    {
+      "label": "手游/页游改",
+      "count10": 12,
+      "low10": 2,
+      "mean10": 6.72,
+      "count20": 43,
+      "low20": 29,
+      "mean20": 5.55,
+      "lowDelta": 27
+    },
+    {
+      "label": "跨媒介/偶像企划",
+      "count10": 36,
+      "low10": 7,
+      "mean10": 6.53,
+      "count20": 53,
+      "low20": 27,
+      "mean20": 5.85,
+      "lowDelta": 20
+    },
+    {
+      "label": "传统轻小说改",
+      "count10": 104,
+      "low10": 17,
+      "mean10": 6.62,
+      "count20": 58,
+      "low20": 32,
+      "mean20": 5.94,
+      "lowDelta": 15
+    },
+    {
+      "label": "一般/文学小说改",
+      "count10": 16,
+      "low10": 0,
+      "mean10": 7.09,
+      "count20": 17,
+      "low20": 8,
+      "mean20": 6.09,
+      "lowDelta": 8
+    },
+    {
+      "label": "主机/PC/街机游戏改",
+      "count10": 31,
+      "low10": 7,
+      "mean10": 6.36,
+      "count20": 13,
+      "low20": 7,
+      "mean20": 5.79,
+      "lowDelta": 0
+    },
+    {
+      "label": "GAL改",
+      "count10": 35,
+      "low10": 10,
+      "mean10": 6.43,
+      "count20": 11,
+      "low20": 7,
+      "mean20": 5.6,
+      "lowDelta": -3
+    },
+    {
+      "label": "乙女/女性向游戏改",
+      "count10": 9,
+      "low10": 7,
+      "mean10": 5.86,
+      "count20": 2,
+      "low20": 2,
+      "mean20": 4.75,
+      "lowDelta": -5
+    }
+  ],
+  "novelTrend": [
+    {
+      "period": "2000〜2004",
+      "web": {
+        "count": 0,
+        "mean": null,
+        "lowShare": null
+      },
+      "trad": {
+        "count": 16,
+        "mean": 7.38,
+        "lowShare": 0.0
+      },
+      "lit": {
+        "count": 3,
+        "mean": 6.67,
+        "lowShare": 0.0
+      }
+    },
+    {
+      "period": "2005〜2009",
+      "web": {
+        "count": 1,
+        "mean": 7.1,
+        "lowShare": 0.0
+      },
+      "trad": {
+        "count": 64,
+        "mean": 6.7,
+        "lowShare": 7.8
+      },
+      "lit": {
+        "count": 12,
+        "mean": 7.03,
+        "lowShare": 0.0
+      }
+    },
+    {
+      "period": "2010〜2014",
+      "web": {
+        "count": 10,
+        "mean": 6.95,
+        "lowShare": 10.0
+      },
+      "trad": {
+        "count": 104,
+        "mean": 6.62,
+        "lowShare": 16.3
+      },
+      "lit": {
+        "count": 16,
+        "mean": 7.09,
+        "lowShare": 0.0
+      }
+    },
+    {
+      "period": "2015〜2019",
+      "web": {
+        "count": 36,
+        "mean": 6.05,
+        "lowShare": 36.1
+      },
+      "trad": {
+        "count": 80,
+        "mean": 6.04,
+        "lowShare": 45.0
+      },
+      "lit": {
+        "count": 19,
+        "mean": 6.64,
+        "lowShare": 26.3
+      }
+    },
+    {
+      "period": "2020〜2024",
+      "web": {
+        "count": 151,
+        "mean": 5.57,
+        "lowShare": 67.5
+      },
+      "trad": {
+        "count": 58,
+        "mean": 5.94,
+        "lowShare": 55.2
+      },
+      "lit": {
+        "count": 17,
+        "mean": 6.09,
+        "lowShare": 47.1
+      }
+    },
+    {
+      "period": "2025〜2026",
+      "web": {
+        "count": 113,
+        "mean": 5.49,
+        "lowShare": 72.6
+      },
+      "trad": {
+        "count": 26,
+        "mean": 5.67,
+        "lowShare": 57.7
+      },
+      "lit": {
+        "count": 7,
+        "mean": 5.43,
+        "lowShare": 71.4
+      }
+    }
+  ],
+  "gameTrend": [
+    {
+      "period": "2005〜2009",
+      "gal": {
+        "count": 48,
+        "mean": 6.56
+      },
+      "mobile": {
+        "count": 0,
+        "mean": null
+      },
+      "console": {
+        "count": 26,
+        "mean": 6.41
+      },
+      "otome": {
+        "count": 12,
+        "mean": 5.99
+      }
+    },
+    {
+      "period": "2010〜2014",
+      "gal": {
+        "count": 35,
+        "mean": 6.43
+      },
+      "mobile": {
+        "count": 12,
+        "mean": 6.72
+      },
+      "console": {
+        "count": 31,
+        "mean": 6.36
+      },
+      "otome": {
+        "count": 9,
+        "mean": 5.86
+      }
+    },
+    {
+      "period": "2015〜2019",
+      "gal": {
+        "count": 31,
+        "mean": 5.89
+      },
+      "mobile": {
+        "count": 55,
+        "mean": 5.88
+      },
+      "console": {
+        "count": 31,
+        "mean": 5.71
+      },
+      "otome": {
+        "count": 9,
+        "mean": 5.36
+      }
+    },
+    {
+      "period": "2020〜2024",
+      "gal": {
+        "count": 11,
+        "mean": 5.6
+      },
+      "mobile": {
+        "count": 43,
+        "mean": 5.55
+      },
+      "console": {
+        "count": 13,
+        "mean": 5.79
+      },
+      "otome": {
+        "count": 2,
+        "mean": 4.75
+      }
+    }
+  ],
+  "origTrend": [
+    {
+      "period": "2000〜2004",
+      "pure": {
+        "count": 86,
+        "mean": 6.84,
+        "lowShare": 10.5
+      },
+      "media": {
+        "count": 2,
+        "mean": 7.2,
+        "lowShare": 0.0
+      }
+    },
+    {
+      "period": "2005〜2009",
+      "pure": {
+        "count": 115,
+        "mean": 6.75,
+        "lowShare": 19.1
+      },
+      "media": {
+        "count": 3,
+        "mean": 6.8,
+        "lowShare": 0.0
+      }
+    },
+    {
+      "period": "2010〜2014",
+      "pure": {
+        "count": 116,
+        "mean": 6.74,
+        "lowShare": 13.8
+      },
+      "media": {
+        "count": 36,
+        "mean": 6.53,
+        "lowShare": 19.4
+      }
+    },
+    {
+      "period": "2015〜2019",
+      "pure": {
+        "count": 180,
+        "mean": 6.15,
+        "lowShare": 37.2
+      },
+      "media": {
+        "count": 45,
+        "mean": 6.31,
+        "lowShare": 26.7
+      }
+    },
+    {
+      "period": "2020〜2024",
+      "pure": {
+        "count": 148,
+        "mean": 5.6,
+        "lowShare": 60.1
+      },
+      "media": {
+        "count": 53,
+        "mean": 5.85,
+        "lowShare": 50.9
+      }
+    },
+    {
+      "period": "2025〜2026",
+      "pure": {
+        "count": 40,
+        "mean": 5.46,
+        "lowShare": 62.5
+      },
+      "media": {
+        "count": 13,
+        "mean": 5.11,
+        "lowShare": 69.2
+      }
+    }
+  ],
+  "lengthTrend": [
+    {
+      "period": "2000〜2004",
+      "total": 304,
+      "cour1": 106,
+      "cour1Share": 34.9,
+      "cour1Mean": 6.55,
+      "cour2": 99,
+      "cour2Share": 32.6,
+      "cour2Mean": 6.96,
+      "longRun": 69,
+      "longShare": 22.7
+    },
+    {
+      "period": "2005〜2009",
+      "total": 549,
+      "cour1": 261,
+      "cour1Share": 47.5,
+      "cour1Mean": 6.62,
+      "cour2": 187,
+      "cour2Share": 34.1,
+      "cour2Mean": 6.89,
+      "longRun": 71,
+      "longShare": 12.9
+    },
+    {
+      "period": "2010〜2014",
+      "total": 722,
+      "cour1": 469,
+      "cour1Share": 65.0,
+      "cour1Mean": 6.63,
+      "cour2": 124,
+      "cour2Share": 17.2,
+      "cour2Mean": 6.99,
+      "longRun": 74,
+      "longShare": 10.2
+    },
+    {
+      "period": "2015〜2019",
+      "total": 941,
+      "cour1": 728,
+      "cour1Share": 77.4,
+      "cour1Mean": 6.23,
+      "cour2": 118,
+      "cour2Share": 12.5,
+      "cour2Mean": 6.48,
+      "longRun": 40,
+      "longShare": 4.3
+    },
+    {
+      "period": "2020〜2024",
+      "total": 963,
+      "cour1": 788,
+      "cour1Share": 81.8,
+      "cour1Mean": 5.91,
+      "cour2": 98,
+      "cour2Share": 10.2,
+      "cour2Mean": 6.23,
+      "longRun": 27,
+      "longShare": 2.8
+    }
+  ],
+  "studiosComparison": [
+    {
+      "name": "J.C.STAFF",
+      "count10": 39,
+      "mean10": 6.81,
+      "count20": 39,
+      "mean20": 6.06
+    },
+    {
+      "name": "A-1 Pictures",
+      "count10": 39,
+      "mean10": 6.92,
+      "count20": 22,
+      "mean20": 6.5
+    },
+    {
+      "name": "SUNRISE",
+      "count10": 35,
+      "mean10": 6.88,
+      "count20": 14,
+      "mean20": 5.94
+    },
+    {
+      "name": "Production I.G",
+      "count10": 23,
+      "mean10": 7.05,
+      "count20": 12,
+      "mean20": 6.28
+    },
+    {
+      "name": "MADHOUSE",
+      "count10": 22,
+      "mean10": 6.86,
+      "count20": 13,
+      "mean20": 6.52
+    },
+    {
+      "name": "BONES",
+      "count10": 15,
+      "mean10": 6.93,
+      "count20": 13,
+      "mean20": 6.18
+    },
+    {
+      "name": "SILVER LINK.",
+      "count10": 15,
+      "mean10": 6.77,
+      "count20": 24,
+      "mean20": 5.87
+    },
+    {
+      "name": "动画工房",
+      "count10": 14,
+      "mean10": 6.86,
+      "count20": 17,
+      "mean20": 6.23
+    },
+    {
+      "name": "OLM",
+      "count10": 15,
+      "mean10": 6.74,
+      "count20": 29,
+      "mean20": 6.25
+    },
+    {
+      "name": "MAPPA",
+      "count10": 9,
+      "mean10": 7.0,
+      "count20": 24,
+      "mean20": 6.79
+    },
+    {
+      "name": "P.A.WORKS",
+      "count10": 10,
+      "mean10": 7.04,
+      "count20": 12,
+      "mean20": 6.16
+    },
+    {
+      "name": "京阿尼",
+      "count10": 11,
+      "mean10": 7.46,
+      "count20": 3,
+      "mean20": 6.43
+    }
+  ],
+  "highScore80": [
+    {
+      "period": "1980〜1989",
+      "total": 21,
+      "sequel": 7,
+      "standalone": 14,
+      "sequelShare": 33.3,
+      "original": 13,
+      "originalShare": 61.9,
+      "manga": 7,
+      "novel": 1,
+      "game": 0
+    },
+    {
+      "period": "1990〜1999",
+      "total": 29,
+      "sequel": 5,
+      "standalone": 24,
+      "sequelShare": 17.2,
+      "original": 16,
+      "originalShare": 55.2,
+      "manga": 10,
+      "novel": 2,
+      "game": 0
+    },
+    {
+      "period": "2000〜2004",
+      "total": 31,
+      "sequel": 8,
+      "standalone": 23,
+      "sequelShare": 25.8,
+      "original": 15,
+      "originalShare": 48.4,
+      "manga": 11,
+      "novel": 4,
+      "game": 0
+    },
+    {
+      "period": "2005〜2009",
+      "total": 53,
+      "sequel": 20,
+      "standalone": 33,
+      "sequelShare": 37.7,
+      "original": 16,
+      "originalShare": 30.2,
+      "manga": 23,
+      "novel": 8,
+      "game": 5
+    },
+    {
+      "period": "2010〜2014",
+      "total": 60,
+      "sequel": 29,
+      "standalone": 31,
+      "sequelShare": 48.3,
+      "original": 17,
+      "originalShare": 28.3,
+      "manga": 30,
+      "novel": 7,
+      "game": 3
+    },
+    {
+      "period": "2015〜2019",
+      "total": 48,
+      "sequel": 34,
+      "standalone": 14,
+      "sequelShare": 70.8,
+      "original": 10,
+      "originalShare": 20.8,
+      "manga": 23,
+      "novel": 11,
+      "game": 1
+    },
+    {
+      "period": "2020〜2026",
+      "total": 47,
+      "sequel": 31,
+      "standalone": 16,
+      "sequelShare": 66.0,
+      "original": 9,
+      "originalShare": 19.1,
+      "manga": 23,
+      "novel": 10,
+      "game": 4
+    }
+  ],
+  "highScore85": {
+    "total": 50,
+    "tvCount": 32,
+    "movieCount": 15,
+    "ovaCount": 3,
+    "tvMidLong": 20,
+    "tvCour1Sequel": 8,
+    "tvCour1Standalone": 4,
+    "standaloneCour1Names": [
+      "四叠半神话大系（2010）",
+      "魔法少女小圆（2011）",
+      "乒乓（2014）",
+      "奇巧计程车（2021）"
+    ],
+    "sources": [
+      {
+        "label": "漫画改",
+        "count": 21
+      },
+      {
+        "label": "原创",
+        "count": 19
+      },
+      {
+        "label": "一般 / 文学小说改",
+        "count": 7
+      },
+      {
+        "label": "GAL 改",
+        "count": 2
+      },
+      {
+        "label": "传统轻小说改",
+        "count": 1
+      },
+      {
+        "label": "Web 轻改 / 手游改",
+        "count": 0
+      }
+    ],
+    "topStudios": [
+      {
+        "name": "Production I.G",
+        "count": 7
+      },
+      {
+        "name": "SUNRISE",
+        "count": 6
+      },
+      {
+        "name": "MADHOUSE",
+        "count": 5
+      },
+      {
+        "name": "京阿尼",
+        "count": 5
+      },
+      {
+        "name": "GAINAX",
+        "count": 4
+      },
+      {
+        "name": "ARTLAND",
+        "count": 3
+      },
+      {
+        "name": "SHAFT",
+        "count": 3
+      }
+    ],
+    "byPeriod": [
+      {
+        "period": "1980〜1989",
+        "total": 6,
+        "sequel": 3,
+        "standalone": 3
+      },
+      {
+        "period": "1990〜1999",
+        "total": 9,
+        "sequel": 2,
+        "standalone": 7
+      },
+      {
+        "period": "2000〜2004",
+        "total": 6,
+        "sequel": 2,
+        "standalone": 4
+      },
+      {
+        "period": "2005〜2009",
+        "total": 9,
+        "sequel": 3,
+        "standalone": 6
+      },
+      {
+        "period": "2010〜2014",
+        "total": 11,
+        "sequel": 5,
+        "standalone": 6
+      },
+      {
+        "period": "2015〜2019",
+        "total": 5,
+        "sequel": 5,
+        "standalone": 0
+      },
+      {
+        "period": "2020〜2026",
+        "total": 4,
+        "sequel": 2,
+        "standalone": 2
+      }
+    ]
+  },
+  "midTier": [
+    {
+      "period": "2005〜2009",
+      "total": 248,
+      "mangaShare": 41.1,
+      "webShare": 0.0,
+      "tradLnShare": 16.9,
+      "pureOrigShare": 16.1,
+      "cour1Share": 46.8,
+      "cour2Share": 33.5,
+      "sequelShare": 16.9
+    },
+    {
+      "period": "2010〜2014",
+      "total": 338,
+      "mangaShare": 37.3,
+      "webShare": 0.9,
+      "tradLnShare": 17.2,
+      "pureOrigShare": 17.2,
+      "cour1Share": 67.5,
+      "cour2Share": 13.3,
+      "sequelShare": 26.6
+    },
+    {
+      "period": "2015〜2019",
+      "total": 422,
+      "mangaShare": 51.2,
+      "webShare": 4.3,
+      "tradLnShare": 6.2,
+      "pureOrigShare": 18.5,
+      "cour1Share": 76.3,
+      "cour2Share": 12.8,
+      "sequelShare": 28.7
+    },
+    {
+      "period": "2020〜2024",
+      "total": 328,
+      "mangaShare": 61.0,
+      "webShare": 10.4,
+      "tradLnShare": 4.6,
+      "pureOrigShare": 11.0,
+      "cour1Share": 78.4,
+      "cour2Share": 13.4,
+      "sequelShare": 30.8
+    }
+  ]
+}

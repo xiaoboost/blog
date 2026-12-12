@@ -1,0 +1,1974 @@
+{
+  "scope": {
+    "totalSubjects": 10375,
+    "nonNsfw": 9050,
+    "nsfw404": 1325,
+    "commentsTotal": 3109365,
+    "ratedComments": 2864763,
+    "usersTotal": 106328,
+    "usersOk": 106317,
+    "ratedUsers": 99529,
+    "fullMean": 6.422,
+    "commentMean": 6.323,
+    "diff": -0.099,
+    "pearsonR": 0.9676,
+    "mae": 0.208,
+    "within03Pct": 77.6,
+    "within05Pct": 92.5,
+    "annualCompare": [
+      {
+        "year": 2000,
+        "n": 94,
+        "fullMean": 6.773,
+        "commentMean": 6.703,
+        "diff": -0.071
+      },
+      {
+        "year": 2001,
+        "n": 110,
+        "fullMean": 6.766,
+        "commentMean": 6.684,
+        "diff": -0.082
+      },
+      {
+        "year": 2002,
+        "n": 128,
+        "fullMean": 6.784,
+        "commentMean": 6.703,
+        "diff": -0.081
+      },
+      {
+        "year": 2003,
+        "n": 138,
+        "fullMean": 6.692,
+        "commentMean": 6.582,
+        "diff": -0.11
+      },
+      {
+        "year": 2004,
+        "n": 173,
+        "fullMean": 6.61,
+        "commentMean": 6.5,
+        "diff": -0.11
+      },
+      {
+        "year": 2005,
+        "n": 173,
+        "fullMean": 6.644,
+        "commentMean": 6.508,
+        "diff": -0.136
+      },
+      {
+        "year": 2006,
+        "n": 219,
+        "fullMean": 6.639,
+        "commentMean": 6.512,
+        "diff": -0.127
+      },
+      {
+        "year": 2007,
+        "n": 227,
+        "fullMean": 6.696,
+        "commentMean": 6.579,
+        "diff": -0.117
+      },
+      {
+        "year": 2008,
+        "n": 219,
+        "fullMean": 6.795,
+        "commentMean": 6.694,
+        "diff": -0.101
+      },
+      {
+        "year": 2009,
+        "n": 255,
+        "fullMean": 6.804,
+        "commentMean": 6.725,
+        "diff": -0.078
+      },
+      {
+        "year": 2010,
+        "n": 273,
+        "fullMean": 6.693,
+        "commentMean": 6.658,
+        "diff": -0.035
+      },
+      {
+        "year": 2011,
+        "n": 317,
+        "fullMean": 6.666,
+        "commentMean": 6.626,
+        "diff": -0.04
+      },
+      {
+        "year": 2012,
+        "n": 355,
+        "fullMean": 6.649,
+        "commentMean": 6.618,
+        "diff": -0.031
+      },
+      {
+        "year": 2013,
+        "n": 372,
+        "fullMean": 6.604,
+        "commentMean": 6.544,
+        "diff": -0.06
+      },
+      {
+        "year": 2014,
+        "n": 395,
+        "fullMean": 6.515,
+        "commentMean": 6.453,
+        "diff": -0.061
+      },
+      {
+        "year": 2015,
+        "n": 392,
+        "fullMean": 6.415,
+        "commentMean": 6.329,
+        "diff": -0.086
+      },
+      {
+        "year": 2016,
+        "n": 426,
+        "fullMean": 6.38,
+        "commentMean": 6.324,
+        "diff": -0.056
+      },
+      {
+        "year": 2017,
+        "n": 397,
+        "fullMean": 6.302,
+        "commentMean": 6.192,
+        "diff": -0.11
+      },
+      {
+        "year": 2018,
+        "n": 394,
+        "fullMean": 6.299,
+        "commentMean": 6.209,
+        "diff": -0.09
+      },
+      {
+        "year": 2019,
+        "n": 364,
+        "fullMean": 6.286,
+        "commentMean": 6.157,
+        "diff": -0.129
+      },
+      {
+        "year": 2020,
+        "n": 344,
+        "fullMean": 6.254,
+        "commentMean": 6.145,
+        "diff": -0.109
+      },
+      {
+        "year": 2021,
+        "n": 393,
+        "fullMean": 6.235,
+        "commentMean": 6.104,
+        "diff": -0.131
+      },
+      {
+        "year": 2022,
+        "n": 404,
+        "fullMean": 6.083,
+        "commentMean": 5.933,
+        "diff": -0.15
+      },
+      {
+        "year": 2023,
+        "n": 413,
+        "fullMean": 6.04,
+        "commentMean": 5.892,
+        "diff": -0.149
+      },
+      {
+        "year": 2024,
+        "n": 393,
+        "fullMean": 5.917,
+        "commentMean": 5.749,
+        "diff": -0.167
+      },
+      {
+        "year": 2025,
+        "n": 386,
+        "fullMean": 5.86,
+        "commentMean": 5.709,
+        "diff": -0.151
+      },
+      {
+        "year": 2026,
+        "n": 356,
+        "fullMean": 5.951,
+        "commentMean": 5.809,
+        "diff": -0.142
+      }
+    ],
+    "joinCurve": [
+      {
+        "year": 2008,
+        "users": 152,
+        "ratedComments": 4711,
+        "offset": 0.008
+      },
+      {
+        "year": 2009,
+        "users": 1346,
+        "ratedComments": 36871,
+        "offset": 0.088
+      },
+      {
+        "year": 2010,
+        "users": 1466,
+        "ratedComments": 40634,
+        "offset": 0.215
+      },
+      {
+        "year": 2011,
+        "users": 5288,
+        "ratedComments": 136701,
+        "offset": 0.114
+      },
+      {
+        "year": 2012,
+        "users": 3096,
+        "ratedComments": 96564,
+        "offset": -0.028
+      },
+      {
+        "year": 2013,
+        "users": 3110,
+        "ratedComments": 97852,
+        "offset": -0.079
+      },
+      {
+        "year": 2014,
+        "users": 2444,
+        "ratedComments": 106020,
+        "offset": -0.121
+      },
+      {
+        "year": 2015,
+        "users": 2927,
+        "ratedComments": 119065,
+        "offset": -0.169
+      },
+      {
+        "year": 2016,
+        "users": 3259,
+        "ratedComments": 122010,
+        "offset": -0.135
+      },
+      {
+        "year": 2017,
+        "users": 4220,
+        "ratedComments": 151804,
+        "offset": -0.151
+      },
+      {
+        "year": 2018,
+        "users": 5040,
+        "ratedComments": 162973,
+        "offset": -0.102
+      },
+      {
+        "year": 2019,
+        "users": 4459,
+        "ratedComments": 151427,
+        "offset": -0.121
+      },
+      {
+        "year": 2020,
+        "users": 5342,
+        "ratedComments": 181850,
+        "offset": -0.208
+      },
+      {
+        "year": 2021,
+        "users": 7444,
+        "ratedComments": 248980,
+        "offset": -0.127
+      },
+      {
+        "year": 2022,
+        "users": 10192,
+        "ratedComments": 318820,
+        "offset": -0.166
+      },
+      {
+        "year": 2023,
+        "users": 10668,
+        "ratedComments": 305998,
+        "offset": -0.133
+      },
+      {
+        "year": 2024,
+        "users": 10947,
+        "ratedComments": 282244,
+        "offset": -0.121
+      },
+      {
+        "year": 2025,
+        "users": 12407,
+        "ratedComments": 229474,
+        "offset": 0.003
+      },
+      {
+        "year": 2026,
+        "users": 5730,
+        "ratedComments": 70765,
+        "offset": 0.053
+      }
+    ]
+  },
+  "decomposition": {
+    "cohortShares": [
+      {
+        "key": "08-14",
+        "label": "2008〜2014",
+        "comments": 519353,
+        "share": 18.1
+      },
+      {
+        "key": "15-19",
+        "label": "2015〜2019",
+        "comments": 707279,
+        "share": 24.7
+      },
+      {
+        "key": "20-26",
+        "label": "2020〜2026",
+        "comments": 1638131,
+        "share": 57.2
+      }
+    ],
+    "veteranEarlyActive": 13409,
+    "veteranStillActive": 1756,
+    "veteranRetentionPct": 13.1,
+    "mean10": 7.232,
+    "mean20": 6.535,
+    "totalDrop": -0.697,
+    "counterfactual20": 6.545,
+    "withinCellDrop": -0.687,
+    "mixEffect": -0.01,
+    "cellMatrix": [
+      {
+        "era": "08-14",
+        "label": "2008〜2014",
+        "cells": [
+          {
+            "watch": "0-49",
+            "watchLabel": "0〜49",
+            "mean10": 7.691,
+            "mean20": 6.747,
+            "drop": -0.944,
+            "n10": 22917,
+            "n20": 1459
+          },
+          {
+            "watch": "50-149",
+            "watchLabel": "50〜149",
+            "mean10": 7.25,
+            "mean20": 6.505,
+            "drop": -0.745,
+            "n10": 20317,
+            "n20": 2214
+          },
+          {
+            "watch": "150-299",
+            "watchLabel": "150〜299",
+            "mean10": 7.118,
+            "mean20": 6.615,
+            "drop": -0.503,
+            "n10": 26553,
+            "n20": 4384
+          },
+          {
+            "watch": "300-499",
+            "watchLabel": "300〜499",
+            "mean10": 6.997,
+            "mean20": 6.579,
+            "drop": -0.418,
+            "n10": 26309,
+            "n20": 7192
+          },
+          {
+            "watch": "500-999",
+            "watchLabel": "500〜999",
+            "mean10": 6.955,
+            "mean20": 6.531,
+            "drop": -0.424,
+            "n10": 30734,
+            "n20": 14341
+          },
+          {
+            "watch": "1000+",
+            "watchLabel": "1,000+",
+            "mean10": 6.747,
+            "mean20": 6.229,
+            "drop": -0.518,
+            "n10": 20940,
+            "n20": 21372
+          }
+        ]
+      },
+      {
+        "era": "15-19",
+        "label": "2015〜2019",
+        "cells": [
+          {
+            "watch": "0-49",
+            "watchLabel": "0〜49",
+            "mean10": 7.894,
+            "mean20": 6.884,
+            "drop": -1.01,
+            "n10": 7835,
+            "n20": 8078
+          },
+          {
+            "watch": "50-149",
+            "watchLabel": "50〜149",
+            "mean10": 7.449,
+            "mean20": 6.774,
+            "drop": -0.675,
+            "n10": 11561,
+            "n20": 11416
+          },
+          {
+            "watch": "150-299",
+            "watchLabel": "150〜299",
+            "mean10": 7.267,
+            "mean20": 6.695,
+            "drop": -0.572,
+            "n10": 18219,
+            "n20": 20392
+          },
+          {
+            "watch": "300-499",
+            "watchLabel": "300〜499",
+            "mean10": 7.134,
+            "mean20": 6.593,
+            "drop": -0.541,
+            "n10": 17976,
+            "n20": 26245
+          },
+          {
+            "watch": "500-999",
+            "watchLabel": "500〜999",
+            "mean10": 7.029,
+            "mean20": 6.333,
+            "drop": -0.696,
+            "n10": 21492,
+            "n20": 44531
+          },
+          {
+            "watch": "1000+",
+            "watchLabel": "1,000+",
+            "mean10": 6.692,
+            "mean20": 6.092,
+            "drop": -0.6,
+            "n10": 16863,
+            "n20": 36761
+          }
+        ]
+      },
+      {
+        "era": "20-26",
+        "label": "2020〜2026",
+        "cells": [
+          {
+            "watch": "0-49",
+            "watchLabel": "0〜49",
+            "mean10": 8.053,
+            "mean20": 7.139,
+            "drop": -0.914,
+            "n10": 17369,
+            "n20": 54219
+          },
+          {
+            "watch": "50-149",
+            "watchLabel": "50〜149",
+            "mean10": 7.645,
+            "mean20": 6.854,
+            "drop": -0.791,
+            "n10": 31302,
+            "n20": 76245
+          },
+          {
+            "watch": "150-299",
+            "watchLabel": "150〜299",
+            "mean10": 7.448,
+            "mean20": 6.688,
+            "drop": -0.759,
+            "n10": 41507,
+            "n20": 97761
+          },
+          {
+            "watch": "300-499",
+            "watchLabel": "300〜499",
+            "mean10": 7.263,
+            "mean20": 6.524,
+            "drop": -0.739,
+            "n10": 37263,
+            "n20": 91340
+          },
+          {
+            "watch": "500-999",
+            "watchLabel": "500〜999",
+            "mean10": 7.093,
+            "mean20": 6.274,
+            "drop": -0.819,
+            "n10": 36025,
+            "n20": 88467
+          },
+          {
+            "watch": "1000+",
+            "watchLabel": "1,000+",
+            "mean10": 6.765,
+            "mean20": 5.891,
+            "drop": -0.874,
+            "n10": 17835,
+            "n20": 42293
+          }
+        ]
+      }
+    ],
+    "realtimeEraShare": [
+      {
+        "year": 2010,
+        "total": 7383,
+        "s08": 100.0,
+        "s15": 0.0,
+        "s20": 0.0
+      },
+      {
+        "year": 2011,
+        "total": 22436,
+        "s08": 100.0,
+        "s15": 0.0,
+        "s20": 0.0
+      },
+      {
+        "year": 2012,
+        "total": 21340,
+        "s08": 100.0,
+        "s15": 0.0,
+        "s20": 0.0
+      },
+      {
+        "year": 2013,
+        "total": 24986,
+        "s08": 100.0,
+        "s15": 0.0,
+        "s20": 0.0
+      },
+      {
+        "year": 2014,
+        "total": 29146,
+        "s08": 90.3,
+        "s15": 9.7,
+        "s20": 0.0
+      },
+      {
+        "year": 2015,
+        "total": 25503,
+        "s08": 73.3,
+        "s15": 26.7,
+        "s20": 0.0
+      },
+      {
+        "year": 2016,
+        "total": 27714,
+        "s08": 58.2,
+        "s15": 41.8,
+        "s20": 0.0
+      },
+      {
+        "year": 2017,
+        "total": 32039,
+        "s08": 41.2,
+        "s15": 58.8,
+        "s20": 0.0
+      },
+      {
+        "year": 2018,
+        "total": 39962,
+        "s08": 31.9,
+        "s15": 68.1,
+        "s20": 0.0
+      },
+      {
+        "year": 2019,
+        "total": 32608,
+        "s08": 25.5,
+        "s15": 66.9,
+        "s20": 7.6
+      },
+      {
+        "year": 2020,
+        "total": 38905,
+        "s08": 20.0,
+        "s15": 54.8,
+        "s20": 25.2
+      },
+      {
+        "year": 2021,
+        "total": 63478,
+        "s08": 15.0,
+        "s15": 41.5,
+        "s20": 43.5
+      },
+      {
+        "year": 2022,
+        "total": 87906,
+        "s08": 10.5,
+        "s15": 30.4,
+        "s20": 59.1
+      },
+      {
+        "year": 2023,
+        "total": 114205,
+        "s08": 8.1,
+        "s15": 24.1,
+        "s20": 67.8
+      },
+      {
+        "year": 2024,
+        "total": 142624,
+        "s08": 6.2,
+        "s15": 17.9,
+        "s20": 75.9
+      },
+      {
+        "year": 2025,
+        "total": 166074,
+        "s08": 5.0,
+        "s15": 13.8,
+        "s20": 81.2
+      }
+    ],
+    "annualEraMeans": [
+      {
+        "year": 2010,
+        "n": 82,
+        "m08": 6.96,
+        "m15": 6.777,
+        "m20": 6.668
+      },
+      {
+        "year": 2011,
+        "n": 114,
+        "m08": 7.011,
+        "m15": 6.7,
+        "m20": 6.651
+      },
+      {
+        "year": 2012,
+        "n": 127,
+        "m08": 6.915,
+        "m15": 6.66,
+        "m20": 6.628
+      },
+      {
+        "year": 2013,
+        "n": 151,
+        "m08": 6.77,
+        "m15": 6.549,
+        "m20": 6.485
+      },
+      {
+        "year": 2014,
+        "n": 170,
+        "m08": 6.555,
+        "m15": 6.392,
+        "m20": 6.459
+      },
+      {
+        "year": 2015,
+        "n": 165,
+        "m08": 6.427,
+        "m15": 6.378,
+        "m20": 6.308
+      },
+      {
+        "year": 2016,
+        "n": 193,
+        "m08": 6.414,
+        "m15": 6.277,
+        "m20": 6.166
+      },
+      {
+        "year": 2017,
+        "n": 165,
+        "m08": 6.326,
+        "m15": 6.198,
+        "m20": 6.223
+      },
+      {
+        "year": 2018,
+        "n": 189,
+        "m08": 6.334,
+        "m15": 6.184,
+        "m20": 6.121
+      },
+      {
+        "year": 2019,
+        "n": 145,
+        "m08": 6.154,
+        "m15": 5.98,
+        "m20": 5.97
+      },
+      {
+        "year": 2020,
+        "n": 139,
+        "m08": 6.301,
+        "m15": 6.199,
+        "m20": 6.11
+      },
+      {
+        "year": 2021,
+        "n": 171,
+        "m08": 6.002,
+        "m15": 5.969,
+        "m20": 5.922
+      },
+      {
+        "year": 2022,
+        "n": 176,
+        "m08": 6.017,
+        "m15": 5.992,
+        "m20": 5.87
+      },
+      {
+        "year": 2023,
+        "n": 205,
+        "m08": 5.869,
+        "m15": 5.766,
+        "m20": 5.739
+      },
+      {
+        "year": 2024,
+        "n": 207,
+        "m08": 5.665,
+        "m15": 5.591,
+        "m20": 5.587
+      },
+      {
+        "year": 2025,
+        "n": 213,
+        "m08": 5.658,
+        "m15": 5.615,
+        "m20": 5.653
+      }
+    ]
+  },
+  "scoringHabits": {
+    "realtimeDrop": [
+      {
+        "year": 2010,
+        "doneShare": 78.1,
+        "doneMean": 7.56,
+        "doingShare": 11.0,
+        "doingMean": 7.72,
+        "droppedShare": 6.6,
+        "droppedMean": 4.83
+      },
+      {
+        "year": 2011,
+        "doneShare": 69.9,
+        "doneMean": 7.71,
+        "doingShare": 19.1,
+        "doingMean": 8.01,
+        "droppedShare": 6.7,
+        "droppedMean": 5.03
+      },
+      {
+        "year": 2012,
+        "doneShare": 80.4,
+        "doneMean": 7.35,
+        "doingShare": 10.0,
+        "doingMean": 7.64,
+        "droppedShare": 6.3,
+        "droppedMean": 5.09
+      },
+      {
+        "year": 2013,
+        "doneShare": 82.0,
+        "doneMean": 7.05,
+        "doingShare": 8.6,
+        "doingMean": 7.54,
+        "droppedShare": 6.8,
+        "droppedMean": 4.73
+      },
+      {
+        "year": 2014,
+        "doneShare": 85.1,
+        "doneMean": 6.99,
+        "doingShare": 5.3,
+        "doingMean": 7.35,
+        "droppedShare": 7.3,
+        "droppedMean": 4.57
+      },
+      {
+        "year": 2015,
+        "doneShare": 86.1,
+        "doneMean": 6.8,
+        "doingShare": 4.9,
+        "doingMean": 7.28,
+        "droppedShare": 6.9,
+        "droppedMean": 4.46
+      },
+      {
+        "year": 2016,
+        "doneShare": 87.6,
+        "doneMean": 6.76,
+        "doingShare": 3.9,
+        "doingMean": 7.18,
+        "droppedShare": 6.6,
+        "droppedMean": 4.57
+      },
+      {
+        "year": 2017,
+        "doneShare": 87.7,
+        "doneMean": 6.89,
+        "doingShare": 4.0,
+        "doingMean": 7.24,
+        "droppedShare": 6.5,
+        "droppedMean": 4.37
+      },
+      {
+        "year": 2018,
+        "doneShare": 86.8,
+        "doneMean": 6.78,
+        "doingShare": 5.3,
+        "doingMean": 7.36,
+        "droppedShare": 6.1,
+        "droppedMean": 4.44
+      },
+      {
+        "year": 2019,
+        "doneShare": 87.3,
+        "doneMean": 6.72,
+        "doingShare": 4.1,
+        "doingMean": 7.4,
+        "droppedShare": 6.8,
+        "droppedMean": 4.28
+      },
+      {
+        "year": 2020,
+        "doneShare": 89.8,
+        "doneMean": 6.69,
+        "doingShare": 3.7,
+        "doingMean": 7.32,
+        "droppedShare": 5.0,
+        "droppedMean": 4.46
+      },
+      {
+        "year": 2021,
+        "doneShare": 89.0,
+        "doneMean": 6.72,
+        "doingShare": 3.6,
+        "doingMean": 7.16,
+        "droppedShare": 5.9,
+        "droppedMean": 4.35
+      },
+      {
+        "year": 2022,
+        "doneShare": 89.2,
+        "doneMean": 6.77,
+        "doingShare": 4.2,
+        "doingMean": 7.3,
+        "droppedShare": 4.8,
+        "droppedMean": 4.4
+      },
+      {
+        "year": 2023,
+        "doneShare": 87.3,
+        "doneMean": 6.57,
+        "doingShare": 4.9,
+        "doingMean": 7.15,
+        "droppedShare": 6.1,
+        "droppedMean": 4.29
+      },
+      {
+        "year": 2024,
+        "doneShare": 86.5,
+        "doneMean": 6.36,
+        "doingShare": 5.0,
+        "doingMean": 6.72,
+        "droppedShare": 6.7,
+        "droppedMean": 4.21
+      },
+      {
+        "year": 2025,
+        "doneShare": 86.6,
+        "doneMean": 6.36,
+        "doingShare": 6.0,
+        "doingMean": 6.66,
+        "droppedShare": 6.0,
+        "droppedMean": 4.05
+      }
+    ],
+    "cooling": [
+      {
+        "period": "2008〜2011",
+        "n": 165,
+        "early": 7.2,
+        "late": 6.82,
+        "delta": -0.38,
+        "lowerPct": 79.4
+      },
+      {
+        "period": "2012〜2015",
+        "n": 504,
+        "early": 6.65,
+        "late": 6.48,
+        "delta": -0.17,
+        "lowerPct": 68.8
+      },
+      {
+        "period": "2016〜2019",
+        "n": 543,
+        "early": 6.32,
+        "late": 6.21,
+        "delta": -0.11,
+        "lowerPct": 61.9
+      },
+      {
+        "period": "2020〜2022",
+        "n": 361,
+        "early": 6.16,
+        "late": 6.1,
+        "delta": -0.05,
+        "lowerPct": 54.3
+      }
+    ],
+    "scaleUsage": [
+      {
+        "era": "08-14",
+        "label": "2008〜2014",
+        "users": 3816,
+        "ever12Pct": 40.7,
+        "share12Pct": 1.55,
+        "share10Pct": 4.54,
+        "meanSD": 1.44
+      },
+      {
+        "era": "15-19",
+        "label": "2015〜2019",
+        "users": 5095,
+        "ever12Pct": 49.9,
+        "share12Pct": 1.96,
+        "share10Pct": 3.62,
+        "meanSD": 1.49
+      },
+      {
+        "era": "20-26",
+        "label": "2020〜2026",
+        "users": 14522,
+        "ever12Pct": 51.3,
+        "share12Pct": 2.18,
+        "share10Pct": 4.34,
+        "meanSD": 1.53
+      }
+    ]
+  },
+  "watchCountStrictness": {
+    "allCurves": [
+      {
+        "era": "08-14",
+        "label": "2008〜2014",
+        "points": [
+          {
+            "watch": "0-49",
+            "label": "0〜49",
+            "offset": 0.3,
+            "users": 1257
+          },
+          {
+            "watch": "50-149",
+            "label": "50〜149",
+            "offset": 0.153,
+            "users": 1279
+          },
+          {
+            "watch": "150-299",
+            "label": "150〜299",
+            "offset": 0.118,
+            "users": 1115
+          },
+          {
+            "watch": "300-499",
+            "label": "300〜499",
+            "offset": 0.08,
+            "users": 823
+          },
+          {
+            "watch": "500-999",
+            "label": "500〜999",
+            "offset": 0.053,
+            "users": 724
+          },
+          {
+            "watch": "1000+",
+            "label": "1,000+",
+            "offset": -0.068,
+            "users": 338
+          }
+        ]
+      },
+      {
+        "era": "15-19",
+        "label": "2015〜2019",
+        "points": [
+          {
+            "watch": "0-49",
+            "label": "0〜49",
+            "offset": 0.157,
+            "users": 1458
+          },
+          {
+            "watch": "50-149",
+            "label": "50〜149",
+            "offset": 0.042,
+            "users": 1548
+          },
+          {
+            "watch": "150-299",
+            "label": "150〜299",
+            "offset": -0.021,
+            "users": 1509
+          },
+          {
+            "watch": "300-499",
+            "label": "300〜499",
+            "offset": -0.048,
+            "users": 1151
+          },
+          {
+            "watch": "500-999",
+            "label": "500〜999",
+            "offset": -0.09,
+            "users": 1056
+          },
+          {
+            "watch": "1000+",
+            "label": "1,000+",
+            "offset": -0.209,
+            "users": 418
+          }
+        ]
+      },
+      {
+        "era": "20-26",
+        "label": "2020〜2026",
+        "points": [
+          {
+            "watch": "0-49",
+            "label": "0〜49",
+            "offset": 0.159,
+            "users": 4757
+          },
+          {
+            "watch": "50-149",
+            "label": "50〜149",
+            "offset": 0.042,
+            "users": 5688
+          },
+          {
+            "watch": "150-299",
+            "label": "150〜299",
+            "offset": -0.016,
+            "users": 4789
+          },
+          {
+            "watch": "300-499",
+            "label": "300〜499",
+            "offset": -0.083,
+            "users": 3069
+          },
+          {
+            "watch": "500-999",
+            "label": "500〜999",
+            "offset": -0.153,
+            "users": 1990
+          },
+          {
+            "watch": "1000+",
+            "label": "1,000+",
+            "offset": -0.349,
+            "users": 583
+          }
+        ]
+      }
+    ],
+    "newCurves": [
+      {
+        "era": "08-14",
+        "label": "2008〜2014",
+        "points": [
+          {
+            "watch": "0-49",
+            "label": "0〜49",
+            "offset": 0.006,
+            "users": 117
+          },
+          {
+            "watch": "50-149",
+            "label": "50〜149",
+            "offset": -0.076,
+            "users": 172
+          },
+          {
+            "watch": "150-299",
+            "label": "150〜299",
+            "offset": -0.021,
+            "users": 288
+          },
+          {
+            "watch": "300-499",
+            "label": "300〜499",
+            "offset": -0.073,
+            "users": 289
+          },
+          {
+            "watch": "500-999",
+            "label": "500〜999",
+            "offset": -0.034,
+            "users": 388
+          },
+          {
+            "watch": "1000+",
+            "label": "1,000+",
+            "offset": -0.104,
+            "users": 240
+          }
+        ]
+      },
+      {
+        "era": "15-19",
+        "label": "2015〜2019",
+        "points": [
+          {
+            "watch": "0-49",
+            "label": "0〜49",
+            "offset": -0.035,
+            "users": 643
+          },
+          {
+            "watch": "50-149",
+            "label": "50〜149",
+            "offset": -0.026,
+            "users": 776
+          },
+          {
+            "watch": "150-299",
+            "label": "150〜299",
+            "offset": -0.073,
+            "users": 1014
+          },
+          {
+            "watch": "300-499",
+            "label": "300〜499",
+            "offset": -0.06,
+            "users": 869
+          },
+          {
+            "watch": "500-999",
+            "label": "500〜999",
+            "offset": -0.131,
+            "users": 880
+          },
+          {
+            "watch": "1000+",
+            "label": "1,000+",
+            "offset": -0.275,
+            "users": 362
+          }
+        ]
+      },
+      {
+        "era": "20-26",
+        "label": "2020〜2026",
+        "points": [
+          {
+            "watch": "0-49",
+            "label": "0〜49",
+            "offset": 0.1,
+            "users": 4837
+          },
+          {
+            "watch": "50-149",
+            "label": "50〜149",
+            "offset": -0.035,
+            "users": 5269
+          },
+          {
+            "watch": "150-299",
+            "label": "150〜299",
+            "offset": -0.075,
+            "users": 4598
+          },
+          {
+            "watch": "300-499",
+            "label": "300〜499",
+            "offset": -0.132,
+            "users": 2990
+          },
+          {
+            "watch": "500-999",
+            "label": "500〜999",
+            "offset": -0.201,
+            "users": 1942
+          },
+          {
+            "watch": "1000+",
+            "label": "1,000+",
+            "offset": -0.43,
+            "users": 567
+          }
+        ]
+      }
+    ]
+  },
+  "watchCountTaste": {
+    "baselineGap": -0.306,
+    "lowBase": 0.058,
+    "highBase": -0.248,
+    "genreTaste": [
+      {
+        "genre": "音乐",
+        "netDiff": 0.09
+      },
+      {
+        "genre": "异世界",
+        "netDiff": 0.084
+      },
+      {
+        "genre": "推理",
+        "netDiff": 0.072
+      },
+      {
+        "genre": "悬疑",
+        "netDiff": 0.066
+      },
+      {
+        "genre": "机战",
+        "netDiff": 0.065
+      },
+      {
+        "genre": "百合",
+        "netDiff": 0.011
+      },
+      {
+        "genre": "日常",
+        "netDiff": -0.025
+      },
+      {
+        "genre": "搞笑",
+        "netDiff": -0.035
+      },
+      {
+        "genre": "治愈",
+        "netDiff": -0.036
+      },
+      {
+        "genre": "催泪",
+        "netDiff": -0.108
+      },
+      {
+        "genre": "泡面番",
+        "netDiff": -0.119
+      }
+    ],
+    "titleExamples": [
+      {
+        "id": 283643,
+        "label": "上低音号 第三季",
+        "group": "controversial",
+        "year": 2024,
+        "fullScore": 5,
+        "lowMean": 4.49,
+        "highMean": 5.33,
+        "rawDiff": 0.84,
+        "netDiff": 1.14,
+        "lowN": 897,
+        "highN": 1148
+      },
+      {
+        "id": 302076,
+        "label": "全员恶玉",
+        "group": "controversial",
+        "year": 2020,
+        "fullScore": 4.7,
+        "lowMean": 4.29,
+        "highMean": 4.82,
+        "rawDiff": 0.53,
+        "netDiff": 0.83,
+        "lowN": 211,
+        "highN": 498
+      },
+      {
+        "id": 454684,
+        "label": "Ave Mujica",
+        "group": "controversial",
+        "year": 2025,
+        "fullScore": 4.1,
+        "lowMean": 3.69,
+        "highMean": 4.02,
+        "rawDiff": 0.33,
+        "netDiff": 0.63,
+        "lowN": 2287,
+        "highN": 1443
+      },
+      {
+        "id": 22505,
+        "label": "EVA 新剧场版：Q",
+        "group": "controversial",
+        "year": 2012,
+        "fullScore": 7.4,
+        "lowMean": 6.91,
+        "highMean": 7.09,
+        "rawDiff": 0.18,
+        "netDiff": 0.49,
+        "lowN": 438,
+        "highN": 650
+      },
+      {
+        "id": 364450,
+        "label": "莉可丽丝",
+        "group": "controversial",
+        "year": 2022,
+        "fullScore": 6.3,
+        "lowMean": 5.9,
+        "highMean": 5.99,
+        "rawDiff": 0.09,
+        "netDiff": 0.39,
+        "lowN": 1338,
+        "highN": 1265
+      },
+      {
+        "id": 1773,
+        "label": "死亡笔记",
+        "group": "classic",
+        "year": 2006,
+        "fullScore": 8.4,
+        "lowMean": 8.35,
+        "highMean": 8.3,
+        "rawDiff": -0.05,
+        "netDiff": 0.26,
+        "lowN": 1636,
+        "highN": 1017
+      },
+      {
+        "id": 265,
+        "label": "新世纪福音战士",
+        "group": "classic",
+        "year": 1995,
+        "fullScore": 8.7,
+        "lowMean": 8.52,
+        "highMean": 8.43,
+        "rawDiff": -0.09,
+        "netDiff": 0.22,
+        "lowN": 2105,
+        "highN": 982
+      },
+      {
+        "id": 1428,
+        "label": "钢之炼金术师 FA",
+        "group": "classic",
+        "year": 2009,
+        "fullScore": 8.8,
+        "lowMean": 8.7,
+        "highMean": 8.6,
+        "rawDiff": -0.1,
+        "netDiff": 0.2,
+        "lowN": 1533,
+        "highN": 821
+      },
+      {
+        "id": 793,
+        "label": "反叛的鲁路修",
+        "group": "classic",
+        "year": 2006,
+        "fullScore": 8.3,
+        "lowMean": 8.39,
+        "highMean": 8.25,
+        "rawDiff": -0.14,
+        "netDiff": 0.17,
+        "lowN": 1094,
+        "highN": 694
+      },
+      {
+        "id": 253,
+        "label": "星际牛仔",
+        "group": "classic",
+        "year": 1998,
+        "fullScore": 9.1,
+        "lowMean": 9.08,
+        "highMean": 8.9,
+        "rawDiff": -0.18,
+        "netDiff": 0.13,
+        "lowN": 1235,
+        "highN": 938
+      },
+      {
+        "id": 88287,
+        "label": "点兔 第 1 季",
+        "group": "light",
+        "year": 2014,
+        "fullScore": 7.3,
+        "lowMean": 7.43,
+        "highMean": 7.07,
+        "rawDiff": -0.36,
+        "netDiff": -0.05,
+        "lowN": 269,
+        "highN": 486
+      },
+      {
+        "id": 328609,
+        "label": "孤独摇滚！",
+        "group": "light",
+        "year": 2022,
+        "fullScore": 8.4,
+        "lowMean": 8.28,
+        "highMean": 7.92,
+        "rawDiff": -0.35,
+        "netDiff": -0.05,
+        "lowN": 3006,
+        "highN": 1487
+      },
+      {
+        "id": 262897,
+        "label": "摇曳露营 第 2 季",
+        "group": "light",
+        "year": 2021,
+        "fullScore": 8.3,
+        "lowMean": 8.59,
+        "highMean": 8.16,
+        "rawDiff": -0.43,
+        "netDiff": -0.13,
+        "lowN": 456,
+        "highN": 659
+      },
+      {
+        "id": 3774,
+        "label": "轻音少女 第 2 季",
+        "group": "light",
+        "year": 2010,
+        "fullScore": 8.4,
+        "lowMean": 8.76,
+        "highMean": 8.32,
+        "rawDiff": -0.45,
+        "netDiff": -0.14,
+        "lowN": 939,
+        "highN": 659
+      },
+      {
+        "id": 891,
+        "label": "续 夏目友人帐",
+        "group": "light",
+        "year": 2009,
+        "fullScore": 8,
+        "lowMean": 8.4,
+        "highMean": 7.57,
+        "rawDiff": -0.83,
+        "netDiff": -0.52,
+        "lowN": 176,
+        "highN": 161
+      },
+      {
+        "id": 2461,
+        "label": "搞笑漫画日和",
+        "group": "light",
+        "year": 2005,
+        "fullScore": 7.8,
+        "lowMean": 8.24,
+        "highMean": 7.19,
+        "rawDiff": -1.05,
+        "netDiff": -0.74,
+        "lowN": 256,
+        "highN": 260
+      }
+    ]
+  },
+  "attentionAndTiers": {
+    "realtimeAttention": [
+      {
+        "year": 2010,
+        "titles": 91,
+        "comments": 7383,
+        "top10Pct": 31.7,
+        "gini": 0.483
+      },
+      {
+        "year": 2011,
+        "titles": 122,
+        "comments": 22436,
+        "top10Pct": 35.4,
+        "gini": 0.522
+      },
+      {
+        "year": 2012,
+        "titles": 141,
+        "comments": 21340,
+        "top10Pct": 31.9,
+        "gini": 0.487
+      },
+      {
+        "year": 2013,
+        "titles": 167,
+        "comments": 24986,
+        "top10Pct": 30.2,
+        "gini": 0.462
+      },
+      {
+        "year": 2014,
+        "titles": 190,
+        "comments": 29146,
+        "top10Pct": 30.9,
+        "gini": 0.469
+      },
+      {
+        "year": 2015,
+        "titles": 183,
+        "comments": 25503,
+        "top10Pct": 32.0,
+        "gini": 0.493
+      },
+      {
+        "year": 2016,
+        "titles": 217,
+        "comments": 27714,
+        "top10Pct": 37.2,
+        "gini": 0.548
+      },
+      {
+        "year": 2017,
+        "titles": 179,
+        "comments": 32039,
+        "top10Pct": 36.2,
+        "gini": 0.543
+      },
+      {
+        "year": 2018,
+        "titles": 203,
+        "comments": 39962,
+        "top10Pct": 38.5,
+        "gini": 0.572
+      },
+      {
+        "year": 2019,
+        "titles": 157,
+        "comments": 32608,
+        "top10Pct": 36.3,
+        "gini": 0.541
+      },
+      {
+        "year": 2020,
+        "titles": 146,
+        "comments": 38905,
+        "top10Pct": 36.3,
+        "gini": 0.555
+      },
+      {
+        "year": 2021,
+        "titles": 185,
+        "comments": 63478,
+        "top10Pct": 39.2,
+        "gini": 0.577
+      },
+      {
+        "year": 2022,
+        "titles": 187,
+        "comments": 87906,
+        "top10Pct": 47.2,
+        "gini": 0.608
+      },
+      {
+        "year": 2023,
+        "titles": 220,
+        "comments": 114205,
+        "top10Pct": 44.6,
+        "gini": 0.59
+      },
+      {
+        "year": 2024,
+        "titles": 225,
+        "comments": 142624,
+        "top10Pct": 45.1,
+        "gini": 0.603
+      },
+      {
+        "year": 2025,
+        "titles": 232,
+        "comments": 166074,
+        "top10Pct": 40.3,
+        "gini": 0.577
+      }
+    ],
+    "popTiers": [
+      {
+        "tier": "<1k",
+        "label": "<1,000 票",
+        "periods": [
+          {
+            "period": "10-14",
+            "label": "2010〜2014",
+            "full12": 1.88,
+            "full910": 4.83,
+            "rt12": 2.59,
+            "rt910": 6.0
+          },
+          {
+            "period": "15-19",
+            "label": "2015〜2019",
+            "full12": 2.62,
+            "full910": 3.21,
+            "rt12": 3.65,
+            "rt910": 3.5
+          },
+          {
+            "period": "20-25",
+            "label": "2020〜2025",
+            "full12": 5.97,
+            "full910": 2.61,
+            "rt12": 7.99,
+            "rt910": 1.79
+          }
+        ]
+      },
+      {
+        "tier": "1k-5k",
+        "label": "1,000〜4,999 票",
+        "periods": [
+          {
+            "period": "10-14",
+            "label": "2010〜2014",
+            "full12": 0.93,
+            "full910": 8.66,
+            "rt12": 1.66,
+            "rt910": 12.42
+          },
+          {
+            "period": "15-19",
+            "label": "2015〜2019",
+            "full12": 2.12,
+            "full910": 5.09,
+            "rt12": 3.48,
+            "rt910": 5.75
+          },
+          {
+            "period": "20-25",
+            "label": "2020〜2025",
+            "full12": 2.65,
+            "full910": 3.5,
+            "rt12": 4.28,
+            "rt910": 2.92
+          }
+        ]
+      },
+      {
+        "tier": "5k+",
+        "label": "5,000+ 票",
+        "periods": [
+          {
+            "period": "10-14",
+            "label": "2010〜2014",
+            "full12": 0.42,
+            "full910": 20.44,
+            "rt12": 1.09,
+            "rt910": 23.95
+          },
+          {
+            "period": "15-19",
+            "label": "2015〜2019",
+            "full12": 0.77,
+            "full910": 15.2,
+            "rt12": 2.07,
+            "rt910": 15.07
+          },
+          {
+            "period": "20-25",
+            "label": "2020〜2025",
+            "full12": 1.14,
+            "full910": 14.85,
+            "rt12": 2.45,
+            "rt910": 13.79
+          }
+        ]
+      }
+    ]
+  },
+  "newVsClassicGap": {
+    "sameUserGap": [
+      {
+        "year": 2011,
+        "newMean": 7.5,
+        "classicMean": 8.15,
+        "sameUserGap": 0.73,
+        "users": 328
+      },
+      {
+        "year": 2012,
+        "newMean": 7.29,
+        "classicMean": 7.93,
+        "sameUserGap": 0.83,
+        "users": 311
+      },
+      {
+        "year": 2013,
+        "newMean": 7.01,
+        "classicMean": 7.71,
+        "sameUserGap": 0.86,
+        "users": 431
+      },
+      {
+        "year": 2014,
+        "newMean": 6.81,
+        "classicMean": 7.57,
+        "sameUserGap": 0.86,
+        "users": 489
+      },
+      {
+        "year": 2015,
+        "newMean": 6.74,
+        "classicMean": 7.7,
+        "sameUserGap": 0.97,
+        "users": 552
+      },
+      {
+        "year": 2016,
+        "newMean": 6.7,
+        "classicMean": 7.66,
+        "sameUserGap": 1.05,
+        "users": 623
+      },
+      {
+        "year": 2017,
+        "newMean": 6.73,
+        "classicMean": 7.64,
+        "sameUserGap": 0.97,
+        "users": 789
+      },
+      {
+        "year": 2018,
+        "newMean": 6.74,
+        "classicMean": 7.66,
+        "sameUserGap": 0.96,
+        "users": 1016
+      },
+      {
+        "year": 2019,
+        "newMean": 6.73,
+        "classicMean": 7.62,
+        "sameUserGap": 0.92,
+        "users": 1172
+      },
+      {
+        "year": 2020,
+        "newMean": 6.66,
+        "classicMean": 7.64,
+        "sameUserGap": 0.94,
+        "users": 1422
+      },
+      {
+        "year": 2021,
+        "newMean": 6.61,
+        "classicMean": 7.61,
+        "sameUserGap": 0.98,
+        "users": 1851
+      },
+      {
+        "year": 2022,
+        "newMean": 6.65,
+        "classicMean": 7.5,
+        "sameUserGap": 0.86,
+        "users": 2792
+      },
+      {
+        "year": 2023,
+        "newMean": 6.48,
+        "classicMean": 7.43,
+        "sameUserGap": 0.96,
+        "users": 3799
+      },
+      {
+        "year": 2024,
+        "newMean": 6.36,
+        "classicMean": 7.38,
+        "sameUserGap": 0.98,
+        "users": 4700
+      },
+      {
+        "year": 2025,
+        "newMean": 6.3,
+        "classicMean": 7.33,
+        "sameUserGap": 0.99,
+        "users": 5741
+      }
+    ],
+    "fixedVsNew": [
+      {
+        "year": 2010,
+        "new12": 2.1,
+        "new910": 23.27,
+        "classic12": 0.75,
+        "classic910": 38.13
+      },
+      {
+        "year": 2011,
+        "new12": 1.08,
+        "new910": 28.15,
+        "classic12": 0.57,
+        "classic910": 38.7
+      },
+      {
+        "year": 2012,
+        "new12": 1.27,
+        "new910": 21.14,
+        "classic12": 0.53,
+        "classic910": 35.85
+      },
+      {
+        "year": 2013,
+        "new12": 1.38,
+        "new910": 14.23,
+        "classic12": 0.67,
+        "classic910": 30.21
+      },
+      {
+        "year": 2014,
+        "new12": 1.92,
+        "new910": 11.02,
+        "classic12": 0.76,
+        "classic910": 31.08
+      },
+      {
+        "year": 2015,
+        "new12": 2.23,
+        "new910": 11.32,
+        "classic12": 0.72,
+        "classic910": 32.76
+      },
+      {
+        "year": 2016,
+        "new12": 2.34,
+        "new910": 8.34,
+        "classic12": 0.68,
+        "classic910": 34.01
+      },
+      {
+        "year": 2017,
+        "new12": 2.52,
+        "new910": 10.4,
+        "classic12": 0.78,
+        "classic910": 33.55
+      },
+      {
+        "year": 2018,
+        "new12": 3.17,
+        "new910": 11.3,
+        "classic12": 0.84,
+        "classic910": 34.08
+      },
+      {
+        "year": 2019,
+        "new12": 2.94,
+        "new910": 11.27,
+        "classic12": 0.58,
+        "classic910": 35.22
+      },
+      {
+        "year": 2020,
+        "new12": 2.65,
+        "new910": 8.62,
+        "classic12": 0.62,
+        "classic910": 35.14
+      },
+      {
+        "year": 2021,
+        "new12": 2.91,
+        "new910": 10.51,
+        "classic12": 1.03,
+        "classic910": 35.24
+      },
+      {
+        "year": 2022,
+        "new12": 2.85,
+        "new910": 11.85,
+        "classic12": 1.03,
+        "classic910": 34.4
+      },
+      {
+        "year": 2023,
+        "new12": 3.09,
+        "new910": 9.75,
+        "classic12": 0.68,
+        "classic910": 33.27
+      },
+      {
+        "year": 2024,
+        "new12": 3.75,
+        "new910": 8.74,
+        "classic12": 0.81,
+        "classic910": 32.16
+      },
+      {
+        "year": 2025,
+        "new12": 4.33,
+        "new910": 6.69,
+        "classic12": 0.94,
+        "classic910": 32.81
+      }
+    ]
+  },
+  "premiereAccounts": [
+    {
+      "minTitles": 3,
+      "all": {
+        "earlyUsers": 4053,
+        "lateUsers": 14930,
+        "earlyMean": 7.218,
+        "lateMean": 6.56,
+        "change": -0.659
+      },
+      "paired": {
+        "earlyUsers": 503,
+        "lateUsers": 503,
+        "earlyMean": 6.709,
+        "lateMean": 6.651,
+        "change": -0.058
+      },
+      "pairedChangeCounts": {
+        "downAtLeastHalf": 135,
+        "underHalf": 246,
+        "upAtLeastHalf": 122
+      }
+    },
+    {
+      "minTitles": 5,
+      "all": {
+        "earlyUsers": 2775,
+        "lateUsers": 10676,
+        "earlyMean": 7.091,
+        "lateMean": 6.499,
+        "change": -0.592
+      },
+      "paired": {
+        "earlyUsers": 345,
+        "lateUsers": 345,
+        "earlyMean": 6.681,
+        "lateMean": 6.618,
+        "change": -0.063
+      },
+      "pairedChangeCounts": {
+        "downAtLeastHalf": 89,
+        "underHalf": 182,
+        "upAtLeastHalf": 74
+      }
+    }
+  ]
+}
