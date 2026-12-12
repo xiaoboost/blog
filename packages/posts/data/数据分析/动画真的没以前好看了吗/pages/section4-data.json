@@ -1,0 +1,2073 @@
+{
+  "meta": {
+    "jptvFull15_200": 981844,
+    "jptvStrictRule": 25091,
+    "jptvTotal": 1006935,
+    "jptvNoLeakScaleN": 870123,
+    "totalTaggedSnapshot": 1172511,
+    "auditR": 0.738,
+    "auditMAE": 0.956,
+    "sarAccuracy": 99.5,
+    "dimLabels": {
+      "craft": "制作视听",
+      "story": "剧情节奏",
+      "novelty": "创意新意",
+      "char": "角色情感",
+      "fun": "轻松趣味",
+      "adapt": "改编系列",
+      "meta": "场外情绪"
+    }
+  },
+  "styleShift": {
+    "annualLength": [
+      {
+        "year": 2010,
+        "avgLen": 15.3,
+        "ge50Pct": 3.1,
+        "short1_4Pct": 11.9,
+        "total": 14008
+      },
+      {
+        "year": 2011,
+        "avgLen": 16.9,
+        "ge50Pct": 4.6,
+        "short1_4Pct": 11.4,
+        "total": 50659
+      },
+      {
+        "year": 2012,
+        "avgLen": 20.9,
+        "ge50Pct": 8.3,
+        "short1_4Pct": 9.9,
+        "total": 51321
+      },
+      {
+        "year": 2013,
+        "avgLen": 25.5,
+        "ge50Pct": 13.1,
+        "short1_4Pct": 9.8,
+        "total": 70277
+      },
+      {
+        "year": 2014,
+        "avgLen": 29.7,
+        "ge50Pct": 16.7,
+        "short1_4Pct": 8.7,
+        "total": 72536
+      },
+      {
+        "year": 2015,
+        "avgLen": 33.7,
+        "ge50Pct": 20.3,
+        "short1_4Pct": 7.4,
+        "total": 75557
+      },
+      {
+        "year": 2016,
+        "avgLen": 34.5,
+        "ge50Pct": 21.3,
+        "short1_4Pct": 8.5,
+        "total": 78155
+      },
+      {
+        "year": 2017,
+        "avgLen": 36.0,
+        "ge50Pct": 22.7,
+        "short1_4Pct": 7.5,
+        "total": 90858
+      },
+      {
+        "year": 2018,
+        "avgLen": 35.7,
+        "ge50Pct": 22.6,
+        "short1_4Pct": 8.3,
+        "total": 111929
+      },
+      {
+        "year": 2019,
+        "avgLen": 36.4,
+        "ge50Pct": 23.0,
+        "short1_4Pct": 8.3,
+        "total": 115013
+      },
+      {
+        "year": 2020,
+        "avgLen": 37.0,
+        "ge50Pct": 23.5,
+        "short1_4Pct": 8.8,
+        "total": 136943
+      },
+      {
+        "year": 2021,
+        "avgLen": 36.7,
+        "ge50Pct": 23.2,
+        "short1_4Pct": 11.3,
+        "total": 183139
+      },
+      {
+        "year": 2022,
+        "avgLen": 36.9,
+        "ge50Pct": 23.2,
+        "short1_4Pct": 11.7,
+        "total": 260516
+      },
+      {
+        "year": 2023,
+        "avgLen": 40.4,
+        "ge50Pct": 24.1,
+        "short1_4Pct": 11.5,
+        "total": 353345
+      },
+      {
+        "year": 2024,
+        "avgLen": 46.2,
+        "ge50Pct": 25.9,
+        "short1_4Pct": 11.7,
+        "total": 429040
+      },
+      {
+        "year": 2025,
+        "avgLen": 49.6,
+        "ge50Pct": 27.5,
+        "short1_4Pct": 11.9,
+        "total": 536455
+      }
+    ],
+    "eraStyle": [
+      {
+        "era": "08-14",
+        "label": "2008〜2014",
+        "n": 98142,
+        "analytic": 8.8,
+        "casual": 67.9,
+        "meme": 23.3,
+        "lowSar": 6.1,
+        "highAna": 7.5
+      },
+      {
+        "era": "15-19",
+        "label": "2015〜2019",
+        "n": 154631,
+        "analytic": 23.2,
+        "casual": 59.1,
+        "meme": 17.8,
+        "lowSar": 8.7,
+        "highAna": 22.5
+      },
+      {
+        "era": "20-26",
+        "label": "2020〜2026",
+        "n": 729071,
+        "analytic": 30.5,
+        "casual": 51.5,
+        "meme": 18.0,
+        "lowSar": 12.5,
+        "highAna": 30.3
+      }
+    ]
+  },
+  "criticism": {
+    "eraDims": [
+      {
+        "era": "08-14",
+        "dims": {
+          "craft": 11.7,
+          "story": 30.8,
+          "novelty": 9.9,
+          "char": 15.1,
+          "fun": 11.6,
+          "adapt": 8.1,
+          "meta": 12.9
+        }
+      },
+      {
+        "era": "15-19",
+        "dims": {
+          "craft": 14.3,
+          "story": 31.3,
+          "novelty": 11.2,
+          "char": 13.6,
+          "fun": 12.0,
+          "adapt": 7.2,
+          "meta": 10.4
+        }
+      },
+      {
+        "era": "20-26",
+        "dims": {
+          "craft": 14.8,
+          "story": 30.1,
+          "novelty": 13.6,
+          "char": 15.3,
+          "fun": 12.7,
+          "adapt": 5.6,
+          "meta": 8.0
+        }
+      }
+    ],
+    "annualDims": [
+      {
+        "year": 2010,
+        "dims": {
+          "craft": 11.4,
+          "story": 25.0,
+          "novelty": 7.9,
+          "char": 15.5,
+          "fun": 11.4,
+          "adapt": 8.8,
+          "meta": 20.1
+        }
+      },
+      {
+        "year": 2011,
+        "dims": {
+          "craft": 10.6,
+          "story": 26.0,
+          "novelty": 10.3,
+          "char": 16.0,
+          "fun": 11.2,
+          "adapt": 8.8,
+          "meta": 17.0
+        }
+      },
+      {
+        "year": 2012,
+        "dims": {
+          "craft": 9.4,
+          "story": 31.7,
+          "novelty": 10.4,
+          "char": 15.6,
+          "fun": 11.6,
+          "adapt": 7.4,
+          "meta": 13.8
+        }
+      },
+      {
+        "year": 2013,
+        "dims": {
+          "craft": 11.3,
+          "story": 31.3,
+          "novelty": 9.5,
+          "char": 15.4,
+          "fun": 11.7,
+          "adapt": 7.9,
+          "meta": 12.9
+        }
+      },
+      {
+        "year": 2014,
+        "dims": {
+          "craft": 13.1,
+          "story": 32.1,
+          "novelty": 10.0,
+          "char": 14.4,
+          "fun": 11.8,
+          "adapt": 8.2,
+          "meta": 10.6
+        }
+      },
+      {
+        "year": 2015,
+        "dims": {
+          "craft": 14.1,
+          "story": 31.8,
+          "novelty": 10.8,
+          "char": 13.0,
+          "fun": 11.3,
+          "adapt": 8.1,
+          "meta": 11.0
+        }
+      },
+      {
+        "year": 2016,
+        "dims": {
+          "craft": 12.6,
+          "story": 32.1,
+          "novelty": 11.0,
+          "char": 14.2,
+          "fun": 12.3,
+          "adapt": 6.9,
+          "meta": 10.8
+        }
+      },
+      {
+        "year": 2017,
+        "dims": {
+          "craft": 13.6,
+          "story": 31.2,
+          "novelty": 12.3,
+          "char": 14.3,
+          "fun": 12.2,
+          "adapt": 6.9,
+          "meta": 9.5
+        }
+      },
+      {
+        "year": 2018,
+        "dims": {
+          "craft": 13.8,
+          "story": 31.4,
+          "novelty": 11.0,
+          "char": 14.1,
+          "fun": 11.9,
+          "adapt": 7.5,
+          "meta": 10.4
+        }
+      },
+      {
+        "year": 2019,
+        "dims": {
+          "craft": 17.0,
+          "story": 30.1,
+          "novelty": 10.9,
+          "char": 12.2,
+          "fun": 12.3,
+          "adapt": 6.9,
+          "meta": 10.6
+        }
+      },
+      {
+        "year": 2020,
+        "dims": {
+          "craft": 13.5,
+          "story": 32.2,
+          "novelty": 11.5,
+          "char": 14.7,
+          "fun": 11.9,
+          "adapt": 6.3,
+          "meta": 9.9
+        }
+      },
+      {
+        "year": 2021,
+        "dims": {
+          "craft": 13.4,
+          "story": 32.6,
+          "novelty": 13.0,
+          "char": 13.8,
+          "fun": 12.0,
+          "adapt": 6.1,
+          "meta": 9.1
+        }
+      },
+      {
+        "year": 2022,
+        "dims": {
+          "craft": 14.8,
+          "story": 30.2,
+          "novelty": 12.7,
+          "char": 13.8,
+          "fun": 13.5,
+          "adapt": 6.1,
+          "meta": 9.0
+        }
+      },
+      {
+        "year": 2023,
+        "dims": {
+          "craft": 16.0,
+          "story": 29.5,
+          "novelty": 13.8,
+          "char": 13.3,
+          "fun": 13.0,
+          "adapt": 5.9,
+          "meta": 8.4
+        }
+      },
+      {
+        "year": 2024,
+        "dims": {
+          "craft": 15.0,
+          "story": 30.1,
+          "novelty": 13.2,
+          "char": 14.7,
+          "fun": 12.9,
+          "adapt": 6.1,
+          "meta": 8.0
+        }
+      },
+      {
+        "year": 2025,
+        "dims": {
+          "craft": 14.4,
+          "story": 29.3,
+          "novelty": 13.9,
+          "char": 16.4,
+          "fun": 12.8,
+          "adapt": 5.3,
+          "meta": 8.0
+        }
+      }
+    ],
+    "genreMatrix": [
+      {
+        "genre": "日常/治愈",
+        "dims": {
+          "craft": 14.6,
+          "story": 25.3,
+          "novelty": 13.3,
+          "char": 16.5,
+          "fun": 18.9,
+          "adapt": 5.5,
+          "meta": 5.9
+        },
+        "delta": {
+          "craft": 5.2,
+          "story": -0.8,
+          "novelty": 3.0,
+          "char": -1.3,
+          "fun": -1.6,
+          "adapt": 0.1,
+          "meta": -4.7
+        }
+      },
+      {
+        "genre": "搞笑/喜剧",
+        "dims": {
+          "craft": 14.6,
+          "story": 24.6,
+          "novelty": 14.4,
+          "char": 14.2,
+          "fun": 19.5,
+          "adapt": 5.4,
+          "meta": 7.3
+        },
+        "delta": {
+          "craft": 2.8,
+          "story": 3.2,
+          "novelty": 4.6,
+          "char": -0.1,
+          "fun": -2.6,
+          "adapt": -2.1,
+          "meta": -5.8
+        }
+      },
+      {
+        "genre": "校园/恋爱",
+        "dims": {
+          "craft": 14.8,
+          "story": 27.8,
+          "novelty": 12.9,
+          "char": 18.4,
+          "fun": 12.7,
+          "adapt": 5.9,
+          "meta": 7.5
+        },
+        "delta": {
+          "craft": 4.9,
+          "story": -0.2,
+          "novelty": 2.8,
+          "char": -0.6,
+          "fun": -0.0,
+          "adapt": -2.2,
+          "meta": -4.6
+        }
+      },
+      {
+        "genre": "百合",
+        "dims": {
+          "craft": 13.2,
+          "story": 30.5,
+          "novelty": 11.2,
+          "char": 15.9,
+          "fun": 12.2,
+          "adapt": 5.3,
+          "meta": 11.8
+        },
+        "delta": {
+          "craft": 2.0,
+          "story": 1.2,
+          "novelty": -0.2,
+          "char": 3.0,
+          "fun": -3.4,
+          "adapt": -0.6,
+          "meta": -2.0
+        }
+      },
+      {
+        "genre": "音乐/偶像/乐队",
+        "dims": {
+          "craft": 13.2,
+          "story": 30.6,
+          "novelty": 9.6,
+          "char": 17.4,
+          "fun": 7.3,
+          "adapt": 6.4,
+          "meta": 15.5
+        },
+        "delta": {
+          "craft": -8.2,
+          "story": 7.3,
+          "novelty": -0.6,
+          "char": 3.6,
+          "fun": -3.3,
+          "adapt": -0.2,
+          "meta": 1.4
+        }
+      },
+      {
+        "genre": "运动/竞技",
+        "dims": {
+          "craft": 18.2,
+          "story": 28.9,
+          "novelty": 10.4,
+          "char": 17.6,
+          "fun": 9.5,
+          "adapt": 6.4,
+          "meta": 9.0
+        },
+        "delta": {
+          "craft": 9.2,
+          "story": -0.7,
+          "novelty": -0.1,
+          "char": -7.3,
+          "fun": 3.4,
+          "adapt": 1.3,
+          "meta": -5.8
+        }
+      },
+      {
+        "genre": "热血/战斗",
+        "dims": {
+          "craft": 15.3,
+          "story": 33.0,
+          "novelty": 13.7,
+          "char": 12.9,
+          "fun": 11.3,
+          "adapt": 6.2,
+          "meta": 7.7
+        },
+        "delta": {
+          "craft": 2.6,
+          "story": -2.9,
+          "novelty": 4.1,
+          "char": 0.1,
+          "fun": 2.6,
+          "adapt": -2.7,
+          "meta": -3.8
+        }
+      },
+      {
+        "genre": "奇幻/异世界",
+        "dims": {
+          "craft": 14.8,
+          "story": 31.9,
+          "novelty": 14.7,
+          "char": 13.5,
+          "fun": 12.9,
+          "adapt": 5.6,
+          "meta": 6.6
+        },
+        "delta": {
+          "craft": 1.1,
+          "story": -2.2,
+          "novelty": 3.9,
+          "char": 1.7,
+          "fun": 2.0,
+          "adapt": -3.3,
+          "meta": -3.1
+        }
+      },
+      {
+        "genre": "科幻/机战",
+        "dims": {
+          "craft": 10.9,
+          "story": 36.4,
+          "novelty": 13.2,
+          "char": 13.6,
+          "fun": 8.9,
+          "adapt": 5.7,
+          "meta": 11.3
+        },
+        "delta": {
+          "craft": 1.0,
+          "story": -0.4,
+          "novelty": 3.2,
+          "char": -1.4,
+          "fun": 1.5,
+          "adapt": 0.5,
+          "meta": -4.3
+        }
+      },
+      {
+        "genre": "悬疑/推理/智斗",
+        "dims": {
+          "craft": 16.8,
+          "story": 35.5,
+          "novelty": 8.8,
+          "char": 12.4,
+          "fun": 10.1,
+          "adapt": 8.4,
+          "meta": 8.0
+        },
+        "delta": {
+          "craft": 8.1,
+          "story": -3.3,
+          "novelty": 1.7,
+          "char": 0.4,
+          "fun": 3.7,
+          "adapt": -5.9,
+          "meta": -4.7
+        }
+      },
+      {
+        "genre": "后宫/傲娇/党争",
+        "dims": {
+          "craft": 15.6,
+          "story": 25.8,
+          "novelty": 15.4,
+          "char": 15.6,
+          "fun": 12.9,
+          "adapt": 6.7,
+          "meta": 8.0
+        },
+        "delta": {
+          "craft": 3.5,
+          "story": -1.6,
+          "novelty": 4.5,
+          "char": 0.4,
+          "fun": 1.1,
+          "adapt": -2.8,
+          "meta": -5.0
+        }
+      },
+      {
+        "genre": "催泪/剧情",
+        "dims": {
+          "craft": 11.7,
+          "story": 30.3,
+          "novelty": 12.3,
+          "char": 19.1,
+          "fun": 7.0,
+          "adapt": 9.5,
+          "meta": 10.2
+        },
+        "delta": {
+          "craft": 5.0,
+          "story": -2.8,
+          "novelty": 8.2,
+          "char": -5.3,
+          "fun": -3.4,
+          "adapt": 2.8,
+          "meta": -4.5
+        }
+      }
+    ]
+  },
+  "praise": {
+    "eraDims": [
+      {
+        "era": "08-14",
+        "dims": {
+          "craft": 19.7,
+          "story": 10.8,
+          "novelty": 7.3,
+          "char": 31.4,
+          "fun": 19.6,
+          "adapt": 3.7,
+          "meta": 7.4
+        }
+      },
+      {
+        "era": "15-19",
+        "dims": {
+          "craft": 21.7,
+          "story": 15.5,
+          "novelty": 10.3,
+          "char": 25.2,
+          "fun": 19.2,
+          "adapt": 3.9,
+          "meta": 4.3
+        }
+      },
+      {
+        "era": "20-26",
+        "dims": {
+          "craft": 23.3,
+          "story": 16.5,
+          "novelty": 10.1,
+          "char": 23.0,
+          "fun": 19.0,
+          "adapt": 4.3,
+          "meta": 3.8
+        }
+      }
+    ],
+    "annualDims": [
+      {
+        "year": 2010,
+        "dims": {
+          "craft": 20.6,
+          "story": 6.8,
+          "novelty": 5.6,
+          "char": 37.1,
+          "fun": 16.5,
+          "adapt": 3.0,
+          "meta": 10.4
+        }
+      },
+      {
+        "year": 2011,
+        "dims": {
+          "craft": 16.0,
+          "story": 8.2,
+          "novelty": 6.7,
+          "char": 36.1,
+          "fun": 20.3,
+          "adapt": 2.8,
+          "meta": 10.0
+        }
+      },
+      {
+        "year": 2012,
+        "dims": {
+          "craft": 19.0,
+          "story": 10.4,
+          "novelty": 6.4,
+          "char": 32.5,
+          "fun": 19.5,
+          "adapt": 3.1,
+          "meta": 9.0
+        }
+      },
+      {
+        "year": 2013,
+        "dims": {
+          "craft": 19.9,
+          "story": 12.1,
+          "novelty": 7.7,
+          "char": 30.0,
+          "fun": 19.8,
+          "adapt": 3.8,
+          "meta": 6.6
+        }
+      },
+      {
+        "year": 2014,
+        "dims": {
+          "craft": 22.0,
+          "story": 11.9,
+          "novelty": 8.0,
+          "char": 28.3,
+          "fun": 19.8,
+          "adapt": 4.6,
+          "meta": 5.4
+        }
+      },
+      {
+        "year": 2015,
+        "dims": {
+          "craft": 22.8,
+          "story": 13.9,
+          "novelty": 9.6,
+          "char": 26.4,
+          "fun": 18.0,
+          "adapt": 4.5,
+          "meta": 4.8
+        }
+      },
+      {
+        "year": 2016,
+        "dims": {
+          "craft": 21.8,
+          "story": 15.4,
+          "novelty": 9.2,
+          "char": 25.9,
+          "fun": 19.6,
+          "adapt": 4.1,
+          "meta": 4.0
+        }
+      },
+      {
+        "year": 2017,
+        "dims": {
+          "craft": 20.9,
+          "story": 16.3,
+          "novelty": 11.4,
+          "char": 25.1,
+          "fun": 18.6,
+          "adapt": 3.8,
+          "meta": 3.8
+        }
+      },
+      {
+        "year": 2018,
+        "dims": {
+          "craft": 20.6,
+          "story": 15.7,
+          "novelty": 10.6,
+          "char": 25.2,
+          "fun": 20.1,
+          "adapt": 3.4,
+          "meta": 4.4
+        }
+      },
+      {
+        "year": 2019,
+        "dims": {
+          "craft": 22.6,
+          "story": 15.8,
+          "novelty": 10.0,
+          "char": 23.9,
+          "fun": 19.3,
+          "adapt": 3.9,
+          "meta": 4.5
+        }
+      },
+      {
+        "year": 2020,
+        "dims": {
+          "craft": 22.2,
+          "story": 17.0,
+          "novelty": 11.4,
+          "char": 22.5,
+          "fun": 19.1,
+          "adapt": 4.0,
+          "meta": 3.9
+        }
+      },
+      {
+        "year": 2021,
+        "dims": {
+          "craft": 22.8,
+          "story": 19.0,
+          "novelty": 11.6,
+          "char": 22.1,
+          "fun": 16.3,
+          "adapt": 4.2,
+          "meta": 4.1
+        }
+      },
+      {
+        "year": 2022,
+        "dims": {
+          "craft": 23.8,
+          "story": 17.2,
+          "novelty": 9.5,
+          "char": 22.6,
+          "fun": 18.0,
+          "adapt": 4.5,
+          "meta": 4.4
+        }
+      },
+      {
+        "year": 2023,
+        "dims": {
+          "craft": 24.1,
+          "story": 16.4,
+          "novelty": 9.2,
+          "char": 21.4,
+          "fun": 19.7,
+          "adapt": 4.5,
+          "meta": 4.6
+        }
+      },
+      {
+        "year": 2024,
+        "dims": {
+          "craft": 24.3,
+          "story": 16.9,
+          "novelty": 10.0,
+          "char": 22.6,
+          "fun": 17.6,
+          "adapt": 4.5,
+          "meta": 4.2
+        }
+      },
+      {
+        "year": 2025,
+        "dims": {
+          "craft": 22.4,
+          "story": 15.8,
+          "novelty": 10.5,
+          "char": 22.9,
+          "fun": 21.1,
+          "adapt": 3.9,
+          "meta": 3.4
+        }
+      }
+    ],
+    "genreMatrix": [
+      {
+        "genre": "日常/治愈",
+        "dims": {
+          "craft": 20.8,
+          "story": 12.3,
+          "novelty": 9.6,
+          "char": 25.9,
+          "fun": 23.6,
+          "adapt": 3.6,
+          "meta": 4.1
+        },
+        "delta": {
+          "craft": 4.8,
+          "story": 6.0,
+          "novelty": 4.3,
+          "char": -7.3,
+          "fun": -6.5,
+          "adapt": 1.7,
+          "meta": -3.0
+        }
+      },
+      {
+        "genre": "搞笑/喜剧",
+        "dims": {
+          "craft": 19.0,
+          "story": 11.1,
+          "novelty": 9.6,
+          "char": 22.6,
+          "fun": 29.4,
+          "adapt": 3.9,
+          "meta": 4.4
+        },
+        "delta": {
+          "craft": 4.6,
+          "story": 5.6,
+          "novelty": 3.9,
+          "char": -3.0,
+          "fun": -7.8,
+          "adapt": 0.8,
+          "meta": -4.1
+        }
+      },
+      {
+        "genre": "校园/恋爱",
+        "dims": {
+          "craft": 22.2,
+          "story": 13.8,
+          "novelty": 7.7,
+          "char": 30.4,
+          "fun": 17.5,
+          "adapt": 4.7,
+          "meta": 3.7
+        },
+        "delta": {
+          "craft": 5.1,
+          "story": 5.1,
+          "novelty": 2.0,
+          "char": -6.3,
+          "fun": -4.2,
+          "adapt": 0.8,
+          "meta": -2.4
+        }
+      },
+      {
+        "genre": "百合",
+        "dims": {
+          "craft": 22.2,
+          "story": 14.3,
+          "novelty": 9.5,
+          "char": 25.3,
+          "fun": 21.3,
+          "adapt": 2.3,
+          "meta": 5.0
+        },
+        "delta": {
+          "craft": 2.6,
+          "story": 7.1,
+          "novelty": 4.6,
+          "char": -6.4,
+          "fun": -4.6,
+          "adapt": -0.1,
+          "meta": -3.2
+        }
+      },
+      {
+        "genre": "音乐/偶像/乐队",
+        "dims": {
+          "craft": 28.3,
+          "story": 17.1,
+          "novelty": 8.5,
+          "char": 24.9,
+          "fun": 11.8,
+          "adapt": 3.2,
+          "meta": 6.2
+        },
+        "delta": {
+          "craft": -1.7,
+          "story": 7.3,
+          "novelty": 4.5,
+          "char": -7.9,
+          "fun": 0.6,
+          "adapt": 0.3,
+          "meta": -3.1
+        }
+      },
+      {
+        "genre": "运动/竞技",
+        "dims": {
+          "craft": 24.1,
+          "story": 17.4,
+          "novelty": 6.8,
+          "char": 30.9,
+          "fun": 11.9,
+          "adapt": 4.4,
+          "meta": 4.5
+        },
+        "delta": {
+          "craft": 5.9,
+          "story": 8.0,
+          "novelty": -1.0,
+          "char": -10.4,
+          "fun": 1.5,
+          "adapt": 0.8,
+          "meta": -4.7
+        }
+      },
+      {
+        "genre": "热血/战斗",
+        "dims": {
+          "craft": 26.5,
+          "story": 18.2,
+          "novelty": 9.6,
+          "char": 20.6,
+          "fun": 16.2,
+          "adapt": 5.2,
+          "meta": 3.7
+        },
+        "delta": {
+          "craft": 4.1,
+          "story": 5.1,
+          "novelty": 2.2,
+          "char": -14.7,
+          "fun": 6.5,
+          "adapt": 0.7,
+          "meta": -3.9
+        }
+      },
+      {
+        "genre": "奇幻/异世界",
+        "dims": {
+          "craft": 24.1,
+          "story": 17.5,
+          "novelty": 11.1,
+          "char": 19.7,
+          "fun": 19.6,
+          "adapt": 4.6,
+          "meta": 3.4
+        },
+        "delta": {
+          "craft": 0.0,
+          "story": 3.6,
+          "novelty": 3.1,
+          "char": -8.8,
+          "fun": 5.5,
+          "adapt": -0.4,
+          "meta": -2.9
+        }
+      },
+      {
+        "genre": "科幻/机战",
+        "dims": {
+          "craft": 21.2,
+          "story": 23.4,
+          "novelty": 14.0,
+          "char": 18.6,
+          "fun": 14.0,
+          "adapt": 4.7,
+          "meta": 4.0
+        },
+        "delta": {
+          "craft": -0.8,
+          "story": 6.0,
+          "novelty": 1.9,
+          "char": -7.7,
+          "fun": 2.4,
+          "adapt": 2.2,
+          "meta": -3.9
+        }
+      },
+      {
+        "genre": "悬疑/推理/智斗",
+        "dims": {
+          "craft": 23.2,
+          "story": 26.7,
+          "novelty": 11.2,
+          "char": 18.9,
+          "fun": 11.2,
+          "adapt": 5.6,
+          "meta": 3.2
+        },
+        "delta": {
+          "craft": 3.1,
+          "story": 7.2,
+          "novelty": -1.2,
+          "char": -7.2,
+          "fun": 2.7,
+          "adapt": 1.7,
+          "meta": -6.2
+        }
+      },
+      {
+        "genre": "后宫/傲娇/党争",
+        "dims": {
+          "craft": 20.3,
+          "story": 13.6,
+          "novelty": 6.5,
+          "char": 26.4,
+          "fun": 23.1,
+          "adapt": 5.8,
+          "meta": 4.4
+        },
+        "delta": {
+          "craft": 1.1,
+          "story": 3.4,
+          "novelty": 1.7,
+          "char": -10.2,
+          "fun": 4.9,
+          "adapt": -0.1,
+          "meta": -0.8
+        }
+      },
+      {
+        "genre": "催泪/剧情",
+        "dims": {
+          "craft": 17.6,
+          "story": 27.2,
+          "novelty": 11.1,
+          "char": 28.9,
+          "fun": 5.0,
+          "adapt": 5.2,
+          "meta": 4.9
+        },
+        "delta": {
+          "craft": -3.6,
+          "story": 23.3,
+          "novelty": 10.1,
+          "char": -22.2,
+          "fun": -3.8,
+          "adapt": 0.4,
+          "meta": -4.3
+        }
+      }
+    ]
+  },
+  "genreMigration": {
+    "baselines": {
+      "08-14": 6.91,
+      "15-19": 6.27,
+      "20-26": 5.78
+    },
+    "totalWorks": 2992,
+    "rows": [
+      {
+        "genre": "百合",
+        "e08": -0.03,
+        "e15": 0.25,
+        "e20": 0.38,
+        "delta": 0.41,
+        "raw08": 6.88,
+        "raw20": 6.16,
+        "n08": 100,
+        "n15": 176,
+        "n20": 188
+      },
+      {
+        "genre": "悬疑/推理/智斗",
+        "e08": -0.04,
+        "e15": -0.26,
+        "e20": 0.19,
+        "delta": 0.23,
+        "raw08": 6.87,
+        "raw20": 5.97,
+        "n08": 32,
+        "n15": 69,
+        "n20": 92
+      },
+      {
+        "genre": "搞笑/喜剧",
+        "e08": 0.17,
+        "e15": 0.26,
+        "e20": 0.29,
+        "delta": 0.12,
+        "raw08": 7.08,
+        "raw20": 6.07,
+        "n08": 163,
+        "n15": 232,
+        "n20": 350
+      },
+      {
+        "genre": "日常/治愈",
+        "e08": 0.47,
+        "e15": 0.48,
+        "e20": 0.52,
+        "delta": 0.05,
+        "raw08": 7.38,
+        "raw20": 6.29,
+        "n08": 118,
+        "n15": 170,
+        "n20": 340
+      },
+      {
+        "genre": "校园/恋爱",
+        "e08": 0.08,
+        "e15": 0.07,
+        "e20": 0.1,
+        "delta": 0.02,
+        "raw08": 6.99,
+        "raw20": 5.88,
+        "n08": 138,
+        "n15": 188,
+        "n20": 392
+      },
+      {
+        "genre": "热血/战斗",
+        "e08": -0.07,
+        "e15": -0.14,
+        "e20": -0.07,
+        "delta": 0.0,
+        "raw08": 6.84,
+        "raw20": 5.71,
+        "n08": 104,
+        "n15": 225,
+        "n20": 484
+      },
+      {
+        "genre": "后宫/傲娇/党争",
+        "e08": -0.39,
+        "e15": -0.46,
+        "e20": -0.43,
+        "delta": -0.04,
+        "raw08": 6.52,
+        "raw20": 5.35,
+        "n08": 129,
+        "n15": 94,
+        "n20": 159
+      },
+      {
+        "genre": "科幻/机战",
+        "e08": -0.2,
+        "e15": -0.12,
+        "e20": -0.29,
+        "delta": -0.09,
+        "raw08": 6.71,
+        "raw20": 5.49,
+        "n08": 72,
+        "n15": 80,
+        "n20": 115
+      },
+      {
+        "genre": "音乐/偶像/乐队",
+        "e08": 0.26,
+        "e15": 0.17,
+        "e20": 0.1,
+        "delta": -0.16,
+        "raw08": 7.17,
+        "raw20": 5.88,
+        "n08": 15,
+        "n15": 65,
+        "n20": 99
+      },
+      {
+        "genre": "奇幻/异世界",
+        "e08": 0.02,
+        "e15": -0.19,
+        "e20": -0.18,
+        "delta": -0.2,
+        "raw08": 6.93,
+        "raw20": 5.6,
+        "n08": 70,
+        "n15": 204,
+        "n20": 646
+      },
+      {
+        "genre": "催泪/剧情",
+        "e08": 1.08,
+        "e15": 0.69,
+        "e20": 0.83,
+        "delta": -0.25,
+        "raw08": 7.99,
+        "raw20": 6.61,
+        "n08": 7,
+        "n15": 2,
+        "n20": 9
+      },
+      {
+        "genre": "运动/竞技",
+        "e08": 0.48,
+        "e15": 0.28,
+        "e20": 0.18,
+        "delta": -0.3,
+        "raw08": 7.39,
+        "raw20": 5.96,
+        "n08": 19,
+        "n15": 45,
+        "n20": 65
+      }
+    ]
+  },
+  "viewerFocus": {
+    "watchTiers6": [
+      {
+        "tier": "0-49",
+        "label": "0〜49",
+        "n": 72287,
+        "real": 6.79,
+        "pred": 6.64,
+        "rp": 0.15,
+        "analytic": 23.6,
+        "posFun": 18.8,
+        "posCraft": 22.6,
+        "negCraft": 13.2,
+        "negMeta": 11.7
+      },
+      {
+        "tier": "50-149",
+        "label": "50〜149",
+        "n": 90228,
+        "real": 6.64,
+        "pred": 6.54,
+        "rp": 0.103,
+        "analytic": 26.4,
+        "posFun": 19.5,
+        "posCraft": 23.1,
+        "negCraft": 14.4,
+        "negMeta": 9.5
+      },
+      {
+        "tier": "150-299",
+        "label": "150〜299",
+        "n": 127704,
+        "real": 6.55,
+        "pred": 6.47,
+        "rp": 0.086,
+        "analytic": 29.1,
+        "posFun": 19.3,
+        "posCraft": 23.4,
+        "negCraft": 14.5,
+        "negMeta": 8.6
+      },
+      {
+        "tier": "300-499",
+        "label": "300〜499",
+        "n": 137956,
+        "real": 6.46,
+        "pred": 6.4,
+        "rp": 0.059,
+        "analytic": 30.9,
+        "posFun": 19.0,
+        "posCraft": 23.4,
+        "negCraft": 14.9,
+        "negMeta": 7.6
+      },
+      {
+        "tier": "500-999",
+        "label": "500〜999",
+        "n": 176935,
+        "real": 6.24,
+        "pred": 6.22,
+        "rp": 0.016,
+        "analytic": 33.2,
+        "posFun": 18.9,
+        "posCraft": 23.5,
+        "negCraft": 15.0,
+        "negMeta": 7.1
+      },
+      {
+        "tier": "1000+",
+        "label": "1000+",
+        "n": 123961,
+        "real": 5.98,
+        "pred": 6.04,
+        "rp": -0.053,
+        "analytic": 34.6,
+        "posFun": 18.7,
+        "posCraft": 23.0,
+        "negCraft": 15.3,
+        "negMeta": 7.0
+      }
+    ],
+    "controversialSummary": {
+      "lowN": 2435,
+      "highN": 2643,
+      "lowMean": 5.66,
+      "highMean": 5.77,
+      "low12Pct": 13.7,
+      "high12Pct": 6.5,
+      "lowAna": 30.5,
+      "highAna": 40.1
+    },
+    "controversialTitles": [
+      {
+        "name": "吹响吧！上低音号 第三季",
+        "label": "上低音号 3",
+        "lowN": 350,
+        "highN": 350,
+        "lowMean": 3.76,
+        "highMean": 5.29,
+        "low12Pct": 43.7,
+        "high12Pct": 15.7,
+        "lowRP": -0.47,
+        "highRP": 0.31
+      },
+      {
+        "name": "全员恶玉",
+        "label": "全员恶玉",
+        "lowN": 130,
+        "highN": 313,
+        "lowMean": 4.45,
+        "highMean": 5.01,
+        "low12Pct": 10.8,
+        "high12Pct": 6.4,
+        "lowRP": -0.45,
+        "highRP": -0.2
+      },
+      {
+        "name": "BanG Dream! Ave Mujica",
+        "label": "Ave Mujica",
+        "lowN": 350,
+        "highN": 350,
+        "lowMean": 3.6,
+        "highMean": 4.11,
+        "low12Pct": 34.6,
+        "high12Pct": 18.9,
+        "lowRP": -0.74,
+        "highRP": -0.46
+      },
+      {
+        "name": "莉可丽丝",
+        "label": "莉可丽丝",
+        "lowN": 350,
+        "highN": 350,
+        "lowMean": 5.96,
+        "highMean": 6.06,
+        "low12Pct": 5.4,
+        "high12Pct": 2.0,
+        "lowRP": 0.35,
+        "highRP": 0.38
+      },
+      {
+        "name": "福音战士新剧场版：Q",
+        "label": "福音战士新剧场版：Q",
+        "lowN": 205,
+        "highN": 244,
+        "lowMean": 6.91,
+        "highMean": 6.94,
+        "low12Pct": 2.0,
+        "high12Pct": 0.8,
+        "lowRP": 1.01,
+        "highRP": 1.1
+      },
+      {
+        "name": "机动战士高达 水星的魔女",
+        "label": "水星的魔女",
+        "lowN": 350,
+        "highN": 350,
+        "lowMean": 6.33,
+        "highMean": 6.15,
+        "low12Pct": 3.4,
+        "high12Pct": 2.3,
+        "lowRP": 0.22,
+        "highRP": 0.19
+      },
+      {
+        "name": "【我推的孩子】",
+        "label": "我推的孩子",
+        "lowN": 350,
+        "highN": 350,
+        "lowMean": 7.48,
+        "highMean": 7.09,
+        "low12Pct": 1.4,
+        "high12Pct": 0.9,
+        "lowRP": 0.29,
+        "highRP": 0.19
+      },
+      {
+        "name": "DARLING in the FRANXX",
+        "label": "国家队",
+        "lowN": 350,
+        "highN": 336,
+        "lowMean": 6.53,
+        "highMean": 5.8,
+        "low12Pct": 1.7,
+        "high12Pct": 3.3,
+        "lowRP": 0.29,
+        "highRP": 0.36
+      }
+    ]
+  },
+  "longReviews": {
+    "annual": [
+      {
+        "year": 2010,
+        "count": 170,
+        "zeroReplies": 11,
+        "zeroReplyPct": 6.5,
+        "avgReplies": 6.84
+      },
+      {
+        "year": 2011,
+        "count": 385,
+        "zeroReplies": 58,
+        "zeroReplyPct": 15.1,
+        "avgReplies": 5.66
+      },
+      {
+        "year": 2012,
+        "count": 368,
+        "zeroReplies": 69,
+        "zeroReplyPct": 18.8,
+        "avgReplies": 7.23
+      },
+      {
+        "year": 2013,
+        "count": 338,
+        "zeroReplies": 76,
+        "zeroReplyPct": 22.5,
+        "avgReplies": 5.99
+      },
+      {
+        "year": 2014,
+        "count": 362,
+        "zeroReplies": 72,
+        "zeroReplyPct": 19.9,
+        "avgReplies": 5.96
+      },
+      {
+        "year": 2015,
+        "count": 462,
+        "zeroReplies": 93,
+        "zeroReplyPct": 20.1,
+        "avgReplies": 6.21
+      },
+      {
+        "year": 2016,
+        "count": 449,
+        "zeroReplies": 96,
+        "zeroReplyPct": 21.4,
+        "avgReplies": 6.37
+      },
+      {
+        "year": 2017,
+        "count": 657,
+        "zeroReplies": 144,
+        "zeroReplyPct": 21.9,
+        "avgReplies": 6.12
+      },
+      {
+        "year": 2018,
+        "count": 790,
+        "zeroReplies": 230,
+        "zeroReplyPct": 29.1,
+        "avgReplies": 5.63
+      },
+      {
+        "year": 2019,
+        "count": 727,
+        "zeroReplies": 205,
+        "zeroReplyPct": 28.2,
+        "avgReplies": 4.8
+      },
+      {
+        "year": 2020,
+        "count": 1011,
+        "zeroReplies": 355,
+        "zeroReplyPct": 35.1,
+        "avgReplies": 4.13
+      },
+      {
+        "year": 2021,
+        "count": 1208,
+        "zeroReplies": 399,
+        "zeroReplyPct": 33.0,
+        "avgReplies": 5.1
+      },
+      {
+        "year": 2022,
+        "count": 1869,
+        "zeroReplies": 643,
+        "zeroReplyPct": 34.4,
+        "avgReplies": 4.75
+      },
+      {
+        "year": 2023,
+        "count": 2906,
+        "zeroReplies": 1017,
+        "zeroReplyPct": 35.0,
+        "avgReplies": 4.6
+      },
+      {
+        "year": 2024,
+        "count": 3789,
+        "zeroReplies": 1327,
+        "zeroReplyPct": 35.0,
+        "avgReplies": 4.35
+      },
+      {
+        "year": 2025,
+        "count": 5320,
+        "zeroReplies": 2504,
+        "zeroReplyPct": 47.1,
+        "avgReplies": 2.75
+      }
+    ],
+    "matchWindowDays": 30,
+    "periods": [
+      "2008〜2014",
+      "2015〜2019",
+      "2020〜2026"
+    ],
+    "bands": [
+      {
+        "label": "1〜4 分",
+        "periods": [
+          {
+            "comments": 12527,
+            "matched": 20
+          },
+          {
+            "comments": 30542,
+            "matched": 75
+          },
+          {
+            "comments": 207088,
+            "matched": 990
+          }
+        ]
+      },
+      {
+        "label": "5〜6 分",
+        "periods": [
+          {
+            "comments": 49783,
+            "matched": 39
+          },
+          {
+            "comments": 108253,
+            "matched": 141
+          },
+          {
+            "comments": 608944,
+            "matched": 1359
+          }
+        ]
+      },
+      {
+        "label": "7〜8 分",
+        "periods": [
+          {
+            "comments": 120912,
+            "matched": 159
+          },
+          {
+            "comments": 224147,
+            "matched": 499
+          },
+          {
+            "comments": 1064355,
+            "matched": 2974
+          }
+        ]
+      },
+      {
+        "label": "9〜10 分",
+        "periods": [
+          {
+            "comments": 52946,
+            "matched": 148
+          },
+          {
+            "comments": 71110,
+            "matched": 368
+          },
+          {
+            "comments": 314156,
+            "matched": 1834
+          }
+        ]
+      }
+    ]
+  },
+  "blindScale": {
+    "exactPhrases": [
+      {
+        "phrase": "神作",
+        "m08": 9.55,
+        "m15": 9.06,
+        "m20": 9.06,
+        "n20": 1552
+      },
+      {
+        "phrase": "好看",
+        "m08": 9.21,
+        "m15": 8.41,
+        "m20": 8.11,
+        "n20": 5536
+      },
+      {
+        "phrase": "还不错",
+        "m08": 7.24,
+        "m15": 7.18,
+        "m20": 6.98,
+        "n20": 1122
+      },
+      {
+        "phrase": "还行",
+        "m08": 6.71,
+        "m15": 6.56,
+        "m20": 6.47,
+        "n20": 3446
+      },
+      {
+        "phrase": "一般",
+        "m08": 6.07,
+        "m15": 5.85,
+        "m20": 5.54,
+        "n20": 2390
+      },
+      {
+        "phrase": "烂",
+        "m08": 3.95,
+        "m15": 3.41,
+        "m20": 3.4,
+        "n20": 501
+      }
+    ],
+    "annualCurve": [
+      {
+        "year": 2010,
+        "n": 3089,
+        "real": 7.261,
+        "pred": 6.458,
+        "rp": 0.803,
+        "sM2": 5.04,
+        "sP1": 7.86,
+        "sP2": 8.74
+      },
+      {
+        "year": 2011,
+        "n": 13597,
+        "real": 7.496,
+        "pred": 6.662,
+        "rp": 0.834,
+        "sM2": 5.2,
+        "sP1": 8.01,
+        "sP2": 8.83
+      },
+      {
+        "year": 2012,
+        "n": 16073,
+        "real": 7.291,
+        "pred": 6.663,
+        "rp": 0.628,
+        "sM2": 4.98,
+        "sP1": 7.77,
+        "sP2": 8.6
+      },
+      {
+        "year": 2013,
+        "n": 20461,
+        "real": 6.999,
+        "pred": 6.588,
+        "rp": 0.412,
+        "sM2": 4.87,
+        "sP1": 7.5,
+        "sP2": 8.3
+      },
+      {
+        "year": 2014,
+        "n": 23088,
+        "real": 6.74,
+        "pred": 6.465,
+        "rp": 0.275,
+        "sM2": 4.59,
+        "sP1": 7.36,
+        "sP2": 8.17
+      },
+      {
+        "year": 2015,
+        "n": 23218,
+        "real": 6.71,
+        "pred": 6.423,
+        "rp": 0.287,
+        "sM2": 4.38,
+        "sP1": 7.36,
+        "sP2": 8.24
+      },
+      {
+        "year": 2016,
+        "n": 22928,
+        "real": 6.596,
+        "pred": 6.334,
+        "rp": 0.262,
+        "sM2": 4.34,
+        "sP1": 7.28,
+        "sP2": 8.14
+      },
+      {
+        "year": 2017,
+        "n": 26053,
+        "real": 6.668,
+        "pred": 6.453,
+        "rp": 0.215,
+        "sM2": 4.26,
+        "sP1": 7.35,
+        "sP2": 8.2
+      },
+      {
+        "year": 2018,
+        "n": 32186,
+        "real": 6.643,
+        "pred": 6.416,
+        "rp": 0.227,
+        "sM2": 4.19,
+        "sP1": 7.34,
+        "sP2": 8.27
+      },
+      {
+        "year": 2019,
+        "n": 29637,
+        "real": 6.651,
+        "pred": 6.471,
+        "rp": 0.18,
+        "sM2": 4.14,
+        "sP1": 7.31,
+        "sP2": 8.28
+      },
+      {
+        "year": 2020,
+        "n": 31588,
+        "real": 6.575,
+        "pred": 6.401,
+        "rp": 0.174,
+        "sM2": 4.16,
+        "sP1": 7.27,
+        "sP2": 8.18
+      },
+      {
+        "year": 2021,
+        "n": 47650,
+        "real": 6.535,
+        "pred": 6.355,
+        "rp": 0.179,
+        "sM2": 4.16,
+        "sP1": 7.27,
+        "sP2": 8.28
+      },
+      {
+        "year": 2022,
+        "n": 67420,
+        "real": 6.622,
+        "pred": 6.493,
+        "rp": 0.129,
+        "sM2": 4.16,
+        "sP1": 7.25,
+        "sP2": 8.32
+      },
+      {
+        "year": 2023,
+        "n": 92360,
+        "real": 6.457,
+        "pred": 6.36,
+        "rp": 0.097,
+        "sM2": 4.05,
+        "sP1": 7.19,
+        "sP2": 8.22
+      },
+      {
+        "year": 2024,
+        "n": 123739,
+        "real": 6.287,
+        "pred": 6.232,
+        "rp": 0.054,
+        "sM2": 3.95,
+        "sP1": 7.13,
+        "sP2": 8.17
+      },
+      {
+        "year": 2025,
+        "n": 150355,
+        "real": 6.228,
+        "pred": 6.26,
+        "rp": -0.032,
+        "sM2": 3.79,
+        "sP1": 7.09,
+        "sP2": 7.98
+      }
+    ],
+    "eraSummary": [
+      {
+        "era": "08-14",
+        "n": 78374,
+        "real": 7.092,
+        "pred": 6.574,
+        "rp": 0.518,
+        "noSlangRP": 0.518,
+        "eq4RP": 0.307,
+        "len61RP": 0.161
+      },
+      {
+        "era": "15-19",
+        "n": 134022,
+        "real": 6.653,
+        "pred": 6.423,
+        "rp": 0.231,
+        "noSlangRP": 0.23,
+        "eq4RP": 0.16,
+        "len61RP": 0.1
+      },
+      {
+        "era": "20-26",
+        "n": 657727,
+        "real": 6.396,
+        "pred": 6.348,
+        "rp": 0.048,
+        "noSlangRP": 0.043,
+        "eq4RP": 0.068,
+        "len61RP": -0.032
+      }
+    ],
+    "bySentiment": [
+      {
+        "s": -2,
+        "label": "强烈不满",
+        "m08": 4.86,
+        "m15": 4.25,
+        "m20": 3.97,
+        "delta": -0.88
+      },
+      {
+        "s": -1,
+        "label": "偏不满",
+        "m08": 6.19,
+        "m15": 5.76,
+        "m20": 5.47,
+        "delta": -0.71
+      },
+      {
+        "s": 0,
+        "label": "中性/参半",
+        "m08": 6.73,
+        "m15": 6.49,
+        "m20": 6.29,
+        "delta": -0.44
+      },
+      {
+        "s": 1,
+        "label": "偏满意",
+        "m08": 7.63,
+        "m15": 7.33,
+        "m20": 7.16,
+        "delta": -0.48
+      },
+      {
+        "s": 2,
+        "label": "强烈满意",
+        "m08": 8.45,
+        "m15": 8.23,
+        "m20": 8.12,
+        "delta": -0.33
+      }
+    ],
+    "eraByWatch": [
+      {
+        "era": "08-14",
+        "label": "2008〜2014 注册",
+        "cells": [
+          {
+            "tier": "0-49",
+            "rp": 0.02,
+            "n": 1531
+          },
+          {
+            "tier": "50-149",
+            "rp": 0.12,
+            "n": 2043
+          },
+          {
+            "tier": "150-299",
+            "rp": 0.2,
+            "n": 4632
+          },
+          {
+            "tier": "300-499",
+            "rp": 0.23,
+            "n": 7186
+          },
+          {
+            "tier": "500-999",
+            "rp": 0.17,
+            "n": 15025
+          },
+          {
+            "tier": "1000+",
+            "rp": 0.12,
+            "n": 24374
+          }
+        ]
+      },
+      {
+        "era": "15-19",
+        "label": "2015〜2019 注册",
+        "cells": [
+          {
+            "tier": "0-49",
+            "rp": 0.19,
+            "n": 7839
+          },
+          {
+            "tier": "50-149",
+            "rp": 0.2,
+            "n": 11163
+          },
+          {
+            "tier": "150-299",
+            "rp": 0.21,
+            "n": 19816
+          },
+          {
+            "tier": "300-499",
+            "rp": 0.17,
+            "n": 25917
+          },
+          {
+            "tier": "500-999",
+            "rp": 0.09,
+            "n": 46397
+          },
+          {
+            "tier": "1000+",
+            "rp": 0.01,
+            "n": 41290
+          }
+        ]
+      },
+      {
+        "era": "20-26",
+        "label": "2020〜2026 注册",
+        "cells": [
+          {
+            "tier": "0-49",
+            "rp": 0.15,
+            "n": 54758
+          },
+          {
+            "tier": "50-149",
+            "rp": 0.09,
+            "n": 67728
+          },
+          {
+            "tier": "150-299",
+            "rp": 0.05,
+            "n": 90106
+          },
+          {
+            "tier": "300-499",
+            "rp": 0.01,
+            "n": 91442
+          },
+          {
+            "tier": "500-999",
+            "rp": -0.04,
+            "n": 99565
+          },
+          {
+            "tier": "1000+",
+            "rp": -0.2,
+            "n": 46915
+          }
+        ]
+      }
+    ]
+  }
+}
