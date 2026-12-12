@@ -37,6 +37,10 @@ export interface StepConfig {
 }
 
 export interface SectionConfig {
+  /** 进度条预览的页面标题。 */
+  title?: string;
+  /** 仅章节首页设置，值为目录中的显示名称。 */
+  chapter?: string;
   steps: StepConfig[];
 }
 

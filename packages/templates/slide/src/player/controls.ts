@@ -1,11 +1,9 @@
 import { bindSwipe } from './swipe';
-import { hitsText } from './text-hit';
 
 interface PlayerControlOptions {
   presentation: HTMLElement;
   card: HTMLElement;
-  toolbar: HTMLElement;
-  loadingError: HTMLElement;
+  hint: HTMLElement;
   retry: HTMLButtonElement;
   play: HTMLButtonElement;
   signal: AbortSignal;
@@ -18,8 +16,7 @@ interface PlayerControlOptions {
 export function bindPlayerControls({
   presentation,
   card,
-  toolbar,
-  loadingError,
+  hint,
   retry,
   play,
   signal,
@@ -28,39 +25,48 @@ export function bindPlayerControls({
   resize,
 }: PlayerControlOptions) {
   const options = { signal };
+  const fullscreen = () => document.fullscreenElement === presentation;
   const interactive = (target: EventTarget | null) => target instanceof Element
     && !!target.closest('a, button, input, textarea, select, [contenteditable="true"]');
   const canNavigate = (target: EventTarget | null) => isReady()
     && !interactive(target)
-    && !toolbar.contains(target as Node)
-    && !loadingError.contains(target as Node)
     && !window.getSelection()?.toString();
   const navigateFromPointer = (direction: -1 | 1) => {
+    if (window.getSelection()?.toString()) {
+      return;
+    }
+
     card.focus({ preventScroll: true });
     navigate(direction);
   };
 
-  bindSwipe(presentation, {
+  bindSwipe(card, {
     signal,
-    canStart: (event) => canNavigate(event.target) && !hitsText(event),
+    canStart: (event) => (event.pointerType === 'touch' || fullscreen()) && canNavigate(event.target),
     onSwipe: navigateFromPointer,
   });
 
   card.addEventListener('click', (event) => {
-    if (!canNavigate(event.target)) {
+    if (!fullscreen() || !canNavigate(event.target)) {
       return;
     }
 
     navigateFromPointer(1);
   }, options);
   document.addEventListener('keydown', (event) => {
-    if (!isReady() || interactive(event.target) || event.altKey || event.ctrlKey || event.metaKey) {
+    const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+
+    if (!direction || !isReady() || event.isComposing
+      || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+      || window.getSelection()?.toString()) {
       return;
     }
 
-    const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    // 点击翻页按钮后仍可继续使用方向键，页码输入框和进度条保留原生键盘操作。
+    const playerButton = event.target instanceof HTMLButtonElement
+      && presentation.contains(event.target);
 
-    if (direction) {
+    if (playerButton || !interactive(event.target)) {
       event.preventDefault();
       navigate(direction);
     }
@@ -68,7 +74,7 @@ export function bindPlayerControls({
   retry.addEventListener('click', () => window.location.reload(), options);
   play.addEventListener('click', async () => {
     try {
-      if (document.fullscreenElement === presentation) {
+      if (fullscreen()) {
         await document.exitFullscreen();
       }
       else {
@@ -81,10 +87,21 @@ export function bindPlayerControls({
       play.title = '浏览器未能进入全屏，可以继续在此翻页';
     }
   }, options);
+  let hintTimer = 0;
+  signal.addEventListener('abort', () => window.clearTimeout(hintTimer), { once: true });
   document.addEventListener('fullscreenchange', () => {
-    const label = document.fullscreenElement === presentation ? '退出播放（Esc）' : '播放（全屏）';
+    const label = fullscreen() ? '退出放映（Esc）' : '全屏放映';
     play.setAttribute('aria-label', label);
     play.title = label;
+    window.clearTimeout(hintTimer);
+    hint.hidden = !fullscreen();
+
+    if (fullscreen()) {
+      hintTimer = window.setTimeout(() => {
+        hint.hidden = true;
+      }, 3000);
+    }
+
     resize();
   }, options);
 }

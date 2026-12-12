@@ -102,7 +102,7 @@ describe('动画资源构建插件', () => {
     expect(context.page.getBrowserConfig().slide!.sections[0].steps[0].actions[0].target).eq('fixed');
   });
 
-  it('整份 PPT 都没有 Step 时不登记 slide 配置', async () => {
+  it('纯静态 PPT 也登记页面和章节信息', async () => {
     await waitReady;
     const context = renderContext();
     const build = buildContext(context);
@@ -110,10 +110,12 @@ describe('动画资源构建插件', () => {
     renderPage(
       <Slide>
         <Section>静态页</Section>
-        <Section>另一静态页</Section>
+        <Section title="第二页" chapter>另一静态页</Section>
       </Slide>, context);
     await callHook('beforeBuild', build);
-    expect(context.page.getBrowserConfig()).deep.eq({});
+    expect(context.page.getBrowserConfig()).deep.eq({
+      slide: { sections: [{ steps: [] }, { title: '第二页', chapter: '第二页', steps: [] }] },
+    });
   });
 
   it('空 Step 和纯等待 Step 仍保留配置', async () => {

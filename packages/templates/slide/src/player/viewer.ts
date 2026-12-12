@@ -5,6 +5,7 @@ import toolbarStyles from '../toolbar/index.jss';
 import { createPlayerAnimations } from './animations';
 import { bindPlayerControls } from './controls';
 import { bindExport } from './export';
+import { bindToolbar } from './toolbar';
 import { waitForPage } from './wait-for-page';
 import { waitForSlideConfig } from './wait-for-slide-config';
 
@@ -19,8 +20,7 @@ export function active() {
   const card = find<HTMLElement>(styles.classes.card);
   const canvas = find<HTMLElement>(styles.classes.canvas);
   const toolbar = find<HTMLElement>(toolbarStyles.classes.toolbar);
-  const currentPage = find<HTMLInputElement>(toolbarStyles.classes.currentPage);
-  const totalPages = find<HTMLElement>(toolbarStyles.classes.totalPages);
+  const hint = find<HTMLElement>(toolbarStyles.classes.hint);
   const play = find<HTMLButtonElement>(toolbarStyles.classes.play);
   const loading = find<HTMLElement>(loadingStyles.classes.loading);
   const spinner = find<HTMLElement>(loadingStyles.classes.spinner);
@@ -29,11 +29,6 @@ export function active() {
   const exportBtn = find<HTMLButtonElement>(toolbarStyles.classes.export);
   const sections = Array.from(canvas.querySelectorAll<HTMLElement>('[data-slide-section]'));
   const pageStorageKey = `slide:page:${window.location.pathname}`;
-
-  if (currentPage && totalPages) {
-    totalPages.textContent = String(sections.length).padStart(2, '0');
-    currentPage.style.width = `${totalPages.textContent.length}ch`;
-  }
 
   const events = new AbortController();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,10 +46,10 @@ export function active() {
   let ready = false;
   let configFailed = false;
   loadingError.hidden = true;
-  const configReady = waitForSlideConfig(events.signal)
+  const toolbarReady = waitForSlideConfig(events.signal)
     .then((config) => {
       if (config && config.sections.length !== sections.length) {
-        throw new Error('幻灯片动画配置与页面数量不一致。');
+        throw new Error('幻灯片配置与页面数量不一致。');
       }
 
       return config;
@@ -62,8 +57,26 @@ export function active() {
     .catch((error: unknown) => {
       if (!events.signal.aborted) {
         configFailed = true;
-        console.error('[slide] 动画配置加载失败。', error);
+        console.error('[slide] 幻灯片配置加载失败。', error);
       }
+    })
+    .then((config) => {
+      if (events.signal.aborted) {
+        return;
+      }
+
+      // 缓存中的旧配置可能只有动画，配置脚本失败时也保留基本导航。
+      const pages = sections.map(({ dataset }, index) => ({
+        title: config?.sections[index].title ?? dataset.slideTitle,
+        chapter: config?.sections[index].chapter ?? dataset.slideChapter,
+      }));
+      return bindToolbar({
+        toolbar,
+        card,
+        pages,
+        show,
+        signal: events.signal,
+      });
     });
 
   function resize() {
@@ -93,8 +106,8 @@ export function active() {
       loading.style.visibility = 'visible';
     }, 200);
 
-    await Promise.all([
-      configReady,
+    const [updateToolbar] = await Promise.all([
+      toolbarReady,
       waitForPage(sections[index], request.signal),
     ]);
 
@@ -111,13 +124,8 @@ export function active() {
     });
     displayedPage = index;
 
-    if (currentPage) {
-      currentPage.disabled = false;
-
-      if (document.activeElement !== currentPage) {
-        currentPage.value = String(index + 1).padStart(2, '0');
-      }
-    }
+    updateToolbar?.(index);
+    hint.hidden = ready || index !== 0;
 
     loadingError.hidden = !configFailed;
     canvas.style.visibility = 'visible';
@@ -152,32 +160,10 @@ export function active() {
     });
   }
 
-  if (currentPage) {
-    const options = { signal: events.signal };
-    currentPage.addEventListener('focus', () => currentPage.select(), options);
-    currentPage.addEventListener('blur', () => {
-      currentPage.value = String(displayedPage + 1).padStart(2, '0');
-    }, options);
-    currentPage.addEventListener('keydown', (event) => {
-      if (event.isComposing || (event.key !== 'Enter' && event.key !== 'Escape')) {
-        return;
-      }
-
-      event.preventDefault();
-      const value = currentPage.value.trim();
-      card.focus({ preventScroll: true });
-
-      if (event.key === 'Enter' && /^\d+$/.test(value)) {
-        void show(Number(value) - 1);
-      }
-    }, options);
-  }
-
   bindPlayerControls({
     presentation,
     card,
-    toolbar,
-    loadingError,
+    hint,
     retry,
     play,
     signal: events.signal,

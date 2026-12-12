@@ -52,12 +52,12 @@ export function useSlideValue(): ISlideStore {
     }
 
     contextRef.current = {
-      beginSection() {
+      beginSection(meta) {
         if (stack.length) {
           throw new Error('[mdx-slide] Section 不能嵌套。');
         }
 
-        const section = { index: sections.length };
+        const section = { index: sections.length, meta };
         sections.push(section);
         stack.push({ kind: 'section', value: section });
         return section.index;
@@ -159,7 +159,8 @@ export function useSlideValue(): ISlideStore {
         }
 
         return {
-          sections: sections.map(({ player }, page) => ({
+          sections: sections.map(({ meta, player }, page) => ({
+            ...meta,
             steps: (player?.steps ?? []).map((step, index) => compileStep(step, `第 ${page + 1} 页 Step ${index + 1}`)),
           })),
         };

@@ -7,12 +7,13 @@ import styles from './style.jss';
 interface ChapterIntroProps {
   label: string;
   title: string;
+  chapter?: boolean;
   children: ReactNode;
 }
 
-export function ChapterIntro({ label, title, children }: ChapterIntroProps) {
+export function ChapterIntro({ label, title, chapter = true, children }: ChapterIntroProps) {
   return (
-    <Section title={title} className={sharedStyles.classes.page}>
+    <Section title={title} chapter={chapter && `${label} · ${title}`} className={sharedStyles.classes.page}>
       <PageLayout>
         <Flex direction="column" justify="center" height="100%">
           <Box width="100%" className={styles.classes.chapter}>
