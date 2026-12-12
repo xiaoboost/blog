@@ -158,8 +158,16 @@ describe('模板内部装配资源', () => {
       expect(new URL(canonical).pathname, path).eq(post.pathname);
 
       if (post.template === 'slide') {
-        expect(html.indexOf('aria-label="导出"')).lessThan(html.indexOf('aria-label="播放（全屏）"'));
-        expect(html).include('aria-label="导出"');
+        const nav = /<nav\b[^>]*aria-label="幻灯片导航"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? '';
+        const buttons = [...nav.matchAll(/<button\b[^>]*aria-label="([^"]+)"/g)]
+          .map(([, label]) => label);
+        expect(buttons, path).deep.eq([
+          '目录',
+          '上一页',
+          '下一页',
+          '下载 PDF',
+          '全屏放映',
+        ]);
         expect(html, path).include('data-slide-section');
         expect(styles, path).include('/preview/styles/slide.css');
         expect(scripts, path).include('/preview/scripts/slide.js');
@@ -186,7 +194,10 @@ describe('模板内部装配资源', () => {
       expect(html.split('</head>')[0]).include('id="__BLOG_BROWSER_CONFIG__"');
       const browser: Record<string, any> = { Event, dispatchEvent: () => true };
       runInNewContext(config.content.toString(), browser);
-      expect(browser.__BLOG_BROWSER_CONFIG__).not.have.property('slide');
+      // 静态幻灯片也需要页标题供导航使用，只有动画步骤为空。
+      expect(browser.__BLOG_BROWSER_CONFIG__.slide, path).deep.eq({
+        sections: [{ title: '测试页面', steps: [] }],
+      });
       expect(browser.__BLOG_BROWSER_CONFIG__.lazyScripts).deep.eq({
         [SlideExportScript]: ['/preview/scripts/export-pdf.js'],
         'component.editor': ['/preview/scripts/component.editor.js'],

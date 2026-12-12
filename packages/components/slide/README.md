@@ -8,6 +8,24 @@
 
 博客 PPT 的布局、动画声明与预构建数据收集组件。动画编排在构建时解析；当前尚未接入播放执行。
 
+## 页标题与章节导航
+
+一个 `Section` 对应一页。进度条使用 `title` 预览页面，目录和圆点使用 `chapter` 标记节首页。
+
+```tsx
+<Slide>
+  <Section title="文章标题">封面</Section>
+  <Section title="取样标准">说明</Section>
+  <Section title="整体分析" chapter>第一节</Section>
+  <Section title="年度趋势">图表</Section>
+  <Section title="作品构成" chapter="第二节 · 作品构成">第二节</Section>
+</Slide>
+```
+
+- `chapter` 或 `chapter={true}` 使用本页标题。传入非空字符串可自定义目录名称。
+- 省略 `chapter` 或传入 `false` 表示普通页面。整篇都没有章节标记时，目录按页显示。
+- 预构建将每页的 `title`、`chapter` 和 `steps` 一起写入 `BrowserConfig.slide.sections`。即使没有动画也会收集。页码和圆点位置由渲染顺序确定，无须手填。
+
 ## 页面公共留白
 
 `PageLayout` 放在 `Section` 内，提供上下 60px、左右 100px 的公共留白，宽高为 100%。它不规定内部的排列、间距或对齐，也不负责页码和切页。

@@ -17,7 +17,6 @@ export function Cover() {
           <p className={styles.classes.subtitle}>让内容，找到自己的位置。</p>
           <div className={styles.classes.rule} />
           <p className={styles.classes.note}>Center · Box</p>
-          <p className={styles.classes.note}>使用 ← → 或点击画面翻页</p>
         </Box>
       </Center>
     </Section>

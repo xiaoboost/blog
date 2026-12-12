@@ -7,11 +7,11 @@ import type {
   StepProps,
   WaitProps,
 } from '../../animation/types';
-import type { GroupKind, ScopeKind } from './scope';
+import type { GroupKind, ScopeKind, SectionScope } from './scope';
 
 /** PPT 数据储存 */
 export interface ISlideStore {
-  beginSection(): number;
+  beginSection(meta: SectionScope['meta']): number;
   beginPlayer(props: Omit<PlayerProps, 'children'>): void;
   beginStep(props: Omit<StepProps, 'children'>): void;
   beginGroup(kind: GroupKind, props: Omit<GroupProps, 'children'>): void;

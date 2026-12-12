@@ -10,15 +10,24 @@ export function Section({
   children,
   id,
   title,
+  chapter,
   className,
   style,
   ...attributes
 }: SectionProps) {
   const store = useSlideStore();
   const index = useRef(-1);
+  const name = chapter === true ? title : chapter || undefined;
+
+  if (chapter !== undefined && chapter !== false && !name?.trim()) {
+    throw new Error('[mdx-slide] 章节首页需要非空的 title 或 chapter 名称。');
+  }
 
   useRenderOnce(() => {
-    index.current = store.beginSection();
+    index.current = store.beginSection({
+      ...(title && { title }),
+      ...(name && { chapter: name }),
+    });
   });
 
   return (
@@ -29,6 +38,7 @@ export function Section({
       style={style}
       data-slide-section={index.current}
       data-slide-title={title}
+      data-slide-chapter={name}
     >
       {children}
       <ScopeEnd scope="section" />

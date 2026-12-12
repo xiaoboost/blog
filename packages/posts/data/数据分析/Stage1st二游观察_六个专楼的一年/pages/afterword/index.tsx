@@ -3,6 +3,7 @@ import { ChapterIntro } from '../../components/chapter-intro';
 export function Afterword() {
   return (
     <ChapterIntro
+      chapter={false}
       label="谢谢你看到这里"
       title="写在最后"
       paragraphs={[

@@ -36,7 +36,7 @@ describe('SSR 动画收集', () => {
       </Slide>,
     );
     expect(config).deep.eq({
-      sections: [{ steps: [] }, { steps: [] }],
+      sections: [{ title: '开场', steps: [] }, { steps: [] }],
     });
     expect(html).include('data-slide-section="0"').include('data-slide-section="1"');
     expect(html).not.include('<script').not.match(/<section[^>]*\sid=/);
@@ -236,7 +236,26 @@ describe('SSR 动画收集', () => {
     expect(actions.map(({ keyframes }) => keyframes.at(-1)!.opacity)).deep.eq([1, 0]);
   });
 
-  it('id / title 只保留在 DOM，收集的页面与步骤按实际渲染顺序排列', () => {
+  it('标题与章节按真实页序收集，章节名可沿用标题或单独指定', () => {
+    const { html, config } = collect(
+      <Slide>
+        <Section title="引言" chapter={false}>开场</Section>
+        <Section title="数据" chapter>数据</Section>
+        <Section title="分析" chapter="第二节 · 分析">分析</Section>
+      </Slide>,
+    );
+    expect(config.sections).deep.eq([
+      { title: '引言', steps: [] },
+      { title: '数据', chapter: '数据', steps: [] },
+      { title: '分析', chapter: '第二节 · 分析', steps: [] },
+    ]);
+    expect(html).include('data-slide-chapter="数据"').include('data-slide-chapter="第二节 · 分析"');
+    expect(html).not.include(' chapter=');
+    expect(() => collect(<Slide><Section chapter>无标题</Section></Slide>)).throw(/章节首页/);
+    expect(() => collect(<Slide><Section title="标题" chapter=" ">正文</Section></Slide>)).throw(/章节首页/);
+  });
+
+  it('id 只保留在 DOM，标题与步骤按实际渲染顺序排列', () => {
     const { html, config } = collect(
       <Slide>
         {false && <Section>不存在</Section>}
@@ -248,8 +267,8 @@ describe('SSR 动画收集', () => {
         </Section>
       </Slide>,
     );
-    expect(config.sections[0]).deep.eq({ steps: [] });
-    expect(config.sections[1]).not.have.property('title');
+    expect(config.sections[0]).deep.eq({ title: '封面', steps: [] });
+    expect(config.sections[1].title).eq('正文');
     const widths = config.sections[1].steps.map(({ actions }) => actions[0].keyframes[0].width);
     expect(widths).deep.eq([100, 200]);
     expect(html).include('id="cover"').include('data-slide-title="封面"');
@@ -401,7 +420,7 @@ describe('SSR 动画收集', () => {
     await rejects(() => callHook('beforeBuild', buildContext(context)), /范围尚未结束/);
     await callHook('afterReady', buildContext(context));
     const { config } = collect(<Slide><Section title="重试">成功</Section></Slide>, context);
-    expect(config.sections).deep.eq([{ steps: [] }]);
+    expect(config.sections).deep.eq([{ title: '重试', steps: [] }]);
   });
 
   it('正式渲染不登记 Player，Section 页码保持连续', () => {

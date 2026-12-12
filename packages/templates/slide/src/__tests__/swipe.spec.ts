@@ -135,20 +135,23 @@ for (const pointerType of ['mouse', 'touch']) {
       deepStrictEqual(blocked.directions, []);
     });
 
-    it('空白拖动阻止原生选字和图片拖拽，卸载后清理所有监听', () => {
+    it('放映拖动拦截鼠标选字，触屏长按保留选区，卸载后清理所有监听', () => {
       const {
         pointer,
         element,
         document,
         window,
         controller,
+        directions,
       } = setup(pointerType);
       pointer('pointerdown', 200);
-      for (const type of ['selectstart', 'dragstart']) {
+      for (const type of ['dragstart', 'selectstart']) {
         const event = new Event(type, { cancelable: true });
         element.dispatchEvent(event);
-        strictEqual(event.defaultPrevented, true);
+        strictEqual(event.defaultPrevented, type === 'dragstart' || pointerType === 'mouse');
       }
+      pointer('pointerup', 50);
+      deepStrictEqual(directions, pointerType === 'touch' ? [] : [1]);
       controller.abort();
       for (const target of [element, document, window]) {
         for (const type of [

@@ -36,7 +36,7 @@ export function bindExport(button: HTMLButtonElement, canvas: HTMLElement, signa
           button.setAttribute('aria-label', button.title);
         },
       });
-      button.title = '导出';
+      button.title = '下载 PDF';
     }
     catch (error) {
       if (!signal.aborted) {
@@ -48,7 +48,7 @@ export function bindExport(button: HTMLButtonElement, canvas: HTMLElement, signa
       animation?.cancel();
       button.disabled = false;
       button.removeAttribute('aria-busy');
-      button.setAttribute('aria-label', '导出');
+      button.setAttribute('aria-label', '下载 PDF');
     }
   }, { signal });
 }

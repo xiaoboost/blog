@@ -8,4 +8,6 @@ export interface SlideProps extends VisualProps {
 export interface SectionProps extends VisualProps {
   children: ReactNode;
   title?: string;
+  /** true 使用本页标题，也可以直接传入目录名称。 */
+  chapter?: boolean | string;
 }

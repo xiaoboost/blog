@@ -1,3 +1,4 @@
+import type { SectionConfig } from '@blog/types';
 import type { AnimateKeyframesProps, Position, ResolvedTransition } from '../../animation/types';
 
 export type GroupKind = 'sequence' | 'parallel';
@@ -29,5 +30,6 @@ export type AnimationNode = GroupScope | {
 
 export interface SectionScope {
   index: number;
+  meta: Pick<SectionConfig, 'title' | 'chapter'>;
   player?: PlayerScope;
 }

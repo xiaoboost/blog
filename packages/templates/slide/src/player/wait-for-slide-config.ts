@@ -9,7 +9,10 @@ function isSlideConfig(value: unknown): value is SlideConfig {
 
   const config = value as Partial<SlideConfig>;
   return Array.isArray(config.sections) && config.sections.length > 0
-    && config.sections.every((section) => section && Array.isArray(section.steps)
+    && config.sections.every((section) => section
+      && (section.title === undefined || typeof section.title === 'string')
+      && (section.chapter === undefined || (typeof section.chapter === 'string' && section.chapter.trim()))
+      && Array.isArray(section.steps)
       && section.steps.every((step) => step && Array.isArray(step.actions)));
 }
 
@@ -21,7 +24,7 @@ export async function waitForSlideConfig(
   const { slide } = await waitForBrowserConfig(signal, timeout);
 
   if (slide !== undefined && !isSlideConfig(slide)) {
-    throw new Error('幻灯片动画配置无效。');
+    throw new Error('幻灯片配置无效。');
   }
 
   return slide;

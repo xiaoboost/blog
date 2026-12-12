@@ -132,6 +132,9 @@ describe('等待 PPT 动画配置', () => {
       { sections: 'invalid' },
       { ...config, sections: [] },
       { ...config, sections: [null] },
+      { sections: [{ title: 1, steps: [] }] },
+      { sections: [{ chapter: true, steps: [] }] },
+      { sections: [{ chapter: ' ', steps: [] }] },
       { ...config, sections: [{ steps: [null] }] },
     ]) {
       browser[BrowserConfigGlobalKey] = { slide: invalid };

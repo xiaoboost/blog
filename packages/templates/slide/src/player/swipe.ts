@@ -8,6 +8,7 @@ interface SwipeOptions {
 export function bindSwipe(element: HTMLElement, { signal, canStart, onSwipe }: SwipeOptions) {
   let gesture: {
     id: number;
+    touch: boolean;
     x: number;
     y: number;
     horizontal: boolean;
@@ -43,6 +44,7 @@ export function bindSwipe(element: HTMLElement, { signal, canStart, onSwipe }: S
 
     gesture = {
       id: event.pointerId,
+      touch: event.pointerType === 'touch',
       x: event.clientX,
       y: event.clientY,
       horizontal: false,
@@ -111,7 +113,11 @@ export function bindSwipe(element: HTMLElement, { signal, canStart, onSwipe }: S
   document.defaultView?.addEventListener('blur', cancel, options);
   for (const type of ['dragstart', 'selectstart']) {
     element.addEventListener(type, (event) => {
-      if (gesture) {
+      if (gesture?.touch && type === 'selectstart') {
+        // 长按选择文字时让浏览器接管后续拖动。
+        cancel();
+      }
+      else if (gesture) {
         event.preventDefault();
       }
     }, options);

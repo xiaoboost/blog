@@ -6,13 +6,13 @@ import type { ISlideStore } from './context';
 export const useRegisterSlide = onBuildWithRender<ISlideStore>(({ hooks }) => {
   const slideStores = new WeakMap<IPage, ISlideStore>();
 
-  hooks.afterReady.tap('slide:animation', ({ pages }) => {
+  hooks.afterReady.tap('slide:config', ({ pages }) => {
     for (const page of pages) {
       slideStores.delete(page);
     }
   });
 
-  hooks.beforeBuild.tap('slide:animation', ({ pages }) => {
+  hooks.beforeBuild.tap('slide:config', ({ pages }) => {
     for (const page of pages) {
       const store = slideStores.get(page);
 
@@ -24,11 +24,7 @@ export const useRegisterSlide = onBuildWithRender<ISlideStore>(({ hooks }) => {
         continue;
       }
 
-      const config = store.getConfig();
-
-      if (config.sections.some(({ steps }) => steps.length > 0)) {
-        page.addBrowserConfig({ slide: config });
-      }
+      page.addBrowserConfig({ slide: store.getConfig() });
     }
   });
 

@@ -33,7 +33,7 @@ export function LoadingError() {
         />
       </svg>
       <div className={styles.classes.errorMessage}>
-        <strong>动画加载失败</strong>
+        <strong>幻灯片配置加载失败</strong>
         <span>仍可继续翻页</span>
       </div>
       <button className={styles.classes.retry} type="button">
