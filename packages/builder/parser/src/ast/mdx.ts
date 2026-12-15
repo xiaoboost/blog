@@ -18,6 +18,7 @@ export function createExport(name: string, value: EsTree.Expression, code: strin
       },
       specifiers: [],
       source: null,
+      attributes: [],
     },
   ]);
 }
@@ -85,6 +86,7 @@ export function createImport(
           {
             type: 'ImportDeclaration',
             source: { type: 'Literal', value: source },
+            attributes: [],
             specifiers: entries.map(([name, local]) => ({
               type: 'ImportSpecifier',
               imported: { type: 'Identifier', name },

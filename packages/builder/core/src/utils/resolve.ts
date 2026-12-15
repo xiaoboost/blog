@@ -46,7 +46,6 @@ export function createResolver(options: ResolveCreatorOptions): Resolver {
   const resolveCache = new Map<string, string>();
   const externals = builtinModules.concat(options?.external ?? []);
   const resolveOptions: EnhancedResolveOptions = {
-    // @ts-expect-error 文件系统兼容
     fileSystem: new CachedInputFileSystem(fs, 4000),
     conditionNames: ['import', 'require', 'node'],
     mainFields: ['source', 'module', 'main'],

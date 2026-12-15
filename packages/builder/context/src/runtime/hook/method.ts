@@ -1,20 +1,15 @@
 import type { RuntimeHooks } from '@blog/types';
 import { hooks } from './store';
 
-type GetAsyncHookParameter<T extends keyof RuntimeHooks> = Parameters<
-  Parameters<RuntimeHooks[T]['tapPromise']>[1]
->;
-
-type GetAsyncHookReturnType<T extends keyof RuntimeHooks> = ReturnType<
-  Parameters<RuntimeHooks[T]['tapPromise']>[1]
->;
+type HookArgs<T extends keyof RuntimeHooks> = Parameters<RuntimeHooks[T]['promise']>;
+type HookResult<T extends keyof RuntimeHooks> = ReturnType<RuntimeHooks[T]['promise']>;
 
 /** 调用钩子 */
 export function callHook<T extends keyof RuntimeHooks>(
   name: T,
-  ...args: GetAsyncHookParameter<T>
-): GetAsyncHookReturnType<T> {
-  return (hooks[name].promise as any)(...args);
+  ...args: HookArgs<T>
+): HookResult<T> {
+  return (hooks[name].promise as (...params: HookArgs<T>) => HookResult<T>)(...args);
 }
 
 /** 替换资源 */

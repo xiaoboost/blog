@@ -5,6 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { GlobalKey } from '@blog/context';
 import type { callHook } from '@blog/context/runtime';
 import type {
+  AssetData,
   BuildContext,
   IPage,
   IRenderContext,
@@ -110,6 +111,19 @@ describe('onBuildWithRender', () => {
       'after',
       'beforeStart',
     ]);
+  });
+
+  it('processAssets 的异步回调返回 undefined 时保留前一步的资源列表', async () => {
+    const runtime = nextBuild();
+    const updated = [{ path: '/app.js', content: Buffer.from('app') }];
+    runtime.onBuild(({ hooks }) => {
+      hooks.processAssets.tap('replace', () => updated);
+      hooks.processAssets.tapPromise('skip', () => Promise.resolve(undefined));
+    });
+
+    await runtime.waitReady;
+    const result: AssetData[] = await runtime.callHook('processAssets', []);
+    assert.equal(result, updated);
   });
 
   it('跨组件和页面收集 input，等待构建 hook 后使用当前 input 与渲染上下文', async () => {
