@@ -36,7 +36,7 @@ export function ReviewStyleShift() {
   return (
     <AnalysisPage
       eyebrow="表达载体"
-      title="短评越写越长，也越写越像拆项评测"
+      title="短评越写越长，也越写越像评测"
       description="上图统计 311 万条全量短评的逐年平均字数与长短评占比；下图基于 98.2 万条日本 TV 实时追番短评的全量标注。"
     >
       <div className={c.body}>
@@ -111,7 +111,7 @@ export function ReviewStyleShift() {
                   <Chart width={16} height={14} aria-hidden="true">
                     <Bar x={1} y={2} width={14} height={10} rx={2} fill={accentColor} />
                   </Chart>
-                  拆项评析
+                  分项评析
                 </span>
                 <span>
                   <Chart width={16} height={14} aria-hidden="true">
@@ -132,7 +132,7 @@ export function ReviewStyleShift() {
               height={h2}
               className={c.chart}
               role="img"
-              aria-label="三个时期短评写作风格对比，拆项评析从8.8%升至30.5%，主观随感从67.9%降至51.5%，低分段反讽占比从6.1%升至12.5%"
+              aria-label="三个时期短评写作风格对比，分项评析从8.8%升至30.5%，主观随感从67.9%降至51.5%，低分段反讽占比从6.1%升至12.5%"
             >
               <Group left={m2.left} top={m2.top}>
                 <AxisBottom top={ph2} scale={x2} tickValues={[0, 25, 50, 75, 100]} tickFormat={v => `${v}%`} hideAxisLine hideTicks tickLength={0} tickLabelProps={{ ...tickStyle, fontSize: 18, dy: 4 }} />
@@ -181,12 +181,12 @@ export function ReviewStyleShift() {
             </p>
           </div>
           <div>
-            <strong>拆项评析涨逾三倍，低分反讽翻倍</strong>
+            <strong>分项评析更常见了，低分反讽占比翻倍</strong>
             <p>
-              早期超过九成短评是随口一写的主观感受或玩梗，拆维度谈作画、剧本和节奏的只占 <strong>8.8%</strong>；近几年拆项评析升至 <span className={c.highlight}>30.5%</span>，1〜6 分短评里的反讽与阴阳怪气也从 <strong>6.1% 升至 12.5%</strong>。
+              早期超过九成短评都在写感想或玩梗。把作画、剧本、节奏等逐项拿来聊的，早期只占 <strong>8.8%</strong>，近几年占到 <span className={c.highlight}>30.5%</span>。1〜6 分短评里，反讽与阴阳怪气的比例也从 <strong>6.1% 升至 12.5%</strong>。
             </p>
           </div>
-          <p className={c.transition}>评论越写越细、越来越爱分项拆解。具体拆开来看，这些年大家夸和骂的焦点是怎么变的？</p>
+          <p className={c.transition}>短评写得越来越细了。那大家最常夸的、最爱吐槽的，还是以前那些地方吗？</p>
         </aside>
       </div>
     </AnalysisPage>

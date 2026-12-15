@@ -32,7 +32,7 @@ export function NovelBreakdown() {
 
   return (
     <AnalysisPage
-      eyebrow="小说改细拆"
+      eyebrow="三类小说改编"
       title="Web 轻改、传统轻改与一般小说，走向完全不同"
       description="统计 749 部日本普通 TV 小说改，按原作属性分为 Web 轻改、传统文库轻改与一般 / 文学小说改三类。"
     >

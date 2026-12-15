@@ -168,7 +168,7 @@ export function BlindScaleShift() {
               从模型猜 1 分到猜 10 分，近年的实际均分都比早年低，<strong>{lowerCount} 个档位无一例外</strong>。
             </p>
           </div>
-          <p className={c.transition}>那分数扣在哪儿了？是夸的时候舍不得给高分了，还是骂的时候下手更狠了？</p>
+          <p className={c.transition}>把夸的和骂的分开看，哪一边的分数降得更多？</p>
         </aside>
       </div>
     </AnalysisPage>

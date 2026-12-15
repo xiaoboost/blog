@@ -141,7 +141,7 @@ export function PopularityTiers() {
             <strong>按票数加权同样下降</strong>
             <p>即使把用户投出的每一票等权计算（消除尾部作品稀释），均分依然从 2010〜2014 年的 7.20 降至 2020〜2024 年的 6.78（−0.42 分），2025〜2026 年进一步落至 6.62。</p>
           </div>
-          <p className={c.transition}>既然连主流热门新番都在系统性下行，把日本普通 TV 按改编来源拆开，看看谁是主力。</p>
+          <p className={c.transition}>连热门番的均分也降了。再看日本普通 TV 动画，多出来的低分番里，漫改、小说改和原创各占多少？</p>
         </aside>
       </div>
     </AnalysisPage>

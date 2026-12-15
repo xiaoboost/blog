@@ -3,7 +3,7 @@ import { accentColor } from '../shared.jss';
 
 export default createStyles({
   layout: { display: 'flex', flexDirection: 'column' },
-  lead: { margin: '24px 0 0', fontSize: 30, lineHeight: 1.5, color: TextSecondary, '& a': { color: 'inherit' } },
+  lead: { margin: '24px 0 0', fontSize: 30, lineHeight: 1.5, color: TextSecondary },
   columns: {
     flex: 1, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 0.95fr)', alignItems: 'center', columnGap: 92,
     '& h3': { fontFamily: FontBody, margin: 0, fontSize: 35, lineHeight: 1.4 },
@@ -19,5 +19,5 @@ export default createStyles({
   explanation: { '& p': { margin: '10px 0 0', fontSize: 28, lineHeight: 1.6, color: TextSecondary } },
   comparison: { marginTop: 22, whiteSpace: 'nowrap' },
   adopted: { color: accentColor, fontWeight: 600 },
-  note: { fontSize: 22, color: TextSecondary },
+  note: { fontSize: 22, color: TextSecondary, '& a': { color: 'inherit' } },
 });

@@ -6,7 +6,7 @@ import sharedStyles from '../shared.jss';
 import { listed, rated, selected, thresholds, votes } from './data';
 import styles from './style.jss';
 
-const title = '为什么选至少 50 人评分的动画？';
+const title = '哪些动画算进了年度均分？';
 
 const adoptedMinimum = 50;
 
@@ -29,7 +29,7 @@ const columns: TableColumn<(typeof thresholds)[number]>[] = [
   },
   { key: 'titles', heading: '入选作品', render: row => renderCell(row, `${row.titles.toLocaleString('zh-CN')} 部`) },
   { key: 'year1980', heading: '1980 年入选', render: row => renderCell(row, `${row.year1980} 部`) },
-  { key: 'decadeChange', heading: '近十年均分变化', render: row => renderCell(row, formatChange(row.decadeChange)) },
+  { key: 'decadeChange', heading: '两期均分变化', render: row => renderCell(row, formatChange(row.decadeChange)) },
 ];
 
 function Share({ label, count, total, detail }: { label: string; count: number; total: number; detail: string }) {
@@ -51,33 +51,34 @@ function Share({ label, count, total, detail }: { label: string; count: number; 
 export function Scope() {
   const c = styles.classes;
   return (
-    <Section title="取样标准" className={sharedStyles.classes.page}>
+    <Section title={title} className={sharedStyles.classes.page}>
       <PageLayout className={c.layout}>
         <header>
           <Eyebrow>取样标准</Eyebrow>
           <PageTitle>{title}</PageTitle>
           <p className={c.lead}>
-            1980〜2026 年的 {listed.toLocaleString('zh-CN')} 部动画中，有 {rated.toLocaleString('zh-CN')} 部得到过评分。
+            Bangumi 收录的 1980〜2026 年动画共有 {listed.toLocaleString('zh-CN')} 部，其中 {rated.toLocaleString('zh-CN')} 部有人打过分。
             <br />
-            数据取自 <ArchiveSource />。
+            我们按发行年份统计，每部动画的均分只算一次。无论有 3 人还是 3,000 人打分，这部动画在年度均分里占的分量都一样。
           </p>
         </header>
         <div className={c.columns}>
-          <div className={c.column}>
-            <Share label="有多少作品入选？" count={selected} total={rated}
-              detail={`在 ${rated.toLocaleString('zh-CN')} 部有评分的动画中，${selected.toLocaleString('zh-CN')} 部达到 50 票。`} />
-            <Share label="有多少评分票投给了入选作品？" count={votes.selected} total={votes.total}
-              detail={`全部 ${votes.total.toLocaleString('zh-CN')} 张评分票中，有 ${votes.selected.toLocaleString('zh-CN')} 张投给了这些作品。`} />
-          </div>
           <div className={c.explanation}>
-            <h3>门槛定多高合适？</h3>
-            <p>评分人数太少，一张极端打分就能把均分拉偏。Bangumi 站内排行以 50 票为界，超过 50 人评分才计入排名；到这一档，单张极端票对均分的影响压到 0.1 分以内。</p>
-            <Table className={c.comparison} aria-label="不同票数门槛下的入选作品数、1980 年入选数和近十年均分变化"
+            <h3>至少要有多少人打过分？</h3>
+            <p>打分的人少，均分容易波动。门槛太高，老动画又剩不下几部。</p>
+            <p>从 Bangumi 的归档看，动画通常要<strong>超过 50 人评分</strong>才有排名。我们参考这个标准，比较了四种取样门槛。</p>
+            <Table className={c.comparison} aria-label="不同票数门槛下的入选作品数、1980 年入选数和两期均分变化"
               rows={thresholds} rowKey={row => row.minimum} columns={columns} />
-            <p>门槛提到 100 票，1980 年只剩 10 部入选，早年样本会过于稀疏；而在 30〜100 票之间，近十年均分降幅都在 0.48〜0.49 分。</p>
+            <p>门槛设在 30、50 或 100 票，均分都下降了 0.48〜0.49 分。但如果要求至少 100 票，1980 年就只剩 10 部动画。为兼顾评分的稳定性和早年的样本量，本文选取<strong>至少 {adoptedMinimum} 人评分</strong>的动画。</p>
+          </div>
+          <div className={c.column}>
+            <Share label="有多少动画入选？" count={selected} total={rated}
+              detail={`${rated.toLocaleString('zh-CN')} 部有评分的动画里，${selected.toLocaleString('zh-CN')} 部拿到了至少 ${adoptedMinimum} 票。`} />
+            <Share label="这些动画拿到了多少票？" count={votes.selected} total={votes.total}
+              detail={`全部 ${votes.total.toLocaleString('zh-CN')} 票中，有 ${votes.selected.toLocaleString('zh-CN')} 票投给了这些动画。同一人给两部动画打分，算两票。`} />
           </div>
         </div>
-        <footer className={c.note}>同一人给两部动画打分，算两票。近十年均分变化指 2020〜2024 年较 2010〜2014 年的变化。</footer>
+        <footer className={c.note}>数据取自 <ArchiveSource />。表中比较的是 2020〜2024 年与 2010〜2014 年的作品均分。</footer>
       </PageLayout>
     </Section>
   );

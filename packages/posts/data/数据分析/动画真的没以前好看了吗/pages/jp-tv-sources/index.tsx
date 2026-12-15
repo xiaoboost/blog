@@ -25,7 +25,7 @@ export function JpTvSources() {
     <AnalysisPage
       eyebrow="来源总览"
       title="日本普通 TV 激增的低分动画，主要来自哪些来源？"
-      description="2010〜2014 至 2020〜2024 年，日本普通 TV 低于 6 分的作品净增 351 部，按细分来源拆解如下。"
+      description="对比 2010〜2014 年和 2020〜2024 年，日本普通 TV 动画中低于 6 分的作品多了 351 部。下图列出各类作品分别增减了多少部。"
     >
       <div className={c.body}>
         <figure className={c.panel}>

@@ -10,6 +10,8 @@ toc: false
 
 import { Slide } from '@blog/mdx-slide';
 import { Introduction } from './pages/introduction';
+import { QuestionFrame } from './pages/question-frame';
+import { AnalysisPlan } from './pages/analysis-plan';
 import { Scope } from './pages/scope';
 import { OverviewChapter } from './pages/chapter-overview';
 import { RatedByFifty } from './pages/rated-by-fifty';
@@ -64,6 +66,8 @@ import { Afterword } from './pages/afterword';
 
 <Slide>
   <Introduction />
+  <QuestionFrame />
+  <AnalysisPlan />
   <Scope />
 
   {/* 第一节：整体分析 */}
@@ -110,7 +114,7 @@ import { Afterword } from './pages/afterword';
   <ScaleBySentiment />
   <ReviewSummary />
 
-  {/* 第五节：同一部动画，后来的人怎么评？ */}
+  {/* 第五节：同一部动画，不同时期怎么评？ */}
   <ReevalChapter />
   <ClassicsCooling />
   <RatingCases />

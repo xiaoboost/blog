@@ -36,12 +36,12 @@ export function ScaleBySentiment() {
 
   return (
     <AnalysisPage
-      eyebrow="标尺拆解"
-      title="不满的惩罚更重，而新一代高阅片量用户的尺子最严"
+      eyebrow="短评语气与打分"
+      title="夸也好，骂也好，近年的分数都更低了"
       description={(
         <>
-          上图按模型从文字读出的 5 档满意程度，对比两期实际打分；<br />
-          下图在 2020〜2026 年 65.8 万条未写明分数的追番短评中，看不同人群的实打分比模型猜分高还是低。
+          上图按模型从文字读出的满意程度分成 5 档，比较每一档的实际均分。<br />
+          下图只看 2020〜2026 年未写明分数的 65.8 万条追番短评，比较不同人群的实际打分和模型猜分。
         </>
       )}
     >
@@ -49,7 +49,7 @@ export function ScaleBySentiment() {
         <div className={c.visualStack}>
           <figure className={c.panel}>
             <div className={c.panelHeader}>
-              <h3>文字满意程度相近时，两期实际打分对比（上方为两期降幅）</h3>
+              <h3>按短评表达的满意程度分组，两期均分差多少？</h3>
               <div className={c.legend}>
                 <span>
                   <Chart width={14} height={12} aria-hidden="true"><Bar x={0} y={1} width={14} height={10} rx={2} fill={blueColor} fillOpacity={0.72} /></Chart>
@@ -101,14 +101,14 @@ export function ScaleBySentiment() {
 
           <figure className={c.panel}>
             <div className={c.panelHeader}>
-              <h3>2020〜2026 注册世代 × 阅片量：实际打分 − 模型猜分</h3>
+              <h3>按注册年份和阅片量分组，实际打分比模型猜分高多少？</h3>
             </div>
             <Chart
               width={w2}
               height={h2}
               className={c.chart}
               role="img"
-              aria-label="2020至2026年注册世代与六档阅片量的标尺偏移热力矩阵，同样看过1000部以上，08至14老用户为正0.12，20至26新一代低至负0.20"
+              aria-label="实际打分减去模型猜分。看过至少 1,000 部动画的用户中，2008 至 2014 年注册的平均高 0.12 分，2020 至 2026 年注册的平均低 0.20 分。"
             >
               <Group left={hLeft} top={hTop}>
                 {tiers.map((t, ti) => (
@@ -154,18 +154,18 @@ export function ScaleBySentiment() {
 
         <aside className={c.insights}>
           <div>
-            <strong>对差片更狠，对好片相对手稳</strong>
+            <strong>表达强烈不满的短评降得最多</strong>
             <p>
-              同样表达「强烈不满」，实打分从 4.86 跌到 3.97（<span className={c.highlightWarm}>−0.88</span>）；「偏不满」跌去 0.71 分；而「强烈满意」只降了 <strong>0.33 分</strong>（8.45 → 8.12）。这直接呼应了第一节的发现：6 分以上基本稳住，6 分以下成倍扩容。
+              模型归入「强烈不满」的短评，实际均分降了 <span className={c.highlightWarm}>0.88 分</span>。「偏不满」这档降了 0.71 分，「强烈满意」这档降了 <strong>0.33 分</strong>。
             </p>
           </div>
           <div>
-            <strong>同为千部老手，世代差了 0.32 分</strong>
+            <strong>看过上千部，给分比模型猜的高吗？</strong>
             <p>
-              同看 1,000+ 部作品，2008〜2014 注册老用户的实打分仍略高于模型猜分（<span className={c.highlight}>+0.12</span>），2015〜2019 接近零线（+0.01），而 2020〜2026 新一代千部用户最低（<span className={c.highlightWarm}>−0.20</span>）——同样的话，少打整整 0.32 分。
+              2008〜2014 年注册的用户，平均比模型猜的<span className={c.highlight}>高 0.12 分</span>。2015〜2019 年注册的只高 0.01 分，2020 年起注册的则<span className={c.highlightWarm}>低 0.20 分</span>。
             </p>
           </div>
-          <p className={c.transition}>至此，追新番时的评论理由和评分尺度都看了一遍，先做个小结。</p>
+          <p className={c.transition}>模型能读到短评里写了什么。至于两个人心里有多喜欢这部番，光看文字很难说准。</p>
         </aside>
       </div>
     </AnalysisPage>
