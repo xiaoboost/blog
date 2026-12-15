@@ -34,7 +34,7 @@ export function LengthAndStudios() {
     <AnalysisPage
       eyebrow="篇幅与制作方"
       title="季番占比升至八成，主流制作公司普遍下行"
-      description="从日本普通 TV 的篇幅分布，以及 10 家主流制作公司近十年的均分变化两个维度拆看。"
+      description="日本普通 TV 动画里，季番、半年番和长篇各占多少？这十年间，10 家主流制作公司的作品均分又变了多少？"
     >
       <div className={c.body}>
         <div className={c.visualStack}>
@@ -147,7 +147,7 @@ export function LengthAndStudios() {
             <strong>跨公司普跌，并非“多开必崩”</strong>
             <p>A-1、SUNRISE、Production I.G、MADHOUSE 都是减产但均分同跌；J.C.STAFF 产量持平仍降 0.75 分；MAPPA 扩产至 24 部仍维持 6.79 分。下行是全盘现象，而非单一公司扩产所致。</p>
           </div>
-          <p className={c.transition}>拆完底部和中盘的供给变化，再抬头看看金字塔顶部——高分作品的结构怎么变了？</p>
+          <p className={c.transition}>那拿到 8 分以上的动画呢？这些年，有多少是新作，又有多少是老系列的续作？</p>
         </aside>
       </div>
     </AnalysisPage>

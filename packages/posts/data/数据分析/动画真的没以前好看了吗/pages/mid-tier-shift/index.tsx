@@ -144,7 +144,7 @@ export function MidTierShift() {
             <strong>同步向季番与续作收敛</strong>
             <p>这一档的季番占比从 46.8% 升至 78.4%，半年番从 33.5% 缩至 13.4%，续作占比从 16.9% 升至 30.8%，形态上比十年前明显单一。</p>
           </div>
-          <p className={c.transition}>至此低分、中坚与高分三个切面都已拆完，下一页把第二节的证据合在一起看。</p>
+          <p className={c.transition}>各个分数段的片单都变了。这些变化能解释整体均分为什么下降吗？</p>
         </aside>
       </div>
     </AnalysisPage>

@@ -40,7 +40,7 @@ export function GameAndOriginal() {
     <AnalysisPage
       eyebrow="游戏与原创"
       title="游戏改从 GAL 转向手游，纯原创剥离企划后跌得更狠"
-      description="按日本普通 TV 统计：游戏改按原作平台分四类，原创动画拆出跨媒介 / 偶像企划。"
+      description="这里只看日本普通 TV 动画。游戏改按原作平台分为四类，原创动画中的跨媒介和偶像企划单独统计。"
     >
       <div className={c.body}>
         <div className={c.visualStack}>
@@ -159,7 +159,7 @@ export function GameAndOriginal() {
           </div>
           <div>
             <strong>跨媒介企划并非拉低原创的主因</strong>
-            <p>把偶像、音乐与多媒体企划拆出后，2010〜2014 至 2020〜2024 年纯动画原创均分从 6.74 跌至 5.60（−1.14 分，&lt;6 分达 60.1%），跌幅反大于跨媒介企划（6.53 → 5.85）。</p>
+            <p>将偶像、音乐与多媒体企划单独统计后，2010〜2014 至 2020〜2024 年纯动画原创均分从 6.74 跌至 5.60（−1.14 分，&lt;6 分达 60.1%），跌幅反大于跨媒介企划（6.53 → 5.85）。</p>
           </div>
           <p className={c.transition}>来源结构之外，动画的篇幅长度与制作公司格局是否也发生了同步变化？</p>
         </aside>

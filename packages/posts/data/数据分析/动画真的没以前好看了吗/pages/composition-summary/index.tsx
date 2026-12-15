@@ -42,10 +42,10 @@ export function CompositionSummary() {
             <div className={c.rule} aria-hidden="true" />
             <div className={c.narrative}>
               <p>
-                单看 Bangumi 评分，用户对近十年日本 TV 动画的不满意确实在扩大；分别按热度、来源与制作公司拆开看，多数组的均分依然在往下走。
+                近十年，日本 TV 动画在 Bangumi 上的均分确实降了。无论按热度、改编来源还是制作公司分组，多数组的均分都在往下走。
               </p>
               <p>
-                构成变化之外，背后还混着<strong>作品水准与内容变化</strong>，以及<strong>观众标尺与补番筛选</strong>两股力量，后面几节我们接着拆。
+                光看这些数字，很难说清这和<strong>作品本身</strong>有多大关系。毕竟，谁会去补老番、看完习惯给几分，也会影响评分。<strong>十年前和今天，追新番的还是同一批人吗？</strong>
               </p>
             </div>
           </div>
