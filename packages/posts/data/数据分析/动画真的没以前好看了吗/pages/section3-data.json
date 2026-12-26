@@ -539,65 +539,65 @@
       {
         "year": 2010,
         "total": 7383,
-        "s08": 100.0,
-        "s15": 0.0,
-        "s20": 0.0
+        "s08": 100,
+        "s15": 0,
+        "s20": 0
       },
       {
         "year": 2011,
         "total": 22436,
-        "s08": 100.0,
-        "s15": 0.0,
-        "s20": 0.0
+        "s08": 100,
+        "s15": 0,
+        "s20": 0
       },
       {
         "year": 2012,
         "total": 21340,
-        "s08": 100.0,
-        "s15": 0.0,
-        "s20": 0.0
+        "s08": 100,
+        "s15": 0,
+        "s20": 0
       },
       {
         "year": 2013,
         "total": 24986,
-        "s08": 100.0,
-        "s15": 0.0,
-        "s20": 0.0
+        "s08": 100,
+        "s15": 0,
+        "s20": 0
       },
       {
         "year": 2014,
         "total": 29146,
         "s08": 90.3,
         "s15": 9.7,
-        "s20": 0.0
+        "s20": 0
       },
       {
         "year": 2015,
         "total": 25503,
         "s08": 73.3,
         "s15": 26.7,
-        "s20": 0.0
+        "s20": 0
       },
       {
         "year": 2016,
         "total": 27714,
         "s08": 58.2,
         "s15": 41.8,
-        "s20": 0.0
+        "s20": 0
       },
       {
         "year": 2017,
         "total": 32039,
         "s08": 41.2,
         "s15": 58.8,
-        "s20": 0.0
+        "s20": 0
       },
       {
         "year": 2018,
         "total": 39962,
         "s08": 31.9,
         "s15": 68.1,
-        "s20": 0.0
+        "s20": 0
       },
       {
         "year": 2019,
@@ -609,14 +609,14 @@
       {
         "year": 2020,
         "total": 38905,
-        "s08": 20.0,
+        "s08": 20,
         "s15": 54.8,
         "s20": 25.2
       },
       {
         "year": 2021,
         "total": 63478,
-        "s08": 15.0,
+        "s08": 15,
         "s15": 41.5,
         "s20": 43.5
       },
@@ -644,7 +644,7 @@
       {
         "year": 2025,
         "total": 166074,
-        "s08": 5.0,
+        "s08": 5,
         "s15": 13.8,
         "s20": 81.2
       }
@@ -770,7 +770,7 @@
         "year": 2010,
         "doneShare": 78.1,
         "doneMean": 7.56,
-        "doingShare": 11.0,
+        "doingShare": 11,
         "doingMean": 7.72,
         "droppedShare": 6.6,
         "droppedMean": 4.83
@@ -788,14 +788,14 @@
         "year": 2012,
         "doneShare": 80.4,
         "doneMean": 7.35,
-        "doingShare": 10.0,
+        "doingShare": 10,
         "doingMean": 7.64,
         "droppedShare": 6.3,
         "droppedMean": 5.09
       },
       {
         "year": 2013,
-        "doneShare": 82.0,
+        "doneShare": 82,
         "doneMean": 7.05,
         "doingShare": 8.6,
         "doingMean": 7.54,
@@ -833,7 +833,7 @@
         "year": 2017,
         "doneShare": 87.7,
         "doneMean": 6.89,
-        "doingShare": 4.0,
+        "doingShare": 4,
         "doingMean": 7.24,
         "droppedShare": 6.5,
         "droppedMean": 4.37
@@ -862,12 +862,12 @@
         "doneMean": 6.69,
         "doingShare": 3.7,
         "doingMean": 7.32,
-        "droppedShare": 5.0,
+        "droppedShare": 5,
         "droppedMean": 4.46
       },
       {
         "year": 2021,
-        "doneShare": 89.0,
+        "doneShare": 89,
         "doneMean": 6.72,
         "doingShare": 3.6,
         "doingMean": 7.16,
@@ -896,7 +896,7 @@
         "year": 2024,
         "doneShare": 86.5,
         "doneMean": 6.36,
-        "doingShare": 5.0,
+        "doingShare": 5,
         "doingMean": 6.72,
         "droppedShare": 6.7,
         "droppedMean": 4.21
@@ -905,9 +905,9 @@
         "year": 2025,
         "doneShare": 86.6,
         "doneMean": 6.36,
-        "doingShare": 6.0,
+        "doingShare": 6,
         "doingMean": 6.66,
-        "droppedShare": 6.0,
+        "droppedShare": 6,
         "droppedMean": 4.05
       }
     ],
@@ -1233,267 +1233,6 @@
       }
     ]
   },
-  "watchCountTaste": {
-    "baselineGap": -0.306,
-    "lowBase": 0.058,
-    "highBase": -0.248,
-    "genreTaste": [
-      {
-        "genre": "音乐",
-        "netDiff": 0.09
-      },
-      {
-        "genre": "异世界",
-        "netDiff": 0.084
-      },
-      {
-        "genre": "推理",
-        "netDiff": 0.072
-      },
-      {
-        "genre": "悬疑",
-        "netDiff": 0.066
-      },
-      {
-        "genre": "机战",
-        "netDiff": 0.065
-      },
-      {
-        "genre": "百合",
-        "netDiff": 0.011
-      },
-      {
-        "genre": "日常",
-        "netDiff": -0.025
-      },
-      {
-        "genre": "搞笑",
-        "netDiff": -0.035
-      },
-      {
-        "genre": "治愈",
-        "netDiff": -0.036
-      },
-      {
-        "genre": "催泪",
-        "netDiff": -0.108
-      },
-      {
-        "genre": "泡面番",
-        "netDiff": -0.119
-      }
-    ],
-    "titleExamples": [
-      {
-        "id": 283643,
-        "label": "上低音号 第三季",
-        "group": "controversial",
-        "year": 2024,
-        "fullScore": 5,
-        "lowMean": 4.49,
-        "highMean": 5.33,
-        "rawDiff": 0.84,
-        "netDiff": 1.14,
-        "lowN": 897,
-        "highN": 1148
-      },
-      {
-        "id": 302076,
-        "label": "全员恶玉",
-        "group": "controversial",
-        "year": 2020,
-        "fullScore": 4.7,
-        "lowMean": 4.29,
-        "highMean": 4.82,
-        "rawDiff": 0.53,
-        "netDiff": 0.83,
-        "lowN": 211,
-        "highN": 498
-      },
-      {
-        "id": 454684,
-        "label": "Ave Mujica",
-        "group": "controversial",
-        "year": 2025,
-        "fullScore": 4.1,
-        "lowMean": 3.69,
-        "highMean": 4.02,
-        "rawDiff": 0.33,
-        "netDiff": 0.63,
-        "lowN": 2287,
-        "highN": 1443
-      },
-      {
-        "id": 22505,
-        "label": "EVA 新剧场版：Q",
-        "group": "controversial",
-        "year": 2012,
-        "fullScore": 7.4,
-        "lowMean": 6.91,
-        "highMean": 7.09,
-        "rawDiff": 0.18,
-        "netDiff": 0.49,
-        "lowN": 438,
-        "highN": 650
-      },
-      {
-        "id": 364450,
-        "label": "莉可丽丝",
-        "group": "controversial",
-        "year": 2022,
-        "fullScore": 6.3,
-        "lowMean": 5.9,
-        "highMean": 5.99,
-        "rawDiff": 0.09,
-        "netDiff": 0.39,
-        "lowN": 1338,
-        "highN": 1265
-      },
-      {
-        "id": 1773,
-        "label": "死亡笔记",
-        "group": "classic",
-        "year": 2006,
-        "fullScore": 8.4,
-        "lowMean": 8.35,
-        "highMean": 8.3,
-        "rawDiff": -0.05,
-        "netDiff": 0.26,
-        "lowN": 1636,
-        "highN": 1017
-      },
-      {
-        "id": 265,
-        "label": "新世纪福音战士",
-        "group": "classic",
-        "year": 1995,
-        "fullScore": 8.7,
-        "lowMean": 8.52,
-        "highMean": 8.43,
-        "rawDiff": -0.09,
-        "netDiff": 0.22,
-        "lowN": 2105,
-        "highN": 982
-      },
-      {
-        "id": 1428,
-        "label": "钢之炼金术师 FA",
-        "group": "classic",
-        "year": 2009,
-        "fullScore": 8.8,
-        "lowMean": 8.7,
-        "highMean": 8.6,
-        "rawDiff": -0.1,
-        "netDiff": 0.2,
-        "lowN": 1533,
-        "highN": 821
-      },
-      {
-        "id": 793,
-        "label": "反叛的鲁路修",
-        "group": "classic",
-        "year": 2006,
-        "fullScore": 8.3,
-        "lowMean": 8.39,
-        "highMean": 8.25,
-        "rawDiff": -0.14,
-        "netDiff": 0.17,
-        "lowN": 1094,
-        "highN": 694
-      },
-      {
-        "id": 253,
-        "label": "星际牛仔",
-        "group": "classic",
-        "year": 1998,
-        "fullScore": 9.1,
-        "lowMean": 9.08,
-        "highMean": 8.9,
-        "rawDiff": -0.18,
-        "netDiff": 0.13,
-        "lowN": 1235,
-        "highN": 938
-      },
-      {
-        "id": 88287,
-        "label": "点兔 第 1 季",
-        "group": "light",
-        "year": 2014,
-        "fullScore": 7.3,
-        "lowMean": 7.43,
-        "highMean": 7.07,
-        "rawDiff": -0.36,
-        "netDiff": -0.05,
-        "lowN": 269,
-        "highN": 486
-      },
-      {
-        "id": 328609,
-        "label": "孤独摇滚！",
-        "group": "light",
-        "year": 2022,
-        "fullScore": 8.4,
-        "lowMean": 8.28,
-        "highMean": 7.92,
-        "rawDiff": -0.35,
-        "netDiff": -0.05,
-        "lowN": 3006,
-        "highN": 1487
-      },
-      {
-        "id": 262897,
-        "label": "摇曳露营 第 2 季",
-        "group": "light",
-        "year": 2021,
-        "fullScore": 8.3,
-        "lowMean": 8.59,
-        "highMean": 8.16,
-        "rawDiff": -0.43,
-        "netDiff": -0.13,
-        "lowN": 456,
-        "highN": 659
-      },
-      {
-        "id": 3774,
-        "label": "轻音少女 第 2 季",
-        "group": "light",
-        "year": 2010,
-        "fullScore": 8.4,
-        "lowMean": 8.76,
-        "highMean": 8.32,
-        "rawDiff": -0.45,
-        "netDiff": -0.14,
-        "lowN": 939,
-        "highN": 659
-      },
-      {
-        "id": 891,
-        "label": "续 夏目友人帐",
-        "group": "light",
-        "year": 2009,
-        "fullScore": 8,
-        "lowMean": 8.4,
-        "highMean": 7.57,
-        "rawDiff": -0.83,
-        "netDiff": -0.52,
-        "lowN": 176,
-        "highN": 161
-      },
-      {
-        "id": 2461,
-        "label": "搞笑漫画日和",
-        "group": "light",
-        "year": 2005,
-        "fullScore": 7.8,
-        "lowMean": 8.24,
-        "highMean": 7.19,
-        "rawDiff": -1.05,
-        "netDiff": -0.74,
-        "lowN": 256,
-        "highN": 260
-      }
-    ]
-  },
   "attentionAndTiers": {
     "realtimeAttention": [
       {
@@ -1535,7 +1274,7 @@
         "year": 2015,
         "titles": 183,
         "comments": 25503,
-        "top10Pct": 32.0,
+        "top10Pct": 32,
         "gini": 0.493
       },
       {
@@ -1620,7 +1359,7 @@
             "full12": 1.88,
             "full910": 4.83,
             "rt12": 2.59,
-            "rt910": 6.0
+            "rt910": 6
           },
           {
             "period": "15-19",
@@ -1699,229 +1438,6 @@
             "rt910": 13.79
           }
         ]
-      }
-    ]
-  },
-  "newVsClassicGap": {
-    "sameUserGap": [
-      {
-        "year": 2011,
-        "newMean": 7.5,
-        "classicMean": 8.15,
-        "sameUserGap": 0.73,
-        "users": 328
-      },
-      {
-        "year": 2012,
-        "newMean": 7.29,
-        "classicMean": 7.93,
-        "sameUserGap": 0.83,
-        "users": 311
-      },
-      {
-        "year": 2013,
-        "newMean": 7.01,
-        "classicMean": 7.71,
-        "sameUserGap": 0.86,
-        "users": 431
-      },
-      {
-        "year": 2014,
-        "newMean": 6.81,
-        "classicMean": 7.57,
-        "sameUserGap": 0.86,
-        "users": 489
-      },
-      {
-        "year": 2015,
-        "newMean": 6.74,
-        "classicMean": 7.7,
-        "sameUserGap": 0.97,
-        "users": 552
-      },
-      {
-        "year": 2016,
-        "newMean": 6.7,
-        "classicMean": 7.66,
-        "sameUserGap": 1.05,
-        "users": 623
-      },
-      {
-        "year": 2017,
-        "newMean": 6.73,
-        "classicMean": 7.64,
-        "sameUserGap": 0.97,
-        "users": 789
-      },
-      {
-        "year": 2018,
-        "newMean": 6.74,
-        "classicMean": 7.66,
-        "sameUserGap": 0.96,
-        "users": 1016
-      },
-      {
-        "year": 2019,
-        "newMean": 6.73,
-        "classicMean": 7.62,
-        "sameUserGap": 0.92,
-        "users": 1172
-      },
-      {
-        "year": 2020,
-        "newMean": 6.66,
-        "classicMean": 7.64,
-        "sameUserGap": 0.94,
-        "users": 1422
-      },
-      {
-        "year": 2021,
-        "newMean": 6.61,
-        "classicMean": 7.61,
-        "sameUserGap": 0.98,
-        "users": 1851
-      },
-      {
-        "year": 2022,
-        "newMean": 6.65,
-        "classicMean": 7.5,
-        "sameUserGap": 0.86,
-        "users": 2792
-      },
-      {
-        "year": 2023,
-        "newMean": 6.48,
-        "classicMean": 7.43,
-        "sameUserGap": 0.96,
-        "users": 3799
-      },
-      {
-        "year": 2024,
-        "newMean": 6.36,
-        "classicMean": 7.38,
-        "sameUserGap": 0.98,
-        "users": 4700
-      },
-      {
-        "year": 2025,
-        "newMean": 6.3,
-        "classicMean": 7.33,
-        "sameUserGap": 0.99,
-        "users": 5741
-      }
-    ],
-    "fixedVsNew": [
-      {
-        "year": 2010,
-        "new12": 2.1,
-        "new910": 23.27,
-        "classic12": 0.75,
-        "classic910": 38.13
-      },
-      {
-        "year": 2011,
-        "new12": 1.08,
-        "new910": 28.15,
-        "classic12": 0.57,
-        "classic910": 38.7
-      },
-      {
-        "year": 2012,
-        "new12": 1.27,
-        "new910": 21.14,
-        "classic12": 0.53,
-        "classic910": 35.85
-      },
-      {
-        "year": 2013,
-        "new12": 1.38,
-        "new910": 14.23,
-        "classic12": 0.67,
-        "classic910": 30.21
-      },
-      {
-        "year": 2014,
-        "new12": 1.92,
-        "new910": 11.02,
-        "classic12": 0.76,
-        "classic910": 31.08
-      },
-      {
-        "year": 2015,
-        "new12": 2.23,
-        "new910": 11.32,
-        "classic12": 0.72,
-        "classic910": 32.76
-      },
-      {
-        "year": 2016,
-        "new12": 2.34,
-        "new910": 8.34,
-        "classic12": 0.68,
-        "classic910": 34.01
-      },
-      {
-        "year": 2017,
-        "new12": 2.52,
-        "new910": 10.4,
-        "classic12": 0.78,
-        "classic910": 33.55
-      },
-      {
-        "year": 2018,
-        "new12": 3.17,
-        "new910": 11.3,
-        "classic12": 0.84,
-        "classic910": 34.08
-      },
-      {
-        "year": 2019,
-        "new12": 2.94,
-        "new910": 11.27,
-        "classic12": 0.58,
-        "classic910": 35.22
-      },
-      {
-        "year": 2020,
-        "new12": 2.65,
-        "new910": 8.62,
-        "classic12": 0.62,
-        "classic910": 35.14
-      },
-      {
-        "year": 2021,
-        "new12": 2.91,
-        "new910": 10.51,
-        "classic12": 1.03,
-        "classic910": 35.24
-      },
-      {
-        "year": 2022,
-        "new12": 2.85,
-        "new910": 11.85,
-        "classic12": 1.03,
-        "classic910": 34.4
-      },
-      {
-        "year": 2023,
-        "new12": 3.09,
-        "new910": 9.75,
-        "classic12": 0.68,
-        "classic910": 33.27
-      },
-      {
-        "year": 2024,
-        "new12": 3.75,
-        "new910": 8.74,
-        "classic12": 0.81,
-        "classic910": 32.16
-      },
-      {
-        "year": 2025,
-        "new12": 4.33,
-        "new910": 6.69,
-        "classic12": 0.94,
-        "classic910": 32.81
       }
     ]
   },
