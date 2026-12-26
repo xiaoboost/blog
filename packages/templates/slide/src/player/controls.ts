@@ -27,7 +27,7 @@ export function bindPlayerControls({
   const options = { signal };
   const fullscreen = () => document.fullscreenElement === presentation;
   const interactive = (target: EventTarget | null) => target instanceof Element
-    && !!target.closest('a, button, input, textarea, select, [contenteditable="true"]');
+    && !!target.closest('a, button, input, textarea, select, [contenteditable="true"], [data-slide-interactive]');
   const canNavigate = (target: EventTarget | null) => isReady()
     && !interactive(target)
     && !window.getSelection()?.toString();

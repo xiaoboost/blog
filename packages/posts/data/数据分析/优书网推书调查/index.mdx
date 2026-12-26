@@ -1,0 +1,125 @@
+---
+title: 书荒了，有什么好看的小说推荐吗？
+pathname: /posts/yousuu-book-recommendations/
+create: 2026/12/26
+template: slide
+description: 在优书网留下的 172 万多条书评里，我看到一个给 1048 本小说打了一星的老哥。起初我就是好奇，这是哪儿来的神人？可读完他的书评，我发现他有自己的喜好，也有一套自己的评判标准。难得的是，评了上千本书，他还真能做到一以贯之。于是我忍不住想，要是让我给这位如此热爱网文、又如此严苛的书友推荐一本书，要怎么选呢？
+tags: 数据分析
+toc: false
+---
+
+import { Slide } from '@blog/mdx-slide';
+import { Introduction } from './pages/introduction';
+import { ReaderProfile } from './pages/reader-profile';
+import { ReadingAdvice } from './pages/reading-advice';
+import { CommunityChapter } from './pages/chapter-community';
+import { CommunityHistory } from './pages/community-history';
+import { Reviewers, ReviewedBooks } from './pages/review-distribution';
+import { ReviewCoverage } from './pages/review-coverage';
+import { FirstFourStars, FirstMatch } from './pages/first-match';
+import { AnnualShelf, AnnualLeaders } from './pages/annual-shelf';
+import { RatingsChapter, ScoreDistribution, FirstPlace } from './pages/ratings';
+import { HighScores } from './pages/ratings/book-list';
+import { NeverUpdate, MissingEditor, OriginalAuthor } from './pages/ratings/stories';
+import { AnnualScores, WanMing } from './pages/ratings/years';
+import { HotBacklash, WithoutOneStar, NotMyType, RatingShift } from './pages/ratings/shifts';
+import {
+  PeerCheck, SpringPrimer, FogToIslands, YuanqiuOnMap, TimeMap,
+  TagTrends, IslandZoomFemale, SharedReaders, SplitGenre, IslandZoomYuanqiu, FullAtlas,
+} from './pages/atlas';
+import { MapChapter } from './pages/chapter-map';
+import { TasteChapter } from './pages/chapter-taste';
+import { HuayuPeers, ReviewerArch, ThreeNovels, BookPolarization } from './pages/chapter-taste/macro';
+import { FullPolarization } from './pages/chapter-taste/appendix';
+import { CircleScore, LetterScore, PreviousBook, FiveHundred } from './pages/chapter-taste/cases';
+import { ReviewOpinions, Vocabulary } from './pages/chapter-taste/criticism';
+import { BoredomShift, TasteShift } from './pages/chapter-taste/era';
+import { YuanqiuOpinions, YuanqiuProtagonists } from './pages/chapter-taste/peers';
+import {
+  ReadingHistoryChapter, ThreeRereads, ReadAgain, Farming, OnTheRecord,
+  NextTwenty, SecondThoughts, Prodigies, SweetStories, YuanqiuAgain,
+} from './pages/chapter-reading-history';
+import { AfterwordChapter, Recommendation } from './pages/chapter-recommendation';
+
+<Slide>
+  {/* 序章 · 给这个人推荐一本书 */}
+  <Introduction />
+  <ReaderProfile />
+  <ReadingAdvice />
+
+  {/* 第一节 · 大家都在看什么书？ */}
+  <CommunityChapter />
+  <CommunityHistory />
+  <Reviewers />
+  <ReviewedBooks />
+  <ReviewCoverage />
+  <FirstMatch />
+  <AnnualShelf />
+  <AnnualLeaders />
+  <FirstFourStars />
+
+  {/* 第二节 · 大家都说好看的书呢？ */}
+  <RatingsChapter />
+  <ScoreDistribution />
+  <FirstPlace />
+  <HighScores />
+  <NeverUpdate />
+  <MissingEditor />
+  <OriginalAuthor />
+  <AnnualScores />
+  <HotBacklash />
+  <WithoutOneStar />
+  <RatingShift />
+  <WanMing />
+  <NotMyType />
+
+  {/* 第三节 · 那他到底喜欢看什么？ */}
+  <MapChapter />
+  <PeerCheck />
+  <SpringPrimer />
+  <FogToIslands />
+  <YuanqiuOnMap />
+  <TimeMap />
+  <TagTrends />
+  <IslandZoomFemale />
+  <SharedReaders />
+  <SplitGenre />
+  <IslandZoomYuanqiu />
+
+  {/* 第四节 · 甲之仙草，乙之毒草 */}
+  <TasteChapter />
+  <HuayuPeers />
+  <ReviewerArch />
+  <ThreeNovels />
+  <BookPolarization />
+  <CircleScore />
+  <LetterScore />
+  <PreviousBook />
+  <FiveHundred />
+  <ReviewOpinions />
+  <Vocabulary />
+  <BoredomShift />
+  <TasteShift />
+  <YuanqiuOpinions />
+  <YuanqiuProtagonists />
+
+  {/* 第五节 · 你说的喜欢，真是你喜欢的吗？ */}
+  <ReadingHistoryChapter />
+  <ThreeRereads />
+  <ReadAgain />
+  <Farming />
+  <OnTheRecord />
+  <NextTwenty />
+  <SecondThoughts />
+  <Prodigies />
+  <SweetStories />
+  <YuanqiuAgain />
+
+  {/* 尾声 · 给他推一本书吧 */}
+  <AfterwordChapter />
+  <Recommendation />
+
+  {/* 附录 · 读者自由探索 */}
+  <FullAtlas />
+  <FullPolarization />
+</Slide>
