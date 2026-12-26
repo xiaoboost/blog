@@ -20,9 +20,9 @@ export default createStyles({
     '& label': { flex: '1', minWidth: 0, display: 'flex', alignItems: 'flex-end', height: 84, cursor: 'pointer' },
     '& input': {
       appearance: 'none', margin: '0 1px', padding: 0, flex: '1', minWidth: 0, height: 65,
-      border: 0, borderRadius: '2px 2px 0 0', background: 'currentColor', color: 'inherit',
+      border: 0, borderRadius: '2px 2px 0 0', color: 'inherit',
       opacity: 0.35, cursor: 'pointer',
-      maskImage: 'linear-gradient(black 9px, transparent 9px 12px, black 12px 54px, transparent 54px 57px, black 57px)',
+      background: 'linear-gradient(currentColor 9px, transparent 9px 12px, currentColor 12px 54px, transparent 54px 57px, currentColor 57px)',
     },
     '& input$hit': { color: accentColor, opacity: 1, height: 74 },
     '& label:hover input, & input:focus-visible, & input:checked': {
