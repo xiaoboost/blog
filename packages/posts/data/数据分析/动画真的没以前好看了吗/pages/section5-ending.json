@@ -1,27 +1,4 @@
 {
-  "criticism": {
-    "multi": [
-      0.2953952074913304,
-      0.39441309656007345
-    ],
-    "histogram": [
-      3,
-      10,
-      36,
-      89,
-      87,
-      57,
-      22,
-      2
-    ],
-    "single": {
-      "story": 4,
-      "char": 3,
-      "craft": 1,
-      "novelty": 1,
-      "meta": 1
-    }
-  },
   "prediction": {
     "pool": 1339,
     "minimum": 10,
