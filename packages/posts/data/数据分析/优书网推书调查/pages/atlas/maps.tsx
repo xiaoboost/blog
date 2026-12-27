@@ -4,11 +4,12 @@ import { formatNumber } from '../data';
 import sharedStyles from '../shared.jss';
 import facts from './facts.json';
 import cases from './genre-cases.json';
-import { clusterColors, clusterShort, subPalette } from './palette';
+import { clusterColors, clusterShort } from './palette';
 import styles from './style.jss';
 
 const c = styles.classes;
 const { corpus, yuanqiu, groups, annual } = facts;
+const mappedBooks = groups.reduce((sum, group) => sum + group.n, 0);
 
 export function SpringPrimer() {
   const steps = [
@@ -27,7 +28,7 @@ export function SpringPrimer() {
     {
       step: 2,
       title: '自然聚类与命名',
-      desc: `读者重合的书聚成小群，再用 65 万条书评整理出的 ${corpus.terms} 个标签命名。`,
+      desc: `读者重合的书聚成小群，再用 ${Math.round(corpus.sampledReviews / 10000)} 万条书评整理出的 ${corpus.terms} 个标签命名。`,
       aria: '步骤三：10 本小说在斥力与引力平衡下聚成三个小群并命名',
     },
   ];
@@ -64,14 +65,14 @@ export function FogToIslands() {
       title="四万多本书，聚成了六个大聚落"
       lead={(
         <span className={c.withLink}>
-          <span>{formatNumber(corpus.books)} 本书里，{formatNumber(corpus.positioned)} 本连上了线。只看谁评过哪些书，没用题材分类。员丘会落在哪一块？</span>
+          <span>{formatNumber(corpus.books)} 本书里，有 {formatNumber(mappedBooks)} 本落在这六个聚落里。只看谁评过哪些书，同一个作者写的小说会挤在一起吗？</span>
           <a id="reading-overview" href="#reading-atlas" data-atlas-link="">去附录逛地图 ↗</a>
         </span>
       )}
     >
       <div className={c.mapGrid} data-atlas-scene="fog">
         <div className={`${c.plotBox} ${c.overviewPlot}`}>
-          <canvas width={2080} height={1416} aria-label="共同评论形成的六个大聚落，共 41,534 本小说" />
+          <canvas width={2080} height={1416} aria-label={`共同评论形成的六个大聚落，共 ${formatNumber(mappedBooks)} 本小说`} />
         </div>
         <div className={c.sidePanel}>
           <div className={c.clusterLegend}>
@@ -84,7 +85,7 @@ export function FogToIslands() {
                 </div>
                 <div className="rowMeta">
                   <span className="tags">{g.baseline.slice(0, 3).map((item) => item.tag).join(' · ')}</span>
-                  <span className="book">代表：《{g.topBooks[0]}》</span>
+                  <span className="book">代表：《{g.topBook}》</span>
                 </div>
               </div>
             ))}
@@ -96,22 +97,22 @@ export function FogToIslands() {
 }
 
 export function YuanqiuOnMap() {
-  const totalPos = groups.reduce((acc, g) => acc + g.n, 0);
   const yqMapped = yuanqiu.inMap;
-  const pct = (n: number, d: number) => `${(100 * n / d).toFixed(1)}%`;
+  const subCount = groups.reduce((sum, group) => sum + group.subs.length, 0);
 
   return (
     <ContentPage
       label="第三节 · 员丘的坐标"
-      title="把员丘放回这张地图"
-      lead={`员丘 2024 年评过的 ${formatNumber(yuanqiu.total2024)} 本书里，有 ${formatNumber(yqMapped)} 本（${pct(yqMapped, yuanqiu.total2024)}）落在了图上。他几乎全扎在两个聚落里，女主向这块只碰过 1 本。`}
+      title="这两天员丘逛得挺远，平时呢？"
+      lead={`员丘 2024 年评过的 ${formatNumber(yuanqiu.total2024)} 本书里，有 ${formatNumber(yqMapped)} 本在图上。女主向那 ${formatNumber(groups[0].n)} 本书里，他只评过那一本宝可梦同人。`}
       closing={(
         <p>
-          让人意外的是，那些口碑最高的传统老经典他只碰了 45 本，反倒有近一半扎在<strong>「系统修仙与诡异奇幻」</strong>。这是他个人偏食，还是整个优书网这几年都在往那儿涌？
+          光是绿色的「系统修仙与诡异奇幻」就占了将近一半。我都打算上那儿给他挑书了。<br />
+          可把六个聚落拆成 {subCount} 个小圈子，按员丘评过的书从多到少一排，头一名却在<strong>橙色的「历史、都市与文娱」</strong>里。
         </p>
       )}
     >
-      <div className={c.mapGrid} data-atlas-scene="yuanqiu" data-slide-interactive="">
+      <div id="reading-yuanqiu-map" className={c.mapGrid} data-atlas-scene="yuanqiu" data-slide-interactive="">
         <div className={c.plotBox}>
           <canvas width={2080} height={1112} aria-label="员丘 2024 年评过的 1,327 本书与 176 本三星以上书籍在全站地图上的分布" />
         </div>
@@ -124,7 +125,7 @@ export function YuanqiuOnMap() {
           <div className={c.yqCompare}>
             {groups.map((g) => {
               const yqShare = g.yqAll / yqMapped * 100;
-              const siteShare = g.n / totalPos * 100;
+              const siteShare = g.n / mappedBooks * 100;
               return (
                 <div key={g.id}>
                   <header>
@@ -139,7 +140,7 @@ export function YuanqiuOnMap() {
               );
             })}
           </div>
-          <p style={{ fontSize: 21 }}>注：彩条为员丘各聚落阅读占比，细竖线为该聚落占全站的比例。</p>
+          <p style={{ fontSize: 21 }}>彩条是各聚落在员丘书单里的占比，竖线是它们在全图的占比。</p>
         </div>
       </div>
     </ContentPage>
@@ -147,18 +148,22 @@ export function YuanqiuOnMap() {
 }
 
 export function TimeMap() {
+  // 按时间轴的书评年份分组，只看六个聚落。每个时期内按 createrId 去重。
+  const { lateReaders, bothPeriods, greenEarly, greenLate } = cases.readerOverlap;
+  const share = (n: number) => `${(100 * n / bothPeriods).toFixed(1)}%`;
   return (
     <ContentPage
       label="第三节 · 十四年阅读变迁"
-      title="拉动时间轴，看这十四年的潮流变化"
-      lead={<>保持每本书的位置不变，<strong className={c.timeHint}>拖动或点选年份</strong>，高亮当年有人写书评的书。</>}
+      title="从传统玄幻到系统修仙，老书友也跟过去了吗？"
+      lead={<><strong className={c.timeHint}>拖动或点选年份</strong>，当年有人评过的书就会亮起来。右边是各聚落占当年书评的比例，2024 年只统计到 7 月。</>}
       closing={(
         <p>
-          十四年间，热门从传统玄幻依次转向诸天同人、历史文娱，近几年集中在<strong>系统修仙与诡异奇幻</strong>和女主向书单，员丘也正好落在这股潮流里。具体到题材标签上，这十年涨跌有多大？
+          2021–24 年，给图上的书写过书评的 {formatNumber(lateReaders)} 人里，只有 <strong>{formatNumber(bothPeriods)} 人</strong>在 2015–17 年也写过。<br />
+          这 {formatNumber(bothPeriods)} 位老书友里，早先只有 <strong>{share(greenEarly)}</strong> 评过绿色聚落里的书，后来这个比例涨到了 <strong>{share(greenLate)}</strong>。
         </p>
       )}
     >
-      <div className={c.timeWrap} data-atlas-scene="timeline" data-slide-interactive="">
+      <div id="reading-timeline" className={c.timeWrap} data-atlas-scene="timeline" data-slide-interactive="">
         <div className={c.timeTop}>
           <div className={c.timePlot}>
             <canvas width={2080} height={940} aria-label="2011 至 2024 年各年份优书网六个聚落书评热度变化地图" />
@@ -187,42 +192,48 @@ export function TimeMap() {
   );
 }
 
-export function IslandZoomFemale() {
-  const g0 = groups[0];
+const { genre, genreTags, weirdTags, island, gl, links } = cases;
+const maxGenreShare = Math.max(...genre.flatMap(({ hits, n }) => hits.map((count) => count / n)));
+
+export function AuthorPaths() {
   return (
     <ContentPage
-      label="第三节 · 放大一个聚落"
-      title="放大这个聚落，里面其实藏着七个世界"
-      lead={`员丘在「${g0.name}」这 ${formatNumber(g0.n)} 本书里只评过 1 本。拉近看，里面还有七个小圈子。先留意左下角的「耽美」这一群。`}
+      label="第三节 · 同一个作者的书"
+      title="《斗破苍穹》和《万相之王》，怎么隔了半张地图？"
+      lead="把两位作者的书按写作顺序连起来。天蚕土豆从蓝色跳到了绿色，滚开倒是把三个聚落都串了起来。"
+      closing={(
+        <p>
+          蓝色聚落里，后宫文差不多是系统文的五倍。紫色和绿色聚落里，系统文反倒是后宫文的两倍多。<br />
+          这些年，优书网讨论得最多的书也从蓝色换成了绿色。<strong>是大家换了口味，还是看书的人换了一拨？</strong>
+        </p>
+      )}
     >
-      <div className={`${c.zoomGrid} ${c.zoomGridTall}`} data-atlas-scene="zoom-female">
-        <div className={`${c.zoomPlot} ${c.zoomPlotTall}`}>
-          <canvas width={1860} height={1300} aria-label="女主向与言情耽美聚落内部七个子群的局部放大星图" />
+      <div id="reading-authors" className={c.caseGrid}>
+        <div data-atlas-scene="authors">
+          <canvas width={1872} height={1160} aria-label="滚开和天蚕土豆的作品在同一张共评地图上的位置" />
         </div>
-        <div className={c.subPanel}>
-          <div className={c.parentPin}>
-            <div className="pinHead">
-              <strong>{g0.name}</strong>
-              <span>{formatNumber(g0.n)} 本 · {g0.subs.length} 个子群</span>
+        <div className={c.casePanel}>
+          <h3>三个聚落里的书有什么不同？</h3>
+          <p>
+            占比按各聚落的全部书目计算。<br />
+            「怪谈与诡异」含{weirdTags.slice(0, 3).join('、')}等九类。
+          </p>
+          <div className={c.genreTable}>
+            <div className="column">
+              <span>所在聚落</span><span>聚落总书数</span>
+              {genreTags.map((tag) => <b key={tag}>{tag}</b>)}
             </div>
-            <div className="pinSub">
-              全聚落常见标签：{g0.baseline.slice(0, 4).map((b) => `${b.tag} ${Math.round(b.pct)}%`).join(' · ')}
-            </div>
-          </div>
-          <div className={`${c.subList} ${c.subListTall}`}>
-            {g0.subs.map((sub, idx) => (
-              <div key={sub.fid} className="subRow">
-                <div className="head">
-                  <b className="subName">
-                    <i style={{ background: subPalette[idx % subPalette.length] }} />
-                    {sub.name}
+            {genre.map(({ group, n, hits }, col) => (
+              <div className="column" key={group}>
+                <span><i style={{ background: clusterColors[group] }} />{['传统玄幻', '诸天宅系', '系统修仙'][col]}</span>
+                <span>{formatNumber(n)} 本</span>
+                {hits.map((count, j) => (
+                  <b key={genreTags[j]}>
+                    <span>{formatNumber(count)} 本</span>
+                    {(100 * count / n).toFixed(1)}%
+                    <em style={{ width: `${88 * (count / n) / maxGenreShare}%`, background: clusterColors[group] }} />
                   </b>
-                  <span>{formatNumber(sub.n)} 本</span>
-                </div>
-                <div className="diff">
-                  <span className="pos">{sub.pos.slice(0, 4).map((t) => t.tag).join(' · ')}</span>
-                  <span className="books">《{sub.topBooks[0]}》</span>
-                </div>
+                ))}
               </div>
             ))}
           </div>
@@ -232,99 +243,75 @@ export function IslandZoomFemale() {
   );
 }
 
-function TagComparison({ item, color }: {
-  item: typeof cases.shared[number];
-  color: string;
-}) {
-  return (
-    <span className={c.comparison}>
-      <span className="track">
-        <span style={{ width: `${item.pct}%`, background: color }} />
-        <i style={{ left: `${item.site}%` }} />
-      </span>
-      <span className="numbers">
-        <span>{item.hits} / {item.n} 本 · <b>{item.pct.toFixed(1)}%</b></span>
-        <span>全站对照 {item.site.toFixed(1)}%</span>
-      </span>
-    </span>
-  );
-}
-
-export function SharedReaders() {
+export function OtakuIsland() {
   return (
     <ContentPage
-      label="第三节 · 不同题材，同一批读者"
-      title="捉鬼的和考科举的，怎么凑到了一起？"
-      lead="《非职业半仙》写现代捉鬼，《穿到明朝考科举》写穿越明朝。按题材分，一本仙侠，一本历史，却都落在了刚才的耽美小圈子里。"
+      label="第三节 · 宅系文的飞地"
+      title="男频和女频之间，那一小撮紫点是什么？"
+      lead="「诸天与宅系同人」居然在女频家门口有一块飞地。里面超过三分之二的书都写变身，还真挺符合刻板印象的。"
       closing={(
         <p>
-          要是你正到处找耽美文看，主角是去捉鬼，还是去考科举，或许就没那么要紧了。<br />
-          <strong>同一批书友反复在两边留下书评</strong>，也就把这些仙侠和历史小说拉到了一起。
+          同样写变身，《末世之黑暗召唤师》里的主角在打虫子，《大唐之我是独孤凤》里的主角在练武功。<br />
+          要是有人说他爱看大唐同人，我哪想得到给他推本末世文啊？可偏偏有 <strong>{island.co} 位书友</strong>两本都评过。
         </p>
       )}
     >
-      <div id="reading-shared" className={c.caseGrid} data-atlas-scene="shared-readers">
-        <canvas width={1872} height={1144} aria-label="女主向聚落局部，点亮带耽美标签的仙侠与历史小说，标出两本有共同读者的书" />
+      <div id="reading-island" className={c.islandGrid} data-atlas-scene="island">
+        <canvas width={2320} height={1120} role="img" aria-label="宅系文飞地在全图中的位置和四本代表作" />
         <div className={c.casePanel}>
-          <div className={c.pairCount}>
-            <strong>{cases.co} 位书友</strong> 两本都评过
-            <p>其中有 <b>{cases.repeatBoth} 位</b>还评过别的耽美仙侠，也评过别的耽美历史文。</p>
+          <h3>飞地里的 {island.n} 本书</h3>
+          <div className={c.islandTags}>
+            {['变身', '百合', '两者都有'].map((tag, i) => {
+              const n = [island.ts, island.gl, island.both][i];
+              return (
+                <div key={tag}>
+                  <span>{tag}</span>
+                  <span><i style={{ width: `${100 * n / island.n}%` }} /></span>
+                  <span>{n} 本</span>
+                  <b>{(100 * n / island.n).toFixed(1)}%</b>
+                </div>
+              );
+            })}
           </div>
-          <h3>整个女主向聚落里，多少书带「耽美」标签？</h3>
-          {cases.shared.map((item, i) => {
-            const color = clusterColors[i === 0 ? 2 : 1];
-            return (
-              <div key={i} className={c.caseRow}>
-                <span className="name"><i style={{ background: color }} />{i === 0 ? '仙侠' : '历史'}</span>
-                <TagComparison item={item} color={color} />
-              </div>
-            );
-          })}
-          <p>在这个聚落里，两类耽美文各评过至少两本的书友，共有 {cases.repeat} 位。</p>
-          <p className={c.caseNote}>竖线为全站同年、相近热度的同题材对照。两种题材兼有的书不计入。</p>
+          <p><b>TS</b> 指性别转换。<br />主角变成了姑娘，又和姑娘谈起了恋爱，书友们管这叫<b>「变百」</b>。</p>
         </div>
       </div>
     </ContentPage>
   );
 }
 
-export function SplitGenre() {
-  const { comparison } = cases;
+export function IslandReaders() {
+  const lily = links.find((item) => item.fid === gl.fid)!;
+  const names = ['脑洞基建', '古言女强', '综漫同人', '快穿', '女配言情', '耽美', '百合'];
   return (
     <ContentPage
-      label="第三节 · 同一题材，不同的读者"
-      title="同样叫「仙侠」，却散在了六个聚落里"
-      lead={(
-        <>
-          《魔道祖师》和《最强弃少》都是仙侠，恰好各有 {comparison.readers} 位书友评过，书评的中位年份也都是 {comparison.year} 年。<br />
-          评过《非职业半仙》的 {comparison.anchor} 人里，<strong>{comparison.modao} 人</strong>也评过同属耽美的《魔道祖师》，却只有 <strong>{comparison.qishao} 人</strong>评过同写现代修真的《最强弃少》。
-        </>
-      )}
-      leadClassName={c.caseLead}
+      label="第三节 · 两边都看的人"
+      title="看女频百合的书友，也会去紫色飞地串门吗？"
+      lead={`从紫色飞地再往右一点，女主向那边也有座小岛。${gl.n} 本书里，有 ${gl.tagged} 本带「百合」标签。`}
       closing={(
         <p>
-          有人专挑后宫，有人一见「后宫」两个字就把书关了。两拨人都爱看仙侠，书单却可能没几本重样。<br />
-          所以，当一个人告诉你，他喜欢看仙侠小说的时候，<strong>你到底知道了多少关于他的事情？</strong>
+          员丘也来过紫色飞地，只评了一本《为动画制作献上美好祝福》。主角穿成了姑娘，正愁自己入错了行。<br />
+          2024 年 3 月 7 日，员丘给了一星。<strong>「工作选错了，你换一个工作不行吗？你小弟弟都没了，你还关心这个？」</strong><br />
+          第二天，他又跑到女主向那边，给《宠物小精灵之贫民》打了一星。闹了半天，他是去看<strong>宝可梦同人</strong>的。
         </p>
       )}
     >
-      <div id="reading-split" className={c.caseGrid} data-atlas-scene="split-genre">
-        <canvas width={1872} height={1144} aria-label="六个聚落里的仙侠小说，点右侧各行可单独高亮带对应标签的仙侠" />
+      <div id="reading-bridge" className={c.bridge} data-atlas-scene="bridge">
+        <canvas width={2000} height={940} role="img" aria-label="紫色飞地和女主向百合小岛的三组书及共同留评人数" />
         <div className={c.casePanel}>
-          <div className={c.caseHeader}>
-            <h3>六个聚落里的 {formatNumber(cases.all)} 本仙侠</h3>
-            <button type="button" data-genre="-1" aria-pressed="true">看全部仙侠</button>
+          <div className={c.bridgeStat}>
+            <strong>{(100 * lily.both / lily.n).toFixed(1)}%</strong>
+            <span>在百合岛评过至少两本书的 {lily.n} 人里，<br />有 <b>{lily.both} 人</b>在紫色飞地也评过至少两本。</span>
           </div>
-          {cases.slices.map((item) => (
-            <button key={item.gid} className={c.caseRow} type="button" data-genre={item.gid} aria-pressed="false">
-              <span className="name">
-                <i style={{ background: clusterColors[item.gid] }} />{groups[item.gid].name}
-                <strong>「{item.tag}」</strong>
-              </span>
-              <TagComparison item={item} color={clusterColors[item.gid]} />
-            </button>
-          ))}
-          <p>点一行，只点亮这群中带对应标签的仙侠。竖线表示同年、评论量相近的全站仙侠中，这个标签的占比。</p>
+          <div className={c.bridgeBars}>
+            {links.map(({ fid, n, both }) => (
+              <div key={fid} title={`${both} / ${formatNumber(n)} 人`}>
+                <span>{names[fid]}</span>
+                <span><i style={{ width: `${100 * both / n}%` }} /></span>
+                <b>{(100 * both / n).toFixed(1)}%</b>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </ContentPage>
@@ -337,29 +324,24 @@ export function IslandZoomYuanqiu() {
   const lowPct = (100 * film.yqLow / film.yqAll).toFixed(1);
   return (
     <ContentPage
-      label="第三节 · 放大员丘的老巢"
-      title="进了最常逛的圈子，还是有八成踩雷"
-      lead={(
-        <>
-          好在，员丘留给我们的线索，远比一句「我喜欢看仙侠」详细得多。按六个大聚落来看，员丘评得最多的是「系统修仙与诡异奇幻」。<br />
-          可要是把地图上的 40 个小圈子挨个排一遍，他最常去的地方，倒是「华娱演员」。
-        </>
-      )}
+      label="第三节 · 员丘最常逛的圈子"
+      title="员丘最常逛的，居然是「华娱演员」圈"
+      lead={`把橙色这块放大。员丘在这里评过 ${g3.yqAll} 本书，光是「华娱演员」这个小圈子就占了 ${film.yqAll} 本。要不，给他推本华娱文？`}
       closing={(
         <>
-          <p>他在这里评了 {film.yqAll} 本书，给了 {film.yqFour} 个四星，并列最多。可其中也有 <strong>{film.yqLow} 本只拿到一二星（{lowPct}%）</strong>。</p>
-          <p>看来，知道一个人平时看什么书，离知道他觉得什么书好看，还差得挺远。</p>
+          <p>这 {film.yqAll} 本书里，有 {film.yqFour} 本拿了四星，却有 <strong>{film.yqLow} 本只拿到一二星（{lowPct}%）</strong>。</p>
+          <p>知道他平时看什么书，离知道他觉得什么书好看，还差得挺远。</p>
         </>
       )}
     >
-      <div className={c.zoomGrid} data-atlas-scene="zoom-yuanqiu">
+      <div id="reading-yuanqiu" className={c.zoomGrid} data-atlas-scene="zoom-yuanqiu">
         <div className={c.zoomPlot}>
           <canvas width={1780} height={1050} aria-label="历史、都市与文娱聚落局部放大图，标出员丘的三星以上与一二星书" />
         </div>
         <div className={c.subPanel}>
           <div className={c.parentPin}>
             <strong>图例</strong>
-            亮青点 = 员丘 ≥3★（{g3.yqGe3} 本） · 暗红点 = 员丘 1–2★（{g3.yqLow} 本）
+            青色为三星以上（{g3.yqGe3} 本），棕色为一二星（{g3.yqLow} 本）
           </div>
           <div className={c.subList}>
             {g3.subs.map((sub) => {
@@ -372,7 +354,7 @@ export function IslandZoomYuanqiu() {
                   </div>
                   <div className="diff">
                     <span className="pos">{sub.pos.slice(0, 3).map((t) => t.tag).join(' · ')}</span>
-                    <span className="books">{sub.topBooks.slice(0, 2).map((t) => `《${t}》`).join(' ')}</span>
+                    <span className="books">{sub.topBooks.map((t) => `《${t}》`).join(' ')}</span>
                   </div>
                 </div>
               );

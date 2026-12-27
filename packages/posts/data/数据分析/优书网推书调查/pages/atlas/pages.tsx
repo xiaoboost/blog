@@ -85,30 +85,32 @@ export function PeerCheck() {
 }
 
 export function TagTrends() {
-  const maxRise = Math.max(...tagShifts.rising.map((item) => Math.max(item.early, item.late)));
-  const maxFall = Math.max(...tagShifts.falling.map((item) => Math.max(item.early, item.late)));
+  const rising = [...tagShifts.rising].sort((a, b) => b.diff - a.diff);
+  const falling = [...tagShifts.falling].sort((a, b) => a.diff - b.diff);
+  const maxShare = Math.max(...[...rising, ...falling].map((item) => Math.max(item.early, item.late)));
 
   return (
     <ContentPage
       label="第三节 · 书评里的题材迁移"
-      title="这十年，大家爱看的题材变了多少？"
-      lead="从 65 万条书评里整理出 195 个常见题材标签，对比 2015–17 与 2021–24 两个时期的占比变化（浅灰为早年，彩条为近年）。"
+      title="这十年，哪类书的占比涨得最多？"
+      lead="按每本书的书评中位年份分组，只看有标签的书。浅灰是 2015–17 年的 8,844 本，彩色是 2021–24 年的 14,495 本。"
       closing={(
         <p>
-          涨幅最高的是<strong>「女主文」</strong>（7.4% → 23.4%）和<strong>「系统」</strong>（9.7% → 19.0%），都市、历史、奇幻等传统大类回落。去看员丘之前，先借女主向这一块，看看地图和传统分类到底差在哪儿。
+          「系统」的占比几乎翻了一番，才排第二。排在头一位的是<strong>「女主文」</strong>，从 7.4% 涨到了 23.4%。<br />
+          再看那张地图，男频和女频中间隔着好大一片空白。两边的书友真就各看各的？
         </p>
       )}
     >
-      <div className={c.trendsWrap}>
+      <div id="reading-trends" className={c.trendsWrap}>
         <div className={c.trendsCols}>
           <div className={c.trendCol}>
             <h3>上升最多<span>2015–17 → 2021–24</span></h3>
-            {tagShifts.rising.map((item) => (
+            {rising.map((item) => (
               <div key={item.tag} className="row">
                 <span>{item.tag}</span>
                 <div className="barTrack">
-                  <div className="earlyBar" style={{ width: `${100 * item.early / maxRise}%` }} />
-                  <div className="lateBar" style={{ width: `${100 * item.late / maxRise}%`, background: secondaryColor }} />
+                  <div className="earlyBar" style={{ width: `${100 * item.early / maxShare}%` }} />
+                  <div className="lateBar" style={{ width: `${100 * item.late / maxShare}%`, background: secondaryColor }} />
                 </div>
                 <div className="vals">
                   <small>{item.early.toFixed(1)}%→</small>
@@ -120,12 +122,12 @@ export function TagTrends() {
 
           <div className={`${c.trendCol} ${c.trendColFall}`}>
             <h3>下降最多<span>2015–17 → 2021–24</span></h3>
-            {tagShifts.falling.map((item) => (
+            {falling.map((item) => (
               <div key={item.tag} className="row">
                 <span>{item.tag}</span>
                 <div className="barTrack">
-                  <div className="earlyBar" style={{ width: `${100 * item.early / maxFall}%` }} />
-                  <div className="lateBar" style={{ width: `${100 * item.late / maxFall}%`, background: accentColor }} />
+                  <div className="earlyBar" style={{ width: `${100 * item.early / maxShare}%` }} />
+                  <div className="lateBar" style={{ width: `${100 * item.late / maxShare}%`, background: accentColor }} />
                 </div>
                 <div className="vals">
                   <small>{item.early.toFixed(1)}%→</small>

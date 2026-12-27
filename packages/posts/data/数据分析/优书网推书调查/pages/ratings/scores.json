@@ -107,12 +107,8 @@
       "year": 2011,
       "hot": "赘婿",
       "hotMean": 4.1818,
-      "hotVotes": 297,
       "best": "微酸学园ABC",
       "mean": 4.8525,
-      "votes": 61,
-      "position": 70,
-      "oneStar": 0.0317,
       "allMean": 4.1297,
       "stars": [
         729,
@@ -121,20 +117,14 @@
         8895,
         9563
       ],
-      "top10Low": 0,
-      "hotAge": 0,
-      "bestAge": 0
+      "top10Low": 0
     },
     {
       "year": 2012,
       "hot": "罪恶之城",
       "hotMean": 4.3405,
-      "hotVotes": 185,
       "best": "悟空传",
       "mean": 4.8592,
-      "votes": 71,
-      "position": 45,
-      "oneStar": 0.0605,
       "allMean": 4.0598,
       "stars": [
         1335,
@@ -143,20 +133,14 @@
         7276,
         9733
       ],
-      "top10Low": 0,
-      "hotAge": 0.8,
-      "bestAge": 1
+      "top10Low": 0
     },
     {
       "year": 2013,
       "hot": "惊悚乐园",
       "hotMean": 4.4294,
-      "hotVotes": 163,
       "best": "都市妖奇谈",
       "mean": 4.8286,
-      "votes": 35,
-      "position": 30,
-      "oneStar": 0.0575,
       "allMean": 4.039,
       "stars": [
         940,
@@ -165,20 +149,14 @@
         5635,
         6909
       ],
-      "top10Low": 0,
-      "hotAge": 1,
-      "bestAge": 1.6
+      "top10Low": 0
     },
     {
       "year": 2014,
       "hot": "奥术神座",
       "hotMean": 4.2927,
-      "hotVotes": 82,
       "best": "悟空传",
       "mean": 4.9231,
-      "votes": 39,
-      "position": 44,
-      "oneStar": 0.0647,
       "allMean": 4.0156,
       "stars": [
         578,
@@ -187,20 +165,14 @@
         2935,
         3820
       ],
-      "top10Low": 0,
-      "hotAge": 1.2,
-      "bestAge": 2.1
+      "top10Low": 0
     },
     {
       "year": 2015,
       "hot": "一世之尊",
       "hotMean": 4.0575,
-      "hotVotes": 313,
       "best": "都市妖奇谈",
       "mean": 4.6438,
-      "votes": 73,
-      "position": 31,
-      "oneStar": 0.0789,
       "allMean": 3.5827,
       "stars": [
         4653,
@@ -209,20 +181,14 @@
         21074,
         13448
       ],
-      "top10Low": 0,
-      "hotAge": 1,
-      "bestAge": 3.1
+      "top10Low": 0
     },
     {
       "year": 2016,
       "hot": "放开那个女巫",
       "hotMean": 3.7879,
-      "hotVotes": 495,
       "best": "龙蛇演义",
       "mean": 4.5703,
-      "votes": 128,
-      "position": 41,
-      "oneStar": 0.1111,
       "allMean": 3.4246,
       "stars": [
         12647,
@@ -231,20 +197,14 @@
         35315,
         24790
       ],
-      "top10Low": 0,
-      "hotAge": 1.5,
-      "bestAge": 3.2
+      "top10Low": 0
     },
     {
       "year": 2017,
       "hot": "极道天魔",
       "hotMean": 3.6879,
-      "hotVotes": 769,
       "best": "回到过去变成猫",
       "mean": 4.4954,
-      "votes": 216,
-      "position": 38,
-      "oneStar": 0.1528,
       "allMean": 3.2334,
       "stars": [
         28669,
@@ -253,20 +213,14 @@
         50149,
         36392
       ],
-      "top10Low": 0,
-      "hotAge": 0.6,
-      "bestAge": 3.6
+      "top10Low": 0
     },
     {
       "year": 2018,
       "hot": "诡秘之主",
       "hotMean": 4.3351,
-      "hotVotes": 1301,
       "best": "回到过去变成猫",
       "mean": 4.5647,
-      "votes": 170,
-      "position": 5,
-      "oneStar": 0.1584,
       "allMean": 3.1664,
       "stars": [
         31846,
@@ -275,20 +229,14 @@
         49175,
         37425
       ],
-      "top10Low": 2,
-      "hotAge": 0.2,
-      "bestAge": 3.7
+      "top10Low": 2
     },
     {
       "year": 2019,
       "hot": "诡秘之主",
       "hotMean": 4.3802,
-      "hotVotes": 1073,
       "best": "晚明",
       "mean": 4.462,
-      "votes": 158,
-      "position": 3,
-      "oneStar": 0.1595,
       "allMean": 3.1044,
       "stars": [
         29829,
@@ -297,20 +245,14 @@
         43120,
         32303
       ],
-      "top10Low": 0,
-      "hotAge": 0.5,
-      "bestAge": 4.1
+      "top10Low": 0
     },
     {
       "year": 2020,
       "hot": "诡秘之主",
       "hotMean": 4.4044,
-      "hotVotes": 868,
       "best": "这本书有妖气",
       "mean": 4.9135,
-      "votes": 185,
-      "position": 3,
-      "oneStar": 0.1723,
       "allMean": 3.018,
       "stars": [
         35242,
@@ -319,20 +261,14 @@
         42476,
         33226
       ],
-      "top10Low": 4,
-      "hotAge": 0.9,
-      "bestAge": 3.8
+      "top10Low": 4
     },
     {
       "year": 2021,
       "hot": "我只想安静的做个苟道中人",
       "hotMean": 2.9339,
-      "hotVotes": 787,
       "best": "诡秘之主",
       "mean": 4.4111,
-      "votes": 450,
-      "position": 71,
-      "oneStar": 0.183,
       "allMean": 2.9592,
       "stars": [
         34068,
@@ -341,20 +277,14 @@
         36034,
         29666
       ],
-      "top10Low": 5,
-      "hotAge": 1,
-      "bestAge": 2.8
+      "top10Low": 5
     },
     {
       "year": 2022,
       "hot": "道诡异仙",
       "hotMean": 3.4467,
-      "hotVotes": 694,
       "best": "穿进赛博游戏后干掉BOSS成功上位",
       "mean": 4.3646,
-      "votes": 650,
-      "position": 35,
-      "oneStar": 0.1868,
       "allMean": 2.9526,
       "stars": [
         36521,
@@ -363,20 +293,14 @@
         37454,
         31459
       ],
-      "top10Low": 3,
-      "hotAge": 0.7,
-      "bestAge": 5
+      "top10Low": 3
     },
     {
       "year": 2023,
       "hot": "宿命之环",
       "hotMean": 2.728,
-      "hotVotes": 533,
       "best": "晚明",
       "mean": 4.4271,
-      "votes": 96,
-      "position": 76,
-      "oneStar": 0.2058,
       "allMean": 2.8135,
       "stars": [
         32242,
@@ -385,20 +309,14 @@
         26591,
         20648
       ],
-      "top10Low": 4,
-      "hotAge": 1.2,
-      "bestAge": 6.1
+      "top10Low": 4
     },
     {
       "year": 2024,
       "hot": "我不是文豪",
       "hotMean": 2.2945,
-      "hotVotes": 292,
       "best": "是他",
       "mean": 4.54,
-      "votes": 50,
-      "position": 92,
-      "oneStar": 0.2222,
       "allMean": 2.7291,
       "stars": [
         16822,
@@ -407,9 +325,7 @@
         11875,
         9188
       ],
-      "top10Low": 8,
-      "hotAge": 0.6,
-      "bestAge": 3.2
+      "top10Low": 8
     }
   ],
   "marx": [
@@ -455,91 +371,78 @@
     {
       "year": 2012,
       "mean": 4.4179,
-      "votes": 67,
       "siteMean": 4.0598,
       "best": false
     },
     {
       "year": 2013,
       "mean": 4.5158,
-      "votes": 95,
       "siteMean": 4.039,
       "best": false
     },
     {
       "year": 2014,
       "mean": 4.6444,
-      "votes": 45,
       "siteMean": 4.0156,
       "best": false
     },
     {
       "year": 2015,
       "mean": 4.5696,
-      "votes": 79,
       "siteMean": 3.5827,
       "best": false
     },
     {
       "year": 2016,
       "mean": 4.4077,
-      "votes": 130,
       "siteMean": 3.4246,
       "best": false
     },
     {
       "year": 2017,
       "mean": 4.3292,
-      "votes": 161,
       "siteMean": 3.2334,
       "best": false
     },
     {
       "year": 2018,
       "mean": 4.4204,
-      "votes": 226,
       "siteMean": 3.1664,
       "best": false
     },
     {
       "year": 2019,
       "mean": 4.462,
-      "votes": 158,
       "siteMean": 3.1044,
       "best": true
     },
     {
       "year": 2020,
       "mean": 4.4895,
-      "votes": 143,
       "siteMean": 3.018,
       "best": false
     },
     {
       "year": 2021,
       "mean": 4.5446,
-      "votes": 112,
       "siteMean": 2.9592,
       "best": false
     },
     {
       "year": 2022,
       "mean": 4.2162,
-      "votes": 111,
       "siteMean": 2.9526,
       "best": false
     },
     {
       "year": 2023,
       "mean": 4.4271,
-      "votes": 96,
       "siteMean": 2.8135,
       "best": true
     },
     {
       "year": 2024,
       "mean": 4.2766,
-      "votes": 47,
       "siteMean": 2.7291,
       "best": false
     }
@@ -551,7 +454,6 @@
       "score": 7.9,
       "stars": 4,
       "date": "2024-03-25",
-      "time": "10:32:09",
       "quote": "优点：这本书最大的优点就是真实。网上对这本书的评价非常高，都说这本书写得太真实了。如果这个世界上，真的有阴阳师的能力的话，那活得应该就是男主这个样子。\n缺点：这是一个挂羊头卖狗肉的小说。表明是一本写阴阳先生的灵异小说，但实际上是一本爱情小说。而且是青春爱情小说。这不是我的菜。"
     },
     {
@@ -560,7 +462,6 @@
       "score": 6.7,
       "stars": 4,
       "date": "2024-03-25",
-      "time": "10:35:49",
       "quote": "男主已经主演过好几部电影了，在好莱坞还只是一个二线男演员。很多时候选角都需要拼尽全力。现在很多娱乐文，男主穿越后，基本上第一部电影或者电视剧还比较困难。第二部的时候瞬间就发达了。各种角色挑挑拣拣，各种电影部部火爆。不到一百章，男主已经是一方大佬了。而本书不同。本书中的男主，往上爬，爬得很辛苦，但也很真实。"
     }
   ],

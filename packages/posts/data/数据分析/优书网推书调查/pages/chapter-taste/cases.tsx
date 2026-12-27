@@ -1,63 +1,32 @@
 import { ContentPage } from '../../components/content-page';
 import r from './cases.json';
-import { c, passage, Quote } from './common';
+import { c, Quote } from './common';
 
 const label = '第四节 · 一星和五星的书评';
 
-export function CircleScore() {
+export function ScoreGames() {
   return (
     <ContentPage
       label={label}
-      title="《数理之书》和圆周率"
-      lead="给《数理之书》打分的 176 位书友里，有 26 位在书评里写了「3.14」。有几位想把优书网上的十分制评分调到这个数。"
+      title="同样是一星和五星，有人在打配合，有人在打架"
+      lead="我从这两本书底下各挑了一条一星和一条五星的书评。四条读完，愣是没看出来这两本书讲了什么。"
       closing={(
         <p>
-          3.1 时给五星，3.2 时给一星，不少人根本不是来评书的，而是想把分数对齐 <strong>3.14</strong>，这倒是有点意外。<br />
-          我们再来看看排在第二的另一本呢？
+          左边这两位齐心协力，分高了往下拽，低了往上抬，都想把优书网上的评分凑成<strong>圆周率</strong>。<br />
+          右边的书评区倒是真吵起来了。可大伙儿争的是，<strong>耽美小说该不该上优书网的热门榜？</strong>
         </p>
       )}
     >
-      <div className={c.duet}>
+      <div className={c.duet} id="reading-score-games">
         <div className={c.stack}>
-          <p>lc523 的这条建议得了 279 个赞。</p>
-          <Quote review={r.pi} mark="3.14" size={39} />
-          <Quote review={r.digits} size={33} />
+          <h3>《{r.down.title}》</h3>
+          <Quote review={r.down} mark="3.2" size={38} />
+          <Quote review={r.up} mark="3.1" size={38} />
         </div>
         <div className={c.stack}>
-          <p>两年后，还有人在调这个分。</p>
-          <Quote review={r.up} mark="3.1" size={37} />
-          <Quote review={r.down} mark="3.2" size={37} />
-        </div>
-      </div>
-    </ContentPage>
-  );
-}
-
-export function LetterScore() {
-  return (
-    <ContentPage
-      label={label}
-      title="《奇洛李维斯回信》的一星和五星"
-      lead="有人问「能不能进你的女频榜单」，有人问「今日榜单不能有耽美是什么逻辑？」两位都不看耽美的书友，给分正好相反。"
-      closing={(
-        <p>
-          给千帐夜灯推书，我还能照着「沉默的暗恋终得回应」找。给南风西洲再推本耽美小说，大概就推错了。<br />
-          玩梗的和没看书的先放一边，顺着分歧榜继续往下翻，还能看到另一种情况。
-        </p>
-      )}
-    >
-      <div className={c.duet}>
-        <div className={c.stack}>
-          <Quote review={r.skip} size={38} />
-          <Quote review={r.offset} mark="5星中和一下" size={29} />
-        </div>
-        <div className={c.stack}>
-          <Quote review={r.night} size={27}>
-            <strong>{passage(r.night, '', '没看，打五星中和一下')}</strong>
-            {passage(r.night, '，受不了', '———-')}<br />
-            <strong>{passage(r.night, '昨晚熬到', '口味了吧')}</strong>
-            {passage(r.night, '，爱很纯粹')}
-          </Quote>
+          <h3>《{r.womenList.title}》</h3>
+          <Quote review={r.womenList} mark="女频榜单" size={38} />
+          <Quote review={r.dailyList} mark="今日榜单" size={38} />
         </div>
       </div>
     </ContentPage>
@@ -68,26 +37,25 @@ export function PreviousBook() {
   return (
     <ContentPage
       label={label}
-      title="上一本书没写完"
-      lead="《星球博物馆》和《芝加哥1990》恰好都收到了 380 个一星。在两本书底下，我都读到了谈作者上一本书没写完的书评。"
+      title="上一本书太监了，这一本该扣几分？"
+      lead="玩梗和吵架的先放一边。顺着分歧榜往下翻，《星球博物馆》和《芝加哥1990》恰好都收到了 380 个一星。"
       closing={(
         <p>
-          要是我担心追到一半又断更，这一星和五星给我的建议倒挺接近。<br />
-          可要是两位书友都认认真真看完了书，聊的也是书里的内容呢？再看一本分歧榜上的老书。
+          一个给了一星，一个给了五星。可我要是问他俩「这书现在能追吗」，得到的建议倒差不多，都是<strong>谨慎入坑</strong>。<br />
+          那要是两个人看的恰好是同一本书，聊的也是书里的同一件事呢？
         </p>
       )}
     >
-      <div className={c.duet}>
+      <div className={c.duet} id="reading-previous-book">
         <div className={c.stack}>
           <h3>《星球博物馆》</h3>
           <p className={c.aside}>740 人评分，51.4% 给了一星</p>
-          <Quote review={r.planet} mark="等他完结或者太监再说。" size={29} />
-          <p className={c.aside}>同月早些时候，青空之上还写过一句「给太监打一分是所有神农应尽的责任。」</p>
+          <Quote review={r.planet} mark="等他完结或者太监再说。" size={33} />
         </div>
         <div className={c.stack}>
           <h3>《芝加哥1990》</h3>
           <p className={c.aside}>1,416 人评分，26.8% 给了一星</p>
-          <Quote review={r.author} mark="谨慎入坑" size={27} />
+          <Quote review={r.author} end="可以看出是做了很多考据的。" mark="谨慎入坑" size={33} />
         </div>
       </div>
     </ContentPage>
@@ -99,12 +67,12 @@ export function FiveHundred() {
     <ContentPage
       label={label}
       title="《临高启明》里的五百个穿越者"
-      lead="《临高启明》写五百个人一起穿越到明末。两位书友谈的都是这群人各有私心，给的却是五星和一星。"
+      lead="五百个人一起穿越到明末，各有各的算盘。有人想大权在握，有人只想吃喝玩乐。这一点，两位书友看得倒挺一致。"
       closing={(
         <p>
-          两个人给一本书打了同样的分数，喜欢的地方却各不相同，这很好理解。<br />
-          可有时候，两个人说的明明是同一件事，一个觉得这是全书的精髓，另一个却为此给了一星。<br />
-          想知道一个人喜欢看什么书，看来还得具体读读他写的书评。
+          「五毛五分」觉得，正因为这五百个人各怀私心，看他们怎么组织起来才有意思。<br />
+          「48K金」看不下去的，是这群人拿当地人的苦难换自己的享乐。<br />
+          连打两星的这位，都把自己嫌弃的地方说成了卖点。要给人推书，还得听听他到底在<strong>夸什么、骂什么</strong>。
         </p>
       )}
     >

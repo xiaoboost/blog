@@ -3,7 +3,7 @@ import { accentColor, secondaryColor } from '../constants';
 import styles from './style.jss';
 
 export const c = styles.classes;
-export interface Review {
+interface Review {
   id?: string;
   title: string;
   name: string;
@@ -43,10 +43,10 @@ export function passage(r: Review, start = '', end = '') {
   return r.text.slice(a, b + end.length);
 }
 
-export function Quote({ review, start, end, mark, title, size, children }: {
-  review: Review; start?: string; end?: string; mark?: string; title?: boolean; size?: number; children?: ReactNode;
+export function Quote({ review, end, mark, title, size, children }: {
+  review: Review; end?: string; mark?: string; title?: boolean; size?: number; children?: ReactNode;
 }) {
-  const excerpt = passage(review, start, end);
+  const excerpt = end ? passage(review, '', end) : review.text;
   const at = mark ? excerpt.indexOf(mark) : -1;
   if (mark && at === -1) throw new Error('摘录中缺少标注 ' + review.title + ' ' + mark);
   return (

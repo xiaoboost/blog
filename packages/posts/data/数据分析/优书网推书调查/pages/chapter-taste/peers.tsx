@@ -31,7 +31,7 @@ export function YuanqiuOpinions() {
         </p>
       )}
     >
-      <div className={c.readerOpinions} id="reading-yuanqiu">
+      <div className={c.readerOpinions} id="reading-yuanqiu-opinions">
         <table className={c.readerChart} aria-label="员丘各方面的书评篇数，既夸又批的书评在两边各计一次">
           <thead>
             <tr>
