@@ -24,14 +24,14 @@ import { NeverUpdate, MissingEditor, OriginalAuthor } from './pages/ratings/stor
 import { AnnualScores, WanMing } from './pages/ratings/years';
 import { HotBacklash, WithoutOneStar, NotMyType, RatingShift } from './pages/ratings/shifts';
 import {
-  PeerCheck, SpringPrimer, FogToIslands, YuanqiuOnMap, TimeMap,
-  TagTrends, IslandZoomFemale, SharedReaders, SplitGenre, IslandZoomYuanqiu, FullAtlas,
+  PeerCheck, SpringPrimer, FogToIslands, AuthorPaths, TimeMap,
+  TagTrends, OtakuIsland, IslandReaders, YuanqiuOnMap, IslandZoomYuanqiu, FullAtlas,
 } from './pages/atlas';
 import { MapChapter } from './pages/chapter-map';
 import { TasteChapter } from './pages/chapter-taste';
 import { HuayuPeers, ReviewerArch, ThreeNovels, BookPolarization } from './pages/chapter-taste/macro';
 import { FullPolarization } from './pages/chapter-taste/appendix';
-import { CircleScore, LetterScore, PreviousBook, FiveHundred } from './pages/chapter-taste/cases';
+import { ScoreGames, PreviousBook, FiveHundred } from './pages/chapter-taste/cases';
 import { ReviewOpinions, Vocabulary } from './pages/chapter-taste/criticism';
 import { BoredomShift, TasteShift } from './pages/chapter-taste/era';
 import { YuanqiuOpinions, YuanqiuProtagonists } from './pages/chapter-taste/peers';
@@ -78,12 +78,12 @@ import { AfterwordChapter, Recommendation } from './pages/chapter-recommendation
   <PeerCheck />
   <SpringPrimer />
   <FogToIslands />
-  <YuanqiuOnMap />
+  <AuthorPaths />
   <TimeMap />
   <TagTrends />
-  <IslandZoomFemale />
-  <SharedReaders />
-  <SplitGenre />
+  <OtakuIsland />
+  <IslandReaders />
+  <YuanqiuOnMap />
   <IslandZoomYuanqiu />
 
   {/* 第四节 · 甲之仙草，乙之毒草 */}
@@ -92,8 +92,7 @@ import { AfterwordChapter, Recommendation } from './pages/chapter-recommendation
   <ReviewerArch />
   <ThreeNovels />
   <BookPolarization />
-  <CircleScore />
-  <LetterScore />
+  <ScoreGames />
   <PreviousBook />
   <FiveHundred />
   <ReviewOpinions />

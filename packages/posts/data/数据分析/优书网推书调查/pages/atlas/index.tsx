@@ -4,9 +4,9 @@ export {
   FogToIslands,
   YuanqiuOnMap,
   TimeMap,
-  IslandZoomFemale,
-  SharedReaders,
-  SplitGenre,
+  AuthorPaths,
+  OtakuIsland,
+  IslandReaders,
   IslandZoomYuanqiu,
   FullAtlas,
 } from './maps';

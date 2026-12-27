@@ -4,9 +4,7 @@ import { novels, readers } from './distributions.json';
 
 function bindChart(root: HTMLElement, signal: AbortSignal) {
   const books = root.dataset.tasteChart === 'books';
-  const raw = books ? novels : readers;
-  const marks = books ? raw.marks : raw.marks.slice(0, 5);
-  const { points } = raw;
+  const { marks, points } = books ? novels : readers;
   const canvas = root.querySelector('canvas')!;
   const context = canvas.getContext('2d');
   const offsets = books
@@ -56,8 +54,9 @@ function bindChart(root: HTMLElement, signal: AbortSignal) {
       }
     }
     ctx.textAlign = 'right';
-    if (!books) ctx.fillText('评过至少 50 本书的 6,563 位书友', 947, 24);
+    if (!books) ctx.fillText(`评过至少 50 本书的 ${points.length.toLocaleString('zh-CN')} 位书友`, 947, 24);
     ctx.fillText(books ? '平均星级' : '个人平均星级', 947, 554);
+    // 只有小说散点图按评分人数区分点的大小，书友数据只存均星和标准差。
     for (const [avg, sd, n] of points) {
       const small = books && n < 300;
       ctx.fillStyle = jade;

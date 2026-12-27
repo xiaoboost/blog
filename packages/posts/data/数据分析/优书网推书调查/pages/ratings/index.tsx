@@ -70,9 +70,8 @@ export function ScoreDistribution() {
   );
 }
 
-export function ReaderQuote({ review, excerpt = false, showLikes = false }: {
+export function ReaderQuote({ review, showLikes = false }: {
   review: Omit<typeof history[number], 'likes'> & { likes?: number; highlight?: string };
-  excerpt?: boolean;
   showLikes?: boolean;
 }) {
   const { quote, highlight } = review;
@@ -88,7 +87,6 @@ export function ReaderQuote({ review, excerpt = false, showLikes = false }: {
         {highlight && start >= 0
           ? <>{quote.slice(0, start)}<strong>{highlight}</strong>{quote.slice(start + highlight.length)}</>
           : quote}
-        {excerpt && '……'}
       </blockquote>
     </figure>
   );

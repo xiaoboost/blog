@@ -6,6 +6,7 @@ import {
   TextSecondary,
 } from '@blog/styles/compile';
 import { accentColor, secondaryColor } from '../constants';
+import { clusterColors } from './palette';
 
 const rule = `1px solid ${BorderPrimary}`;
 const heavyTeal = `3px solid ${secondaryColor}`;
@@ -166,85 +167,93 @@ export default createStyles({
     gap: 64,
     alignItems: 'center',
     width: '100%',
-    '& canvas': { display: 'block', width: 936, height: 572, color: TextPrimary },
+    '& canvas': { display: 'block', width: 936, height: 'auto', color: TextPrimary },
   },
   casePanel: {
+    minWidth: 0,
     fontVariantNumeric: 'tabular-nums',
-    '& h3': { fontSize: 29, fontWeight: 600, lineHeight: 1.55, margin: 0 },
-    '& p': { marginTop: 18, fontSize: 22, lineHeight: 1.55, color: TextSecondary },
-    '& > button': {
-      ...plainBtn,
-      display: 'block',
-      textAlign: 'left',
-      width: '100%',
-      '&:hover, &[aria-pressed=true]': { background: `${secondaryColor}10` },
-      '&[aria-pressed=true] .name': { color: secondaryColor },
-    },
-  },
-  pairCount: {
-    fontSize: 30,
-    lineHeight: 1.35,
-    marginBottom: 20,
-    '& strong': { color: accentColor, fontSize: 58, marginRight: 12 },
-    '& p': { marginTop: 6, color: TextPrimary, fontSize: 24 },
+    '& h3': { fontSize: 33, lineHeight: 1.45 },
+    '& p': { marginTop: 16, fontSize: 27, lineHeight: 1.65, color: TextSecondary },
     '& b': { color: accentColor },
   },
-  caseNote: {
-    'p&': { fontSize: 20, lineHeight: 1.45, marginTop: 8 },
-  },
-  caseLead: {
-    marginTop: 18,
-    color: TextSecondary,
-    fontSize: 28,
-    lineHeight: 1.65,
-    '& strong': { color: accentColor, fontWeight: 700 },
-  },
-  caseHeader: {
-    display: 'flex',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-    paddingBottom: 12,
-    borderBottom: heavyTeal,
-    '& button': {
-      ...plainBtn,
-      fontSize: 22,
-      color: secondaryColor,
-      '&[aria-pressed=false]': { textDecoration: 'underline', textUnderlineOffset: '0.2em' },
+  genreTable: {
+    display: 'grid',
+    gridTemplateColumns: '145px repeat(3, 1fr)',
+    marginTop: 16,
+    fontSize: 25,
+    borderTop: heavyTeal,
+    '& .column': {
+      display: 'grid',
+      textAlign: 'right',
+      '&:first-child': { textAlign: 'left' },
+      '& > span, & b': { display: 'block', padding: '8px 0', borderBottom: rule },
+      '& > span': { color: TextSecondary, fontSize: 23 },
+      '& > span:first-child': { color: TextPrimary, fontWeight: 600, padding: '12px 0' },
+      '& i': { ...swatch, marginRight: 9 },
+      '& b': { position: 'relative', color: TextPrimary, padding: '13px 0 19px', fontWeight: 600 },
+      '& b > span': { marginRight: 12, color: TextSecondary, fontSize: 21, fontWeight: 400 },
+      '& em': { position: 'absolute', height: 6, bottom: 7, right: 0, maxWidth: '100%' },
     },
   },
-  caseRow: {
-    '&&': { padding: '16px 8px', borderBottom: rule },
-    '& .name': {
-      display: 'flex',
+  islandGrid: {
+    display: 'grid',
+    gridTemplateColumns: '1160px minmax(0, 1fr)',
+    gap: 48,
+    alignItems: 'center',
+    width: '100%',
+    '& canvas': { display: 'block', width: '100%', height: 'auto', color: TextPrimary },
+  },
+  islandTags: {
+    marginTop: 22,
+    borderTop: heavyTeal,
+    '& > div': {
+      display: 'grid',
+      gridTemplateColumns: '108px 1fr 88px 80px',
+      gap: 14,
       alignItems: 'center',
-      fontSize: 26,
-      fontWeight: 600,
-      lineHeight: 1.35,
-      gap: 12,
-      '& i': swatch,
-      '& strong': { marginLeft: 'auto', color: accentColor },
+      padding: '13px 0',
+      fontSize: 25,
+      borderBottom: rule,
+      '& span:nth-child(2)': { background: `${clusterColors[2]}1a` },
+      '& span:last-of-type': { textAlign: 'right', color: TextSecondary },
+      '& i': { display: 'block', height: 14, background: clusterColors[2] },
+      '& b': { textAlign: 'right', color: TextPrimary },
     },
   },
-  comparison: {
-    display: 'block',
-    marginTop: 14,
-    '& .track': {
-      position: 'relative',
-      display: 'block',
-      height: 11,
-      background: `${secondaryColor}1c`,
-      '& span': { display: 'block', height: '100%' },
-      '& i': { position: 'absolute', top: -4, bottom: -4, width: 3, background: TextPrimary },
-    },
-    '& .numbers': {
-      marginTop: 10,
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'baseline',
-      color: TextSecondary,
-      fontSize: 22,
-      lineHeight: 1.35,
-      '& b': { fontSize: 25, color: TextPrimary },
+  bridge: {
+    display: 'grid',
+    gridTemplateColumns: '1000px minmax(0, 1fr)',
+    gap: 48,
+    alignItems: 'center',
+    width: '100%',
+    '& canvas': { display: 'block', width: '100%', height: 'auto', color: TextPrimary },
+  },
+  bridgeStat: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 28,
+    fontSize: 24,
+    lineHeight: 1.55,
+    paddingBottom: 16,
+    borderBottom: heavyTeal,
+    '& strong': { fontSize: 62, color: accentColor, fontWeight: 600, lineHeight: 1.1 },
+  },
+  bridgeBars: {
+    '& > div': {
+      display: 'grid',
+      gridTemplateColumns: '112px 1fr 80px',
+      alignItems: 'center',
+      gap: 18,
+      fontSize: 24,
+      height: 53,
+      borderBottom: rule,
+      '& span:nth-child(2)': { background: `${secondaryColor}0e` },
+      '& i': { display: 'block', height: 14, background: secondaryColor, opacity: 0.68 },
+      '& b': { textAlign: 'right', fontWeight: 500, color: TextSecondary },
+      '&:first-child': {
+        '& i': { background: clusterColors[0], opacity: 1 },
+        '& span, & b': { color: TextPrimary, fontWeight: 600 },
+      },
     },
   },
   sidePanel: {
@@ -278,15 +287,6 @@ export default createStyles({
         borderBottomColor: accentColor,
       },
     },
-  },
-  ruleList: {
-    '& > div': {
-      padding: '16px 0',
-      borderBottom: rule,
-    },
-    '& > div:first-child': { paddingTop: 4 },
-    '& b': { display: 'block', fontSize: 25, marginBottom: 6, color: TextPrimary, fontWeight: 600 },
-    '& span': { display: 'block', fontSize: 23, lineHeight: 1.6, color: TextSecondary },
   },
   clusterLegend: {
     borderTop: heavyTeal,
@@ -542,20 +542,12 @@ export default createStyles({
     alignItems: 'center',
     width: '100%',
   },
-  zoomGridTall: {
-    gridTemplateColumns: '930px minmax(0, 1fr)',
-    gap: 56,
-  },
   zoomPlot: {
     position: 'relative',
     width: 890,
     height: 525,
     overflow: 'hidden',
     '& canvas': { width: '100%', height: '100%', display: 'block', color: TextPrimary },
-  },
-  zoomPlotTall: {
-    width: 930,
-    height: 650,
   },
   subPanel: {
     display: 'flex',
@@ -570,20 +562,6 @@ export default createStyles({
     lineHeight: 1.45,
     color: TextSecondary,
     '& strong': { color: TextPrimary, marginRight: 10 },
-    '& .pinHead': {
-      display: 'flex',
-      alignItems: 'baseline',
-      justifyContent: 'space-between',
-      gap: 12,
-      fontSize: 24,
-      '& strong': { marginRight: 0, fontWeight: 700 },
-      '& span': { fontSize: 20, color: TextSecondary, whiteSpace: 'nowrap' },
-    },
-    '& .pinSub': {
-      marginTop: 4,
-      fontSize: 19,
-      color: TextSecondary,
-    },
   },
   subList: {
     display: 'flex',
@@ -628,15 +606,6 @@ export default createStyles({
       },
     },
   },
-  subListTall: {
-    '& .subRow': {
-      padding: '12px 6px',
-      gap: 6,
-    },
-    '& .head': { fontSize: 23 },
-    '& .diff': { fontSize: 19 },
-  },
-
   // P10: 满屏 1920x1080 自由探索大地图（编辑部地图册风格：顶栏细线 + 右侧停靠栏，无阴影浮卡）
   fullStage: {
     position: 'relative',

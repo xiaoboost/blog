@@ -5,7 +5,6 @@ import { novels, readers, table } from './distributions.json';
 
 const label = '第四节 · 书友和他们的评分';
 const chicago = novels.marks[3];
-const featuredReaders = readers.marks.slice(0, 5);
 const yuanqiu = readers.marks[0];
 
 const huayuPeers = [
@@ -158,7 +157,7 @@ export function HuayuPeers() {
 }
 
 function Scatter({ books = false }: { books?: boolean }) {
-  const marks = books ? novels.marks : featuredReaders;
+  const marks = books ? novels.marks : readers.marks;
   const head = books ? '书名' : '书友';
   const unit = books ? ' 人' : ' 本';
   return (
