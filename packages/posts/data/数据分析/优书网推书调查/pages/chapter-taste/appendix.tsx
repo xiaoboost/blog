@@ -12,18 +12,19 @@ const tierDefs = [
 ] as const;
 
 export function FullPolarization() {
+  const total = formatNumber(data.books.length);
   return (
     <Section id="reading-polarization" chapter title="附录 · 全站小说评分分布" className={sharedStyles.classes.page}>
       <div className={c.stage} data-polarization-explorer="" data-slide-interactive="">
-        <canvas width={2920} height={2008} aria-label="全站 5,988 本小说平均星级与评分标准差交互散点图，支持缩放平移、按评分人数分档筛选与搜索" />
+        <canvas width={2920} height={2008} aria-label={`全站 ${total} 本小说平均星级与评分标准差交互散点图，支持缩放平移、按评分人数分档筛选与搜索`} />
 
         <div className={c.topBar}>
           <div className={c.search}>
             <input
               type="search"
               data-pol-search=""
-              placeholder={`搜 ${formatNumber(data.total)} 本书名或作者…`}
-              aria-label={`在全站 ${formatNumber(data.total)} 本书中搜索书名或作者`}
+              placeholder={`搜 ${total} 本书名或作者…`}
+              aria-label={`在全站 ${total} 本书中搜索书名或作者`}
             />
             <div className={c.dropdown} data-pol-results="" hidden />
           </div>
@@ -48,7 +49,7 @@ export function FullPolarization() {
         <aside className={c.inspector} data-pol-inspector="" aria-live="polite">
           <header>
             <div className="headRow">
-              <h3>全站 {formatNumber(data.total)} 本小说</h3>
+              <h3>全站 {total} 本小说</h3>
             </div>
             <div className="subLine">至少 50 人留下带星书评 · 每人每书取末条</div>
           </header>

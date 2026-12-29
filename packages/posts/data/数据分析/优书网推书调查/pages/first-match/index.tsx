@@ -43,11 +43,11 @@ function Stars({ value }: { value: number }) {
 
 type Review = typeof matches[number];
 
-function ReviewHeading({ book, showPeople }: { book: Review; showPeople?: boolean }) {
+function ReviewHeading({ book, people }: { book: Review; people?: number }) {
   return (
     <figcaption>
       <h3>《{book.title}》</h3>
-      {showPeople && <span>{formatNumber(book.people)} 人留评</span>}
+      {people != null && <span>{formatNumber(people)} 人留评</span>}
       <span>员丘</span>
       <Stars value={book.stars} />
       <time dateTime={book.date}>{book.date}</time>
@@ -68,7 +68,7 @@ export function FirstMatch() {
       <RankedBooks />
       <Center flex={1}>
         <figure className={`${c.review} ${c.match}`}>
-          <ReviewHeading book={first} showPeople />
+          <ReviewHeading book={first} people={ranked[first.rank - 1].people} />
           <blockquote>
             <p>{firstQuote[0]}</p>
             <p>……{firstQuote[1]}</p>

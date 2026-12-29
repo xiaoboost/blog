@@ -320,7 +320,11 @@ export function IslandReaders() {
 
 export function IslandZoomYuanqiu() {
   const g3 = groups[3];
-  const film = g3.subs.find((sub) => sub.name.startsWith('华娱演员'))!;
+  const subs = g3.subs.map((sub) => {
+    if (!('topBooks' in sub)) throw new Error('缺少员丘的子群统计 ' + sub.name);
+    return sub;
+  });
+  const film = subs.find((sub) => sub.name.startsWith('华娱演员'))!;
   const lowPct = (100 * film.yqLow / film.yqAll).toFixed(1);
   return (
     <ContentPage
@@ -341,10 +345,10 @@ export function IslandZoomYuanqiu() {
         <div className={c.subPanel}>
           <div className={c.parentPin}>
             <strong>图例</strong>
-            青色为三星以上（{g3.yqGe3} 本），棕色为一二星（{g3.yqLow} 本）
+            青色为三星以上（{g3.yqGe3} 本），棕色为一二星（{g3.yqAll - g3.yqGe3} 本）
           </div>
           <div className={c.subList}>
-            {g3.subs.map((sub) => {
+            {subs.map((sub) => {
               const lowPct = sub.yqAll ? Math.round(100 * sub.yqLow / sub.yqAll) : 0;
               return (
                 <div key={sub.fid} className="subRow" data-featured={sub === film}>
@@ -367,6 +371,7 @@ export function IslandZoomYuanqiu() {
 }
 
 export function FullAtlas() {
+  const total = formatNumber(corpus.books);
   return (
     <Section id="reading-atlas" chapter title="附录 · 优书网阅读地图" className={sharedStyles.classes.page}>
       <div className={c.fullStage} data-atlas-scene="full" data-slide-interactive="">
@@ -375,7 +380,7 @@ export function FullAtlas() {
 
         <div className={c.fullTopBar}>
           <div className={c.fullSearch}>
-            <input type="search" data-search="" placeholder="搜 41,760 本书名或作者…" aria-label="在全站 41,760 本书中搜索书名或作者" />
+            <input type="search" data-search="" placeholder={`搜 ${total} 本书名或作者…`} aria-label={`在全站 ${total} 本书中搜索书名或作者`} />
             <div className={c.searchDropdown} data-search-results="" hidden />
           </div>
           <div className={c.fullActions}>
@@ -388,7 +393,7 @@ export function FullAtlas() {
 
         <aside className={c.fullInspector} data-inspector="">
           <header>
-            <h3>优书网 41,760 本书</h3>
+            <h3>优书网 {total} 本书</h3>
           </header>
         </aside>
       </div>

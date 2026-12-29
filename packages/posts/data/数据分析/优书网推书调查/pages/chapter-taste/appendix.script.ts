@@ -40,12 +40,7 @@ const landmarkTitles = [
 let cachedBooks: BookRecord[] | null = null;
 function getBooks(): BookRecord[] {
   if (cachedBooks) return cachedBooks;
-  const titles = data.titles.split('\n');
-  const authors = data.authors.split('\n');
-  const rawStars = data.stars;
-  const list: BookRecord[] = new Array(titles.length);
-  for (let i = 0; i < titles.length; i++) {
-    const s = rawStars[i];
+  cachedBooks = data.books.map(({ title, author, stars: s }, idx) => {
     const n = s[0] + s[1] + s[2] + s[3] + s[4];
     const mean = (s[0] + 2 * s[1] + 3 * s[2] + 4 * s[3] + 5 * s[4]) / n;
     let sumSq = 0;
@@ -55,11 +50,11 @@ function getBooks(): BookRecord[] {
     }
     const std = Math.sqrt(sumSq / (n - 1));
     const tier: 0 | 1 | 2 = n >= 300 ? 2 : n >= 100 ? 1 : 0;
-    list[i] = {
-      idx: i,
-      title: titles[i],
-      author: authors[i],
-      search: (titles[i] + ' ' + authors[i]).toLowerCase(),
+    return {
+      idx,
+      title,
+      author,
+      search: (title + ' ' + author).toLowerCase(),
       stars: s,
       n,
       mean,
@@ -67,9 +62,8 @@ function getBooks(): BookRecord[] {
       tier,
       extremePct: ((s[0] + s[4]) * 100) / n,
     };
-  }
-  cachedBooks = list;
-  return list;
+  });
+  return cachedBooks;
 }
 
 function fmt(n: number) {
@@ -91,6 +85,8 @@ function makeStrip(stars: readonly number[], n: number, className: string) {
 
 function bindExplorer(root: HTMLElement, signal: AbortSignal) {
   const books = getBooks();
+  const tierCounts = tierLabels.map(() => 0);
+  for (const book of books) tierCounts[book.tier]++;
   const landmarkIdx = landmarkTitles
     .map(t => books.findIndex(b => b.title === t))
     .filter(i => i >= 0);
@@ -511,7 +507,7 @@ function bindExplorer(root: HTMLElement, signal: AbortSignal) {
       const sp = document.createElement('span');
       sp.textContent = tierLabels[t];
       const bNode = document.createElement('b');
-      bNode.textContent = `${fmt(data.tiers[t])} 本`;
+      bNode.textContent = `${fmt(tierCounts[t])} 本`;
       cell.append(sp, bNode);
       tierSummary.append(cell);
     }

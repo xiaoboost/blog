@@ -7,7 +7,7 @@ import styles from './style.jss';
 
 const c = styles.classes;
 const above = (score: number) => total(bins.slice(Math.round(score * 10)));
-const film = selection.find(book => book.title === '最佳影星')!;
+const { film } = selection;
 const rated = total(bins);
 const examples = ([
   [['汉乡', '电影世界穿梭门'], 3.0],

@@ -32,6 +32,7 @@
     "enhanced-resolve": "5.27.2",
     "esbuild": "0.28.2",
     "fast-glob": "3.3.3",
+    "fzstd": "0.1.1",
     "koa": "2.16.4",
     "koa-websocket": "7.0.0",
     "look-it-up": "2.1.0",

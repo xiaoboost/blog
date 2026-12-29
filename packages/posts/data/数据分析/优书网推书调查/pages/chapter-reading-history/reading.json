@@ -1,10 +1,7 @@
 {
   "sample": {
-    "total": 300000,
-    "perStar": 60000,
     "reread": 3241,
     "tracked": 2741,
-    "readers": 404,
     "praised": 31
   },
   "reactions": [
