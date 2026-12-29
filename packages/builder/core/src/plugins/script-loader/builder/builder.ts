@@ -1,5 +1,6 @@
 import type { BuilderInstance, TransformState } from '@blog/types';
 import { EntrySource, setEntrySource } from '../../entry-source';
+import { JsonOptimizer } from '../../json-optimizer';
 import { JssLoader } from '../../jss-loader';
 import { postAssetsNamespace } from '../../post-loader/assets';
 import { builderCache } from '../utils';
@@ -30,6 +31,7 @@ export async function getScriptBuilder(
         EntrySource(),
         AssetExtractor(cssName),
         Transformer(),
+        JsonOptimizer(),
         JsPdfExternals(),
         JssLoader({ extractAsset: true }),
       ],

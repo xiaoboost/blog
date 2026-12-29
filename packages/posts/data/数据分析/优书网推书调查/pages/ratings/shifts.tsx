@@ -221,7 +221,7 @@ export function RatingShift() {
 }
 
 export function NotMyType() {
-  const yin = selection[0];
+  const yin = selection.highestRated;
   const eightPlus = total(bins.slice(80));
   const peak = Math.max(...fourBuckets.map(item => item.count));
   const [pros, cons] = yin.quote.split('\n');

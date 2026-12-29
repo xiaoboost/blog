@@ -3,97 +3,41 @@ import { accentColor, secondaryColor } from '../constants';
 import atlasData from './atlas-data.json';
 import facts from './facts.json';
 import cases from './genre-cases.json';
-import supplementaryTags from './supplementary-tags.json';
 import { clusterColors, clusterShort, subPalette } from './palette';
 
 type GroupFact = typeof facts.groups[number];
 type SubFact = GroupFact['subs'][number];
 
-const { N, W, H, terms } = atlasData;
+type AtlasBook = typeof atlasData.books[number];
+type Neighbor = AtlasBook['neighbors'][number];
+
+const { width: W, height: H, groupGrid, subgroupGrid } = atlasData;
 const { groups, annual, demo, spotlights } = facts;
+const N = atlasData.books.length;
 
-function decodeB64(b64: string): Uint8Array {
-  const bin = atob(b64);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-
-// 解码一次紧凑二进制数据，所有地图页共享同一份内存。
+// 聚落案例和共评关系共用同一套书目编号。按编号建索引，调整 JSON 行序不影响引用。
+const books: AtlasBook[] = new Array(N);
+// 缩放、拖动和命中测试频繁访问这几列，所有画布共用。
 const xs = new Float32Array(N);
 const ys = new Float32Array(N);
-const g0 = new Uint8Array(N);
-const s0 = new Uint8Array(N);
-const yq = new Uint8Array(N);
-const cbin = new Uint8Array(N);
-const peakYr = new Uint8Array(N);
-const counts = new Uint16Array(N);
-const scores10 = new Uint8Array(N);
-const tags3 = decodeB64(atlasData.tagsB64);
+const groupIds = new Int16Array(N);
+const subgroupIds = new Int16Array(N);
+const sizeLevels = new Uint8Array(N);
+const yuanqiuRatings = new Uint8Array(N);
 
-const yrMaskBytes = decodeB64(atlasData.yrMaskB64);
-const yrMask = new Uint16Array(yrMaskBytes.buffer, yrMaskBytes.byteOffset, N);
-
-(() => {
-  const bBytes = decodeB64(atlasData.booksB64);
-  const bView = new DataView(bBytes.buffer, bBytes.byteOffset, bBytes.byteLength);
-  for (let i = 0; i < N; i++) {
-    const off = i * 10;
-    const xq = bView.getUint16(off, true);
-    const yqPos = bView.getUint16(off + 2, true);
-    const g = bBytes[off + 4];
-    g0[i] = g;
-    s0[i] = bBytes[off + 5];
-    const flags = bBytes[off + 6];
-    yq[i] = flags & 7;
-    cbin[i] = flags >> 3;
-    peakYr[i] = bBytes[off + 8];
-    if (g < 6) {
-      xs[i] = (xq / 65535) * W;
-      ys[i] = (yqPos / 65535) * H;
-    }
-    else {
-      xs[i] = -999;
-      ys[i] = -999;
-    }
+for (const book of atlasData.books) {
+  const i = book.index;
+  if (!Number.isInteger(i) || i < 0 || i >= N || books[i]) {
+    throw new Error('阅读地图书目编号重复或越界：' + i);
   }
-
-  const mBytes = decodeB64(atlasData.metaB64);
-  const mView = new DataView(mBytes.buffer, mBytes.byteOffset, mBytes.byteLength);
-  for (let i = 0; i < N; i++) {
-    counts[i] = mView.getUint16(i * 3, true);
-    scores10[i] = mBytes[i * 3 + 2];
-  }
-})();
-
-const [l1W, l1H, l1B64] = atlasData.l1Grid as [number, number, string];
-const l1Grid = decodeB64(l1B64);
-const [l2W, l2H, l2B64] = atlasData.l2Grid as [number, number, string];
-const l2Grid = decodeB64(l2B64);
-const titles = atlasData.titles.split('\n');
-const authors = atlasData.authors.split('\n');
-// 专项补标只用于单书详情，保留原先用于命名聚落、比较年代的标签样本。
-const bookSupplements = new Map(
-  supplementaryTags.filter((book) => titles[book.index] === book.title).map((book) => [book.index, book]),
-);
-
-const neighbors = new Map<number, [number, number][]>();
-(() => {
-  const nBytes = decodeB64(atlasData.neighborsB64);
-  const nView = new DataView(nBytes.buffer, nBytes.byteOffset, nBytes.byteLength);
-  let off = 0;
-  while (off + 3 <= nBytes.length) {
-    const bi = nView.getUint16(off, true);
-    const k = nBytes[off + 2];
-    off += 3;
-    const list: [number, number][] = [];
-    for (let j = 0; j < k && off + 4 <= nBytes.length; j++) {
-      list.push([nView.getUint16(off, true), nView.getUint16(off + 2, true)]);
-      off += 4;
-    }
-    neighbors.set(bi, list);
-  }
-})();
+  books[i] = book;
+  xs[i] = book.x;
+  ys[i] = book.y;
+  groupIds[i] = book.group ?? -1;
+  subgroupIds[i] = book.subgroup ?? -1;
+  sizeLevels[i] = book.sizeLevel;
+  yuanqiuRatings[i] = book.yuanqiuRating ?? 0;
+}
 
 function indexSubgroups() {
   const index = new Map<number, { group: GroupFact; sub: SubFact }>();
@@ -103,27 +47,22 @@ function indexSubgroups() {
   return index;
 }
 
-function getBookTags(i: number): string[] {
-  const out: string[] = [];
-  for (let k = 0; k < 3; k++) {
-    const tid = tags3[i * 3 + k];
-    if (tid < terms.length) out.push(terms[tid]);
-  }
-  // 原图只存三个标签，补回本次对照的四个旧标签中被省略的部分。
-  return out.concat(bookSupplements.get(i)?.related ?? []);
-}
+const nearbyBooks = new Map<number, Neighbor[]>();
 
-function getBookNeighbors(i: number): [number, number][] {
-  const known = neighbors.get(i);
-  if (known && known.length) return known;
-  // 对于低频冷门书，回退到同子群内空间最近的 6 本书
+function getBookNeighbors(i: number): Neighbor[] {
+  const { neighbors } = books[i];
+  if (neighbors.length) return neighbors;
+
+  // 缺少共评关系的书，按同一聚落内的距离取最近六本。
+  const cached = nearbyBooks.get(i);
+  if (cached) return cached;
+  if (groupIds[i] < 0) return [];
   const x0 = xs[i];
   const y0 = ys[i];
-  if (x0 < 0) return [];
-  const g = g0[i];
+  const g = groupIds[i];
   const best: [number, number][] = [];
   for (let j = 0; j < N; j++) {
-    if (j === i || g0[j] !== g) continue;
+    if (j === i || groupIds[j] !== g) continue;
     const d2 = (xs[j] - x0) ** 2 + (ys[j] - y0) ** 2;
     if (best.length < 6) {
       best.push([j, d2]);
@@ -134,8 +73,8 @@ function getBookNeighbors(i: number): [number, number][] {
       best.sort((a, b) => a[1] - b[1]);
     }
   }
-  const closest: [number, number][] = best.map(([j]) => [j, 0]);
-  neighbors.set(i, closest);
+  const closest = best.map(([index]) => ({ index, sharedReaders: 0 }));
+  nearbyBooks.set(i, closest);
   return closest;
 }
 
@@ -184,34 +123,24 @@ function getLayerCache(dark: boolean): LayerCache {
   });
 
   for (let i = 0; i < N; i++) {
-    const g = g0[i];
-    if (g >= 6) continue;
+    const g = groupIds[i];
+    if (g < 0) continue;
     const x = xs[i];
     const y = ys[i];
-    const sz = 1.25 + (cbin[i] / 31) * 2.4;
+    const sz = 1.25 + (sizeLevels[i] / 31) * 2.4;
     fctx.fillRect(x - sz * 0.5, y - sz * 0.5, sz, sz);
     const gc = gCtxs[g];
-    gc.globalAlpha = 0.52 + (cbin[i] / 31) * 0.44;
+    gc.globalAlpha = 0.52 + (sizeLevels[i] / 31) * 0.44;
     gc.fillRect(x - sz * 0.5, y - sz * 0.5, sz, sz);
   }
   layerCache = { dark, fog, groups: gCanvases };
   return layerCache;
 }
 
-function sampleL1(wx: number, wy: number): number {
+function sampleGrid(grid: (number | null)[][], wx: number, wy: number): number {
   if (wx < 0 || wy < 0 || wx >= W || wy >= H) return -1;
-  const gx = Math.min(l1W - 1, Math.max(0, Math.floor((wx / W) * l1W)));
-  const gy = Math.min(l1H - 1, Math.max(0, Math.floor((wy / H) * l1H)));
-  const v = l1Grid[gy * l1W + gx];
-  return v < 6 ? v : -1;
-}
-
-function sampleL2(wx: number, wy: number): number {
-  if (wx < 0 || wy < 0 || wx >= W || wy >= H) return -1;
-  const gx = Math.min(l2W - 1, Math.max(0, Math.floor((wx / W) * l2W)));
-  const gy = Math.min(l2H - 1, Math.max(0, Math.floor((wy / H) * l2H)));
-  const v = l2Grid[gy * l2W + gx];
-  return v < 255 ? v : -1;
+  const row = grid[Math.floor((wy / H) * grid.length)];
+  return row[Math.floor((wx / W) * row.length)] ?? -1;
 }
 
 // 地图文字标注：默认采用编辑部地图册的「白纸描边无框字」，仅焦点项给干净的直角纸签（无重胶囊框）
@@ -424,10 +353,10 @@ function setupYuanqiu(root: HTMLElement, signal: AbortSignal) {
 
   const yqBooks: number[] = [];
   for (let i = 0; i < N; i++) {
-    if (yq[i] > 0 && g0[i] < 6) yqBooks.push(i);
+    if (yuanqiuRatings[i] > 0 && groupIds[i] >= 0) yqBooks.push(i);
   }
   const detours = ['为动画制作献上美好祝福', '宠物小精灵之贫民']
-    .map((title) => yqBooks.find((i) => titles[i] === title));
+    .map((title) => yqBooks.find((i) => books[i].title === title));
 
   let mode: 'all' | 'ge3' | 'four' = 'all';
 
@@ -456,11 +385,11 @@ function setupYuanqiu(root: HTMLElement, signal: AbortSignal) {
     }
 
     // 先画低分点再画高分点，确保四星点不被盖住
-    const ordered = yqBooks.filter((i) => (mode === 'all' ? true : mode === 'ge3' ? yq[i] >= 3 : yq[i] === 4))
-      .sort((a, b) => yq[a] - yq[b]);
+    const ordered = yqBooks.filter((i) => (mode === 'all' ? true : mode === 'ge3' ? yuanqiuRatings[i] >= 3 : yuanqiuRatings[i] === 4))
+      .sort((a, b) => yuanqiuRatings[a] - yuanqiuRatings[b]);
 
     for (const i of ordered) {
-      const sc = yq[i];
+      const sc = yuanqiuRatings[i];
       const x = ox + xs[i] * scale;
       const y = oy + ys[i] * scale;
       const r = sc === 4 ? (mode === 'four' ? 6.5 : 5.2) : sc === 3 ? (mode === 'ge3' ? 4.4 : 3.4) : 2.3;
@@ -493,13 +422,13 @@ function setupYuanqiu(root: HTMLElement, signal: AbortSignal) {
         ctx.strokeStyle = accentColor;
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        drawPill(ctx, `《${titles[i]}》 ${yq[i]}★`, x + 153, y, accentColor, theme, 17, true);
+        drawPill(ctx, `《${books[i].title}》 ${yuanqiuRatings[i]}★`, x + 153, y, accentColor, theme, 17, true);
       }
     }
 
     // 标注代表书
     const featured = [spotlights['最佳影星'], spotlights['我当阴阳先生的那几年'], spotlights['唐砖']]
-      .filter((i) => mode !== 'four' || yq[i] === 4);
+      .filter((i) => mode !== 'four' || yuanqiuRatings[i] === 4);
 
     const placed: [number, number][] = [];
     for (const i of featured) {
@@ -510,7 +439,7 @@ function setupYuanqiu(root: HTMLElement, signal: AbortSignal) {
         ly = y + 20;
       }
       placed.push([x, ly]);
-      drawPill(ctx, `《${titles[i]}》 ${yq[i]}★`, x, ly, secondaryColor, theme, 13, false);
+      drawPill(ctx, `《${books[i].title}》 ${yuanqiuRatings[i]}★`, x, ly, secondaryColor, theme, 13, false);
     }
   }
 
@@ -553,14 +482,14 @@ function setupTimeline(root: HTMLElement, signal: AbortSignal) {
     ctx.globalAlpha = theme.dark ? 0.12 : 0.09;
     ctx.drawImage(cache.fog, ox, oy, W * scale, H * scale);
 
-    const bit = 1 << yearIdx;
+    const year = annual.years[yearIdx];
     for (let i = 0; i < N; i++) {
-      const g = g0[i];
-      if (g >= 6 || !(yrMask[i] & bit)) continue;
-      const isPeak = Math.abs(peakYr[i] - yearIdx) <= 1;
+      const g = groupIds[i];
+      if (g < 0 || !books[i].activeYears.includes(year)) continue;
+      const isPeak = Math.abs(books[i].peakYear - year) <= 1;
       const x = ox + xs[i] * scale;
       const y = oy + ys[i] * scale;
-      const sz = isPeak ? 2.5 + (cbin[i] / 31) * 2.2 : 1.5;
+      const sz = isPeak ? 2.5 + (sizeLevels[i] / 31) * 2.2 : 1.5;
       ctx.globalAlpha = isPeak ? 0.88 : 0.38;
       ctx.fillStyle = clusterColors[g];
       ctx.fillRect(x - sz * 0.5, y - sz * 0.5, sz, sz);
@@ -579,8 +508,8 @@ function setupTimeline(root: HTMLElement, signal: AbortSignal) {
   }
 
   function setYear(idx: number) {
-    yearIdx = Math.max(0, Math.min(13, idx));
-    slider.value = String(2011 + yearIdx);
+    yearIdx = Math.max(0, Math.min(annual.years.length - 1, idx));
+    slider.value = String(annual.years[yearIdx]);
     ticks.forEach((b, i) => b.setAttribute('aria-pressed', String(i === yearIdx)));
     const cls = annual.clusters[yearIdx];
     const tot = Math.max(1, cls.reduce((a, b) => a + b, 0));
@@ -595,7 +524,7 @@ function setupTimeline(root: HTMLElement, signal: AbortSignal) {
     draw();
   }
 
-  slider.addEventListener('input', () => setYear(Number(slider.value) - 2011), { signal });
+  slider.addEventListener('input', () => setYear(annual.years.indexOf(slider.valueAsNumber)), { signal });
   ticks.forEach((t, i) => t.addEventListener('click', () => setYear(i), { signal }));
 
   setYear(0);
@@ -638,7 +567,7 @@ function casePlot(root: HTMLElement) {
       ctx.globalAlpha = opacity;
       ctx.beginPath();
       for (let i = 0; i < N; i++) {
-        if (s0[i] !== fid) continue;
+        if (subgroupIds[i] !== fid) continue;
         const [px, py] = point(i);
         ctx.moveTo(px + radius, py);
         ctx.arc(px, py, radius, 0, Math.PI * 2);
@@ -659,7 +588,7 @@ function casePlot(root: HTMLElement) {
       ctx.lineWidth = 2;
       ctx.stroke();
       mark(i, color, 8);
-      drawPill(ctx, `《${titles[i]}》`, lx, ly, theme.ink, theme, 25);
+      drawPill(ctx, `《${books[i].title}》`, lx, ly, theme.ink, theme, 25);
     }
     return { theme, x, y, point, mark, highlight, callout };
   }
@@ -671,7 +600,7 @@ function setupAuthors(root: HTMLElement) {
   const { canvas, ctx, width, frame } = casePlot(root);
   const paths = cases.paths;
   canvas.setAttribute('aria-label', paths.map(({ author, works }) =>
-    author + '的作品依次为' + works.map((i) => `《${titles[i]}》`).join('、')).join('。'));
+    author + '的作品依次为' + works.map((i) => `《${books[i].title}》`).join('、')).join('。'));
 
   function draw() {
     const { point, theme, mark } = frame(265, 326, 1, 0.38);
@@ -692,7 +621,7 @@ function setupAuthors(root: HTMLElement) {
     ctx.lineJoin = 'round';
     for (const { works, lx, positions } of routes) {
       works.forEach((i, k) => {
-        ctx.strokeStyle = clusterColors[g0[i]];
+        ctx.strokeStyle = clusterColors[groupIds[i]];
         ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(...point(i));
@@ -717,9 +646,9 @@ function setupAuthors(root: HTMLElement) {
     }
     for (const { works, lx, positions } of routes) {
       works.forEach((i, k) => {
-        const color = clusterColors[g0[i]];
+        const color = clusterColors[groupIds[i]];
         mark(i, color, 7);
-        drawPill(ctx, `${k + 1} 《${titles[i]}》`, lx, positions[k], color, theme, 24, true);
+        drawPill(ctx, `${k + 1} 《${books[i].title}》`, lx, positions[k], color, theme, 24, true);
       });
     }
     ctx.restore();
@@ -733,7 +662,7 @@ function setupOtakuIsland(root: HTMLElement) {
   const { island } = cases;
   const [summoner, tang, passerby, school] = island.notes;
   canvas.setAttribute('aria-label', '宅系文的飞地位于男频和女频之间。图中标出了'
-    + island.notes.map((i) => `《${titles[i]}》`).join('、'));
+    + island.notes.map((i) => `《${books[i].title}》`).join('、'));
 
   function draw() {
     // 两个圆展示同一片区域，直接用原坐标重绘局部，保留书与书之间的相对位置。
@@ -805,7 +734,7 @@ function setupBridge(root: HTMLElement) {
   const purple = clusterColors[2];
   const pink = clusterColors[0];
   canvas.setAttribute('aria-label', lines.map(([a, b, count]) =>
-    `《${titles[a]}》和《${titles[b]}》有 ${count} 人都评过`).join('。'));
+    `《${books[a].title}》和《${books[b].title}》有 ${count} 人都评过`).join('。'));
 
   function draw() {
     const { point, theme, mark, highlight } = frame(529, 156, 3.12, 0.045);
@@ -835,7 +764,7 @@ function setupBridge(root: HTMLElement) {
       ctx.stroke();
       for (const [book, lx, color] of [[a, left, purple], [b, right, pink]] as const) {
         const [px, py] = point(book);
-        const label = `《${titles[book]}》`;
+        const label = `《${books[book].title}》`;
         ctx.font = '600 26px sans-serif';
         const edge = lx + (px > lx ? 1 : -1) * ctx.measureText(label).width / 2;
         ctx.strokeStyle = color;
@@ -872,7 +801,7 @@ function setupZoomIsland(root: HTMLElement) {
   const gys: number[] = [];
   const members: number[] = [];
   for (let i = 0; i < N; i++) {
-    if (g0[i] === targetGroup) {
+    if (groupIds[i] === targetGroup) {
       gxs.push(xs[i]);
       gys.push(ys[i]);
       members.push(i);
@@ -903,7 +832,7 @@ function setupZoomIsland(root: HTMLElement) {
     ctx.fillStyle = theme.mutedInk;
     ctx.globalAlpha = 0.13;
     for (let i = 0; i < N; i++) {
-      if (g0[i] === targetGroup || g0[i] >= 6) continue;
+      if (groupIds[i] === targetGroup || groupIds[i] < 0) continue;
       const px = xs[i] * scale + ox;
       const py = ys[i] * scale + oy;
       if (px < 0 || py < 0 || px > CW || py > CH) continue;
@@ -915,9 +844,9 @@ function setupZoomIsland(root: HTMLElement) {
       const px = xs[i] * scale + ox;
       const py = ys[i] * scale + oy;
       if (px < -10 || py < -10 || px > CW + 10 || py > CH + 10) continue;
-      const fid = s0[i];
+      const fid = subgroupIds[i];
 
-      if (yq[i] === 0) {
+      if (yuanqiuRatings[i] === 0) {
         ctx.fillStyle = subColorMap.get(fid) ?? clusterColors[targetGroup];
         ctx.globalAlpha = 0.24;
         ctx.fillRect(px - 1.3, py - 1.3, 2.6, 2.6);
@@ -925,12 +854,12 @@ function setupZoomIsland(root: HTMLElement) {
     }
 
     // 叠加员丘 1–2★ 与 ≥3★ 实心点
-    const yqMembers = members.filter((i) => yq[i] > 0).sort((a, b) => yq[a] - yq[b]);
+    const yqMembers = members.filter((i) => yuanqiuRatings[i] > 0).sort((a, b) => yuanqiuRatings[a] - yuanqiuRatings[b]);
     for (const i of yqMembers) {
       const px = xs[i] * scale + ox;
       const py = ys[i] * scale + oy;
       if (px < -10 || py < -10 || px > CW + 10 || py > CH + 10) continue;
-      const sc = yq[i];
+      const sc = yuanqiuRatings[i];
       const r = sc === 4 ? 6.2 : sc === 3 ? 4.4 : 3.2;
       ctx.beginPath();
       ctx.arc(px, py, r, 0, Math.PI * 2);
@@ -992,7 +921,7 @@ function setupZoomIsland(root: HTMLElement) {
     ];
     for (const [key, side] of marks) {
       const bi = spotlights[key];
-      const rating = yq[bi];
+      const rating = yuanqiuRatings[bi];
       const color = rating === 0 ? '#757b83' : rating >= 3 ? secondaryColor : accentColor;
       const label = `《${key}》 ${rating ? rating + '★' : '未评'}`;
       const px = xs[bi] * scale + ox;
@@ -1028,7 +957,7 @@ function setupZoomIsland(root: HTMLElement) {
 function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
   const subByFid = indexSubgroups();
   const weightText = (value: number) => `${value} 人同评`;
-  const edgeColor = (j: number) => clusterColors[g0[j]];
+  const edgeColor = (j: number) => clusterColors[groupIds[j]];
 
   const canvas = root.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
@@ -1100,13 +1029,13 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
 
   // 有坐标的单书在任意缩放级别都保留焦点。没有坐标时仍可正常浏览地图。
   function focusedBook() {
-    return selection.type === 'book' && g0[selection.bi] < 6 ? selection.bi : -1;
+    return selection.type === 'book' && groupIds[selection.bi] >= 0 ? selection.bi : -1;
   }
 
   function selectedGroupId(): number {
     if (selection.type === 'group') return selection.gid;
     if (selection.type === 'sub') return subByFid.get(selection.fid)?.group.id ?? -1;
-    if (selection.type === 'book') return g0[selection.bi] < 6 ? g0[selection.bi] : -1;
+    if (selection.type === 'book') return groupIds[selection.bi];
     return -1;
   }
 
@@ -1135,7 +1064,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
     selection = { type: 'book', bi };
     window.clearTimeout(dwellTimer);
     pendingZone = hoverGroup = hoverSub = sidebarHoverSub = hoverBook = -1;
-    if (xs[bi] < 0) {
+    if (groupIds[bi] < 0) {
       flyTo(homeCenterX, homeCenterY, 1);
     }
     else if (moveCamera) {
@@ -1254,13 +1183,14 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
     // 1) 单书锁定视图
     if (selection.type === 'book') {
       const i = selection.bi;
-      const gid = g0[i];
-      const subInfo = subByFid.get(s0[i]);
-      const subText = gid < 6
+      const book = books[i];
+      const gid = groupIds[i];
+      const subInfo = subByFid.get(subgroupIds[i]);
+      const subText = gid >= 0
         ? (subInfo ? `${groups[gid].name} · ${subInfo.sub.name.split('（')[0]}` : groups[gid].name)
         : '未进入这张图的六大聚落';
       const header = makeHeader(
-        `《${titles[i]}》`,
+        `《${book.title}》`,
         undefined,
         { color: clusterColors[gid] ?? secondaryColor, text: subText },
       );
@@ -1271,21 +1201,19 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
         sp.append(document.createTextNode(`${label} `), createEl('b', undefined, val));
         stats.append(sp);
       };
-      addStat('作者', authors[i] || '未知');
-      addStat('书评', `${counts[i].toLocaleString('zh-CN')} 条`);
-      if (scores10[i] > 0) addStat('均星', `${(scores10[i] / 10).toFixed(1)}★`);
-      if (yq[i] > 0) addStat('员丘', `${yq[i]}★`);
+      addStat('作者', book.author || '未知');
+      addStat('书评', `${book.reviews.toLocaleString('zh-CN')} 条`);
+      if (book.score !== null) addStat('均星', `${book.score.toFixed(1)}★`);
+      if (book.yuanqiuRating !== null) addStat('员丘', `${book.yuanqiuRating}★`);
 
       inspector.append(header, stats);
 
-      const btags = getBookTags(i);
-      const extra = bookSupplements.get(i)?.tags ?? [];
-      if (btags.length || extra.length) {
+      const { tags, supplementaryTags = [] } = book;
+      if (tags.length || supplementaryTags.length) {
         inspector.append(createEl('div', 'sectionTitle', '标签'));
         const chips = createEl('div', 'chips');
-        btags.forEach((t) => chips.append(createEl('span', 'chip', t)));
-        for (const tag of extra) {
-          if (btags.includes(tag)) continue;
+        for (const tag of tags) chips.append(createEl('span', 'chip', tag));
+        for (const tag of supplementaryTags) {
           const chip = createEl('span', 'chipPos', tag);
           chip.title = '根据书评补充的题材标签';
           chips.append(chip);
@@ -1294,18 +1222,18 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
       }
 
       const nbrs = getBookNeighbors(i);
-      if (gid >= 6) {
+      if (gid < 0) {
         inspector.append(createEl('p', 'method', '这本书没有连入六大聚落的主图坐标。'));
       }
       if (nbrs.length) {
-        const heading = nbrs[0][1] > 0 ? '共同评论人数' : '位置相近的书';
+        const heading = nbrs[0].sharedReaders > 0 ? '共同评论人数' : '位置相近的书';
         inspector.append(createEl('div', 'sectionTitle', heading));
         const list = createEl('div', 'list listCompact');
-        for (const [j, co] of nbrs) {
+        for (const { index: j, sharedReaders: co } of nbrs) {
           const btn = createEl('button');
           btn.type = 'button';
-          const value = createEl('small', undefined, co ? weightText(co) : clusterShort[g0[j]] ?? '');
-          btn.append(createEl('span', undefined, `《${titles[j]}》`), value);
+          const value = createEl('small', undefined, co ? weightText(co) : clusterShort[groupIds[j]] ?? '');
+          btn.append(createEl('span', undefined, `《${books[j].title}》`), value);
           btn.addEventListener('click', () => selectBook(j, true));
           list.append(btn);
         }
@@ -1346,7 +1274,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
         sub.topIdxs.forEach((bi) => {
           const btn = createEl('button');
           btn.type = 'button';
-          btn.append(createEl('span', undefined, `《${titles[bi]}》`), createEl('small', undefined, `${counts[bi]} 评`));
+          btn.append(createEl('span', undefined, `《${books[bi].title}》`), createEl('small', undefined, `${books[bi].reviews} 评`));
           btn.addEventListener('click', () => selectBook(bi, true));
           list.append(btn);
         });
@@ -1404,7 +1332,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
       gList.append(btn);
     }
     inspector.append(gList);
-    inspector.append(createEl('p', 'mapTip', `图中展示六个大聚落，共 ${count.toLocaleString('zh-CN')} 本。全站 41,760 本书都可以搜。`));
+    inspector.append(createEl('p', 'mapTip', `图中展示六个大聚落，共 ${count.toLocaleString('zh-CN')} 本。全站 ${N.toLocaleString('zh-CN')} 本书都可以搜。`));
   }
 
   function draw() {
@@ -1452,12 +1380,12 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
 
       // 第一遍：背景点与未选中子群压暗
       for (let i = 0; i < N; i++) {
-        const g = g0[i];
-        if (g >= 6) continue;
+        const g = groupIds[i];
+        if (g < 0) continue;
         const wx = xs[i];
         const wy = ys[i];
         if (wx < vx0 || wx > vx1 || wy < vy0 || wy > vy1) continue;
-        if (!dimAll && actSub >= 0 && s0[i] === actSub) {
+        if (!dimAll && actSub >= 0 && subgroupIds[i] === actSub) {
           highlightIdxs.push(i);
           continue;
         }
@@ -1466,7 +1394,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
         if (dimAll) alpha = 0.28;
         else if (actSub >= 0) alpha = 0.08;
         else if (selGroup >= 0 && g !== selGroup) alpha = 0.14;
-        const sz = (1.5 + (cbin[i] / 31) * 2.3) * rScale;
+        const sz = (1.5 + (sizeLevels[i] / 31) * 2.3) * rScale;
         ctx.globalAlpha = alpha;
         ctx.fillStyle = dimAll ? theme.mutedInk : clusterColors[g];
         ctx.fillRect(px - sz * 0.5, py - sz * 0.5, sz, sz);
@@ -1476,9 +1404,9 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
       if (highlightIdxs.length) {
         for (const i of highlightIdxs) {
           const [px, py] = worldToScreen(xs[i], ys[i]);
-          const r = (1.1 + (cbin[i] / 31) * 1.45) * rScale;
+          const r = (1.1 + (sizeLevels[i] / 31) * 1.45) * rScale;
           ctx.globalAlpha = 0.94;
-          ctx.fillStyle = clusterColors[g0[i]];
+          ctx.fillStyle = clusterColors[groupIds[i]];
           ctx.beginPath();
           ctx.arc(px, py, r, 0, Math.PI * 2);
           ctx.fill();
@@ -1559,17 +1487,17 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
         const [vx1, vy1] = screenToWorld(CW - 490, CH - 60);
         const placed: [number, number][] = [];
         for (let i = 0; i < N && placed.length < 16; i++) {
-          if (g0[i] >= 6) continue;
+          if (groupIds[i] < 0) continue;
           if (xs[i] < vx0 || xs[i] > vx1 || ys[i] < vy0 || ys[i] > vy1) continue;
           const [px, py] = worldToScreen(xs[i], ys[i]);
           if (placed.some(([ux, uy]) => Math.abs(ux - px) < 150 && Math.abs(uy - py) < 34)) continue;
           placed.push([px, py]);
           const isH = i === hoverBook;
-          const label = `《${titles[i]}》`;
+          const label = `《${books[i].title}》`;
           ctx.font = `${isH ? 700 : 600} ${isH ? 15 : 13}px sans-serif`;
           const bw = ctx.measureText(label).width + 18;
           bookLabelBoxes.push({ bi: i, x0: px - bw * 0.5, y0: py - 26, x1: px + bw * 0.5, y1: py - 2 });
-          drawPill(ctx, label, px, py - 14, clusterColors[g0[i]], theme, isH ? 15 : 13, isH);
+          drawPill(ctx, label, px, py - 14, clusterColors[groupIds[i]], theme, isH ? 15 : 13, isH);
         }
       }
     }
@@ -1579,16 +1507,16 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
       const i = selectedBook;
       const [sx, sy] = worldToScreen(xs[i], ys[i]);
       const nbrs = getBookNeighbors(i);
-      const maxCo = Math.max(1, ...nbrs.map(([, co]) => Math.abs(co)));
+      const maxCo = Math.max(1, ...nbrs.map(({ sharedReaders }) => sharedReaders));
       const safeLeft = 90;
       const safeRight = CW - 490;
       const safeTop = 108;
       const safeBottom = CH - 84;
-      const points = nbrs.filter(([j]) => xs[j] >= 0).map(([j, co]) => {
+      const points = nbrs.filter(({ index }) => groupIds[index] >= 0).map(({ index: j, sharedReaders: co }) => {
         const [tx, ty] = worldToScreen(xs[j], ys[j]);
         return { j, co, tx, ty };
       });
-      const title = `《${titles[i]}》`;
+      const title = `《${books[i].title}》`;
       ctx.font = '700 20px sans-serif';
       const titleWidth = ctx.measureText(title).width + 26;
       const titleX = Math.max(22 + titleWidth / 2, Math.min(CW - 472 - titleWidth / 2, sx));
@@ -1623,7 +1551,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
           ctx.lineWidth = 2;
           ctx.strokeStyle = theme.paper;
           ctx.stroke();
-          const label = `《${titles[j]}》${co ? ` · ${weightText(co)}` : ''}`;
+          const label = `《${books[j].title}》${co ? ` · ${weightText(co)}` : ''}`;
           ctx.font = '600 18px sans-serif';
           const bw = ctx.measureText(label).width + 24;
           // 缩回全景时，一批书可能只隔几个像素。把书名向两侧排开，保留点的真实位置。
@@ -1673,7 +1601,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
             Math.abs(((vx > 0 ? safeRight : safeLeft) - cx) / (vx || 1)),
             Math.abs(((vy > 0 ? safeBottom : safeTop) - cy) / (vy || 1)),
           );
-          const text = `↗ 《${titles[j].slice(0, 10)}》${co ? ` (${weightText(co)})` : ''}`;
+          const text = `↗ 《${books[j].title.slice(0, 10)}》${co ? ` (${weightText(co)})` : ''}`;
           ctx.font = '500 19px sans-serif';
           const width = ctx.measureText(text).width + 36;
           const ex = Math.max(safeLeft + width / 2, Math.min(safeRight - width / 2, cx + vx * scaleEdge));
@@ -1739,7 +1667,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
     const label = groupLabels.find(({ x, y, halfWidth }) => Math.abs(sx - x) <= halfWidth && Math.abs(sy - y) <= 15);
     if (label) return label.gid;
     const [wx, wy] = screenToWorld(sx, sy);
-    return sampleL1(wx, wy);
+    return sampleGrid(groupGrid, wx, wy);
   }
 
   function hitSubcluster(sx: number, sy: number): { fid: number; onLabel: boolean } {
@@ -1763,7 +1691,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
     }
     if (bestFid >= 0) return { fid: bestFid, onLabel: false };
     const [wx, wy] = screenToWorld(sx, sy);
-    return { fid: sampleL2(wx, wy), onLabel: false };
+    return { fid: sampleGrid(subgroupGrid, wx, wy), onLabel: false };
   }
 
   function findNearestBook(sx: number, sy: number): number {
@@ -1776,7 +1704,8 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
       // 只命中画出来的关联点。灰色背景书不能抢走当前选择。
       let best = -1;
       let distance = 15;
-      for (const [i] of getBookNeighbors(focus)) {
+      for (const { index: i } of getBookNeighbors(focus)) {
+        if (groupIds[i] < 0) continue;
         const [px, py] = worldToScreen(xs[i], ys[i]);
         const d = Math.hypot(px - sx, py - sy);
         if (d < distance) {
@@ -1791,10 +1720,10 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
     let best = -1;
     let bestScore = Infinity;
     for (let i = 0; i < N; i++) {
-      if (g0[i] >= 6) continue;
+      if (groupIds[i] < 0) continue;
       const d2 = (xs[i] - wx) ** 2 + (ys[i] - wy) ** 2;
       if (d2 < maxD2) {
-        const score = d2 / (1 + cbin[i] * 0.08);
+        const score = d2 / (1 + sizeLevels[i] * 0.08);
         if (score < bestScore) {
           bestScore = score;
           best = i;
@@ -1943,7 +1872,7 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
     flyTo(wx, wy, Math.min(10, targetZ * 1.8));
   }, { signal });
 
-  // 搜索 41,760 本书
+  // 搜索范围包括没有进入六个聚落的书。
   searchInput.addEventListener('input', () => {
     const q = searchInput.value.trim().toLowerCase();
     clearHtml(searchDrop);
@@ -1954,8 +1883,8 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
     const prefix: number[] = [];
     const contains: number[] = [];
     for (let i = 0; i < N; i++) {
-      const t = titles[i].toLowerCase();
-      const a = authors[i].toLowerCase();
+      const t = books[i].title.toLowerCase();
+      const a = books[i].author.toLowerCase();
       if (t.startsWith(q)) prefix.push(i);
       else if (t.includes(q) || a.includes(q)) contains.push(i);
       if (prefix.length >= 8) break;
@@ -1973,8 +1902,8 @@ function setupFullAtlas(root: HTMLElement, signal: AbortSignal) {
       const btn = createEl('button');
       btn.type = 'button';
       btn.append(
-        createEl('span', undefined, `《${titles[bi]}》`),
-        createEl('small', undefined, `${authors[bi]} · ${counts[bi]}评`),
+        createEl('span', undefined, `《${books[bi].title}》`),
+        createEl('small', undefined, `${books[bi].author} · ${books[bi].reviews}评`),
       );
       btn.addEventListener('click', () => {
         searchInput.value = '';
