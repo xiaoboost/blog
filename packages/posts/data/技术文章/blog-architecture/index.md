@@ -2,6 +2,7 @@
 title: 博客架构介绍
 pathname: posts/blog-architecture
 create: 2022/05/15
+update: 2024/05/08
 description: 如你所见，这又是篇介绍我怎么折腾博客架构的文章。
 tags: 前端技术
 lsp: true

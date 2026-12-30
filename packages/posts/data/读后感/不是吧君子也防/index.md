@@ -2,6 +2,7 @@
 title: 好钢用在了刀背上
 pathname: posts/junzi-yefang
 create: 2023/09/12
+update: 2024/04/06
 description: 《不是吧君子也防》，作者应该好好想想自己擅长的是什么，然后由此来构思剧情。
 tags: 
   - 书边碎笔
