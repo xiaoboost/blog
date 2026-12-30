@@ -15,6 +15,7 @@ import { PostLoader } from '../plugins/post-loader';
 import { RawLoader } from '../plugins/raw-loader';
 import { Resolver } from '../plugins/resolver';
 import { ScriptLoader } from '../plugins/script-loader';
+import { ServerReact } from '../plugins/server-react';
 import { SiteDiscovery } from '../plugins/site-discovery';
 import { SourceLocation } from '../plugins/source-location';
 import { getCoreRoot } from '../utils';
@@ -81,6 +82,7 @@ export async function applyPlugin(builder: Builder) {
 
   // 主构建器插件
   if (!builder.isChild()) {
+    ServerReact({ production: isProduction || (opt.watch && !opt.debug) }).apply(builder);
     Cname().apply(builder);
     SiteDiscovery().apply(builder);
     AssetExtractor().apply(builder);
