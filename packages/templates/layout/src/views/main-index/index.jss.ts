@@ -79,8 +79,10 @@ export default createStyles({
     },
     '& $postsListItemFooter': {
       fontSize: FontSizeSm,
+      lineHeight: 1.5,
       marginTop: 12,
       display: 'flex',
+      alignItems: 'center',
 
       '& $postsListItemFooterIcon': {
         marginRight: 4,

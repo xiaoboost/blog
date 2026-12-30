@@ -55,6 +55,8 @@ export default createStyles({
       phone: {
         marginLeft: `${-1 * SmallIndent}px`,
         marginRight: `${-1 * SmallIndent}px`,
+        backgroundColor: CodeBg,
+        borderRadius: RadiusMd,
       },
     }),
 
@@ -72,6 +74,14 @@ export default createStyles({
       lineHeight: 1,
       whiteSpace: 'nowrap',
       userSelect: 'none',
+      ...createMediaStyles({
+        phone: {
+          position: 'static',
+          display: 'flex',
+          justifyContent: 'flex-end',
+          paddingRight: '6px',
+        },
+      }),
     },
     '& $codeBlockLabel': {
       pointerEvents: 'none',
