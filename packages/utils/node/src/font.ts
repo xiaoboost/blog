@@ -1,16 +1,64 @@
 import { Buffer } from 'buffer';
+import { createHash } from 'crypto';
 import fs from 'fs/promises';
 import type {
   AssetData,
   IFontBucket,
   IFontBucketBuildOptions,
   IFontBucketOptions,
+  RuntimeContext,
 } from '@blog/types';
 import subsetFont from 'subset-font';
 import { normalize } from './path';
 import { toPinyin } from './string';
 
+const subsetOptions = { targetFormat: 'woff2', noLayoutClosure: true } as const;
+
+interface FontData {
+  content: Buffer;
+  digest?: string;
+}
+
+interface FontCache {
+  files: Map<string, FontData & { version: string }>;
+  subsets: Map<string, Buffer>;
+}
+
+/** 同一轮的并发请求共享一次操作，失败后允许重试。 */
+function requestOnce<T>(pending: Map<string, Promise<T>>, key: string, load: () => Promise<T>) {
+  let request = pending.get(key);
+
+  if (!request) {
+    request = load().catch((error) => {
+      pending.delete(key);
+      throw error;
+    });
+    pending.set(key, request);
+  }
+
+  return request;
+}
+
 export class FontBucket implements IFontBucket {
+  /** 跨轮只保留上一轮使用过的文件和子集。请求、页面路径和样式均不跨轮复用。 */
+  static createCache(getAccessor?: RuntimeContext['getAccessor']) {
+    const storage = getAccessor?.<FontCache>('font-bucket:cache');
+    const saved = storage?.get();
+    // 旧 Map 和普通对象会引用创建它们的 VM。只沿用 Buffer，索引在本轮重建。
+    const previous: FontCache = { files: new Map(), subsets: new Map(saved?.subsets) };
+    saved?.files.forEach((file, path) => previous.files.set(path, { ...file }));
+    const current: FontCache = { files: new Map(), subsets: new Map() };
+    storage?.set(current);
+
+    return {
+      previous,
+      current,
+      pendingFiles: new Map<string, Promise<FontData>>(),
+      pendingSubsets: new Map<string, Promise<Buffer>>(),
+      buffers: new WeakMap<Buffer, FontData>(),
+    };
+  }
+
   private options: IFontBucketOptions;
 
   private chars = new Set<string>();
@@ -25,7 +73,7 @@ export class FontBucket implements IFontBucket {
   /** build 后确定的字体家族名 */
   private fontName: string | null = null;
 
-  constructor(options: IFontBucketOptions) {
+  constructor(options: IFontBucketOptions, private readonly cache = FontBucket.createCache()) {
     this.options = { ...options };
   }
 
@@ -92,27 +140,8 @@ export class FontBucket implements IFontBucket {
       minify = true,
     } = options;
 
-    let fontBuffer: Buffer;
-
-    if (options.fontContent) {
-      fontBuffer = options.fontContent;
-    }
-    else if (options.fontSource && options.getFontContent) {
-      fontBuffer = await options.getFontContent(options.fontSource);
-    }
-    else if (options.fontSource) {
-      fontBuffer = await fs.readFile(options.fontSource);
-    }
-    else {
-      throw new Error('FontBucket: 需要提供 fontSource 或 fontContent 至少一个');
-    }
-
-    if (minify) {
-      this.minFont = await this.subsetFont(fontBuffer);
-    }
-    else {
-      this.minFont = fontBuffer;
-    }
+    const font = await this.loadFont();
+    this.minFont = minify ? await this.subsetFont(font) : font.content;
 
     // 字体文件名从 fontFamily 自动派生，不依赖 cssFileName
     this.fontName = toPinyin(
@@ -146,11 +175,57 @@ export class FontBucket implements IFontBucket {
     return this.fontName ?? (this.options.fontFamily ?? 'font').replace(/"/g, '');
   }
 
-  private async subsetFont(font: Buffer): Promise<Buffer> {
+  private async loadFont(): Promise<FontData> {
+    const { fontSource, fontContent, getFontContent } = this.options;
+    const {
+      previous,
+      current,
+      pendingFiles,
+      buffers,
+    } = this.cache;
+
+    // 外部传入的 Buffer 只在本轮按引用复用，下一轮重新检查内容。
+    const content = fontSource && getFontContent ? await getFontContent(fontSource) : fontContent;
+
+    if (content) {
+      let data = buffers.get(content);
+
+      if (!data) {
+        data = { content };
+        buffers.set(content, data);
+      }
+
+      return data;
+    }
+
+    if (!fontSource) {
+      throw new Error('FontBucket: 需要提供 fontSource 或 fontContent 至少一个');
+    }
+
+    const src = normalize(fontSource);
+    return requestOnce(pendingFiles, src, async () => {
+      const { mtimeMs, ctimeMs, size } = await fs.stat(src);
+      const version = `${mtimeMs}:${ctimeMs}:${size}`;
+      const cached = previous.files.get(src);
+      const file = cached?.version === version
+        ? cached
+        : { version, content: await fs.readFile(src) };
+      current.files.set(src, file);
+      return file;
+    });
+  }
+
+  private subsetFont(font: FontData): Promise<Buffer> {
+    const { previous, current, pendingSubsets } = this.cache;
+    // 摘要随文件版本保存，编辑正文时无需重新扫描整份字体。
+    font.digest ??= createHash('sha256').update(font.content).digest('hex');
     const text = Array.from(this.chars).join('') || ' ';
-    return subsetFont(font, text, {
-      targetFormat: 'woff2',
-      noLayoutClosure: true,
+    const key = JSON.stringify([font.digest, text, subsetOptions]);
+    return requestOnce(pendingSubsets, key, async () => {
+      const content = previous.subsets.get(key)
+        ?? await subsetFont(font.content, text, subsetOptions);
+      current.subsets.set(key, content);
+      return content;
     });
   }
 }

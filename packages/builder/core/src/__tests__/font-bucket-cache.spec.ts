@@ -4,6 +4,9 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
+import { GlobalKey } from '@blog/context';
+import type { getAccessor } from '@blog/context/runtime';
+import type { FontBucket } from '@blog/node';
 import { build } from 'esbuild';
 import {
   afterEach,
@@ -13,8 +16,8 @@ import {
   it,
 } from 'mocha';
 
-describe('FontBlock 原始字体缓存', () => {
-  const fontRoot = resolve(__dirname, '../../../../components/font-block');
+describe('FontBucket 字体缓存', () => {
+  const fontRoot = resolve(__dirname, '../../../../utils/node');
   const fontRequire = createRequire(join(fontRoot, 'package.json'));
   let code: string;
   let root: string;
@@ -22,15 +25,32 @@ describe('FontBlock 原始字体缓存', () => {
   let cache: Map<string, unknown>;
   let reads: number;
   let stats: number;
+  let subsets: number;
   let failRead: boolean;
+  let failSubset: boolean;
 
-  // 每轮重新创建请求表，共享字体内容缓存。
-  function nextBuild(): (src: string) => Promise<Buffer> {
-    const module = { exports: {} as any };
+  // 模拟 watch 的不同轮次，只有运行时访问器的内存跨 VM 共享。
+  function nextBuild() {
+    const module = {
+      exports: {} as { FontBucket: typeof FontBucket; getAccessor: typeof getAccessor },
+    };
     runInNewContext(code, {
       module,
       exports: module.exports,
+      [GlobalKey.Memory]: cache,
       require(name: string) {
+        if (name === 'subset-font') {
+          return async (font: Buffer, text: string) => {
+            subsets++;
+
+            if (failSubset) {
+              throw new Error('subset failed');
+            }
+
+            return Buffer.concat([font, Buffer.from(text)]);
+          };
+        }
+
         if (name === 'fs/promises') {
           return {
             stat(path: string) {
@@ -47,13 +67,30 @@ describe('FontBlock 原始字体缓存', () => {
         return fontRequire(name);
       },
     });
-    const pendingFiles = new Map<string, Promise<Buffer>>();
-    return (src) => module.exports.getFontContentBySrc(src, cache, pendingFiles);
+    const { FontBucket: Bucket, getAccessor: accessor } = module.exports;
+    const shared = Bucket.createCache(accessor);
+    return async (src: string | Buffer, text?: string) => {
+      const input = typeof src === 'string' ? { fontSource: src } : { fontContent: src };
+      const bucket = new Bucket(input, shared);
+
+      if (text) {
+        bucket.addText(text);
+      }
+
+      await bucket.build({ format: ({ path }) => path, minify: text !== undefined });
+      return bucket.getFont().content;
+    };
   }
 
   before(async () => {
     const result = await build({
-      entryPoints: [join(fontRoot, 'src/utils.ts')],
+      stdin: {
+        contents: `
+          export { FontBucket } from './src/font';
+          export { getAccessor } from '../../builder/context/src/runtime/accessor';
+        `,
+        resolveDir: fontRoot,
+      },
       bundle: true,
       packages: 'external',
       platform: 'node',
@@ -69,7 +106,9 @@ describe('FontBlock 原始字体缓存', () => {
     cache = new Map();
     reads = 0;
     stats = 0;
+    subsets = 0;
     failRead = false;
+    failSubset = false;
     await fs.writeFile(file, 'AAAA');
   });
 
@@ -79,9 +118,8 @@ describe('FontBlock 原始字体缓存', () => {
 
   it('同轮并发只检查、读取一次；跨轮未变化复用同一个 Buffer', async () => {
     const get = nextBuild();
-    const first = get(file);
-    assert.equal(get(file), first);
-    const content = await first;
+    const [content, second] = await Promise.all([get(file), get(file)]);
+    assert.equal(second, content);
     assert.equal(await get(file), content);
     assert.equal(stats, 1);
     assert.equal(reads, 1);
@@ -118,5 +156,38 @@ describe('FontBlock 原始字体缓存', () => {
     failRead = false;
     assert.equal((await nextBuild()(file)).toString(), 'AAAA');
     assert.equal(reads, 2);
+  });
+
+  it('按字体内容和实际收集的字符复用子集，同一轮合并并发转换', async () => {
+    const get = nextBuild();
+    const [first, second] = await Promise.all([get(file, 'AAB'), get(file, 'AB')]);
+    assert.equal(first, second);
+    assert.equal(subsets, 1);
+
+    const again = nextBuild();
+    assert.equal(await again(Buffer.from('AAAA'), 'AB'), first);
+    assert.equal((await again(file, 'AC')).toString(), 'AAAAAC');
+    assert.equal((await again(Buffer.from('BBBB'), 'AB')).toString(), 'BBBBAB');
+    assert.equal(subsets, 3);
+    assert.equal(reads, 1);
+  });
+
+  it('更换原字体后，同一路径和文字也需要重新生成', async () => {
+    await nextBuild()(file, 'ABC');
+    await fs.writeFile(file, 'CHANGED');
+    assert.equal((await nextBuild()(file, 'ABC')).toString(), 'CHANGEDABC');
+    assert.equal(subsets, 2);
+  });
+
+  it('子集化失败后可以重试，未使用的子集不再保留', async () => {
+    const get = nextBuild();
+    failSubset = true;
+    await assert.rejects(get(file, 'A'), /subset failed/);
+    failSubset = false;
+    const first = await get(file, 'A');
+    assert.equal(await nextBuild()(file, 'A'), first);
+    await nextBuild()(file, 'B');
+    assert.notEqual(await nextBuild()(file, 'A'), first);
+    assert.equal(subsets, 4);
   });
 });

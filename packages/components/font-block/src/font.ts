@@ -1,11 +1,6 @@
 import { onBuildWithRender } from '@blog/context/runtime';
 import type { IPage } from '@blog/types';
-import {
-  getFontContentBySrc,
-  getFontFamily,
-  resolveFontPath,
-  type FontFileCache,
-} from './utils';
+import { getFontFamily, resolveFontPath } from './utils';
 
 interface FontBlockInput {
   src: string;
@@ -22,13 +17,10 @@ interface FontBlockData {
 /** 收集字体块文字、构建页面字体并提供类名 */
 export const useFontBlock = onBuildWithRender<FontBlockInput, string>(({
   hooks,
-  getAccessor,
   resolve,
   addWatchFiles,
 }) => {
   const pageFonts = new WeakMap<IPage, Map<string, FontBlockData>>();
-  const pendingFiles = new Map<string, Promise<Buffer>>();
-  const fileCache = getAccessor('font-block:source', () => new Map<string, FontFileCache>()).get();
 
   // 排在模板字体之前，保持页面 CSS 和 preload 的顺序。
   hooks.beforeBuild.tapPromise({ name: 'font-block', stage: -100 }, async ({ pages, rename }) => {
@@ -42,8 +34,7 @@ export const useFontBlock = onBuildWithRender<FontBlockInput, string>(({
       const families: string[] = [];
 
       for (const data of fonts.values()) {
-        const content = await getFontContentBySrc(data.src, fileCache, pendingFiles);
-        const bucket = page.ensureFontBucket(data.family, content);
+        const bucket = page.ensureFontBucket(data.family, data.src);
 
         bucket.addText(...data.text);
         families.push(data.family);

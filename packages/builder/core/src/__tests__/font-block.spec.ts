@@ -181,24 +181,32 @@ describe('FontBlock 构建与渲染', () => {
     assert.equal(ctx.page.getAssets().length, 3);
   });
 
-  it('新一轮重新收集文字，继续复用访问器里的原始字体缓存', async () => {
+  it('新一轮重新收集文字，相同子集可以复用，页面链接仍然各自生成', async () => {
     const memory = new Map<string, unknown>();
     const first = await nextBuild(memory);
     const firstPage = first.context();
     first.render({ src: source, text: 'OLD' }, firstPage);
     await buildFonts(first, firstPage);
-    const cache = memory.get('var::font-block:source') as Map<string, { content: Buffer }>;
-    const content = cache.get(normalize(source))!.content;
+    const original = firstPage.page.getFontBucket('lato-regular').getFont();
 
     const second = await nextBuild(memory);
     assert.throws(() => second.render({ src: source, text: 'OLD' }, {
       ...firstPage, isPreBuild: false,
     }), /未在预渲染中收集字体/);
     const secondPage = second.context();
+    const otherPage = second.context('/other/');
     second.render({ src: source, text: 'NEW' }, secondPage);
-    await buildFonts(second, secondPage);
+    second.render({ src: source, text: 'OLD' }, otherPage);
+    await buildFonts(second, secondPage, otherPage);
     assert.equal(chars(secondPage), 'ENW');
-    assert.equal(cache.get(normalize(source))!.content, content);
+    const updated = secondPage.page.getFontBucket('lato-regular').getFont();
+    assert.notDeepEqual(updated.content, original.content);
+    const reused = otherPage.page.getFontBucket('lato-regular').getFont();
+    assert.equal(reused.content, original.content);
+    assert.equal(reused.path, '/other/lato-regular.woff2');
+    assert.equal(otherPage.page.getPreloads()[0].href, reused.path);
+    const css = otherPage.page.getAssets().find((asset) => asset.path.endsWith('.css'));
+    assert.ok(css?.content.includes(reused.path));
   });
 
   it('正式渲染不能补登记字体，缺少渲染上下文时仍然报错', async () => {
