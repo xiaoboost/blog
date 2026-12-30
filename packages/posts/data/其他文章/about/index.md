@@ -1,6 +1,7 @@
 ---
 title: 关于我
 create: 2020/05/01
+update: 2020/05/01
 pathname: posts/about
 public: false
 toc: false

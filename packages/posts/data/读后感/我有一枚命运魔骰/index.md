@@ -2,6 +2,7 @@
 title: 规则交织的世界
 pathname: posts/mingyun-motou
 create: 2023/10/14
+update: 2024/04/06
 description: 《我有一枚命运魔骰》，神秘学、规则怪谈、修仙体系的杂糅作品。
 tags: 书边碎笔
 toc: false

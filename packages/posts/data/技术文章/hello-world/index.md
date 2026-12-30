@@ -2,6 +2,7 @@
 title: 重写博客
 pathname: posts/hello-world
 create: 2020/05/02
+update: 2021/05/04
 description: 抽空把博客重写了，这里是新博客的一些碎碎念。
 tags: 网站说明
 ---

@@ -2,6 +2,7 @@
 title: 缺乏细节的平庸之作
 pathname: posts/lingshi-jinrong
 create: 2022/09/28
+update: 2026/01/12
 description: 《第四次灵石金融危机》，细节的缺失意味着作品内部的很多逻辑是无法成立的。
 tags: 
   - 书边碎笔
