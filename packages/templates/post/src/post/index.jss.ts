@@ -21,6 +21,7 @@ import {
   ParagraphIndent,
   createHeadStyles,
   getHeadSelector,
+  createMediaStyles,
   createMediaStylesByTemplate,
 } from '@blog/styles/compile';
 import { PrimaryTitleFont, SecondaryTitleFont } from '../constant';
@@ -81,10 +82,15 @@ export default createStyles({
       alignItems: 'center',
       borderBottom: `1px solid ${BorderPrimary}`,
 
-      ...createMediaStylesByTemplate(
-        (width) => ({ margin: `0 ${width}px` }),
-        { pc: indent, phone: smallIndent },
-      ),
+      ...createMediaStyles({
+        pc: { margin: `0 ${indent}px` },
+        phone: {
+          margin: `0 ${smallIndent}px`,
+          padding: '12px 0',
+          flexWrap: 'wrap',
+          gap: '4px 16px',
+        },
+      }),
     },
     '& $postHeaderTitle': {
       fontFamily: `${PrimaryTitleFont.fontFamily},${FontHeading}`,
@@ -96,6 +102,14 @@ export default createStyles({
       padding: '12px 0',
       whiteSpace: 'wrap',
       width: 'calc(100% - 100px)',
+      ...createMediaStyles({
+        phone: {
+          width: 'auto',
+          padding: '0',
+          fontSize: 'clamp(22px, 7vw, 28px)',
+          overflowWrap: 'anywhere',
+        },
+      }),
     },
     '& $postHeaderCreate': {
       color: TextTertiary,
