@@ -1,4 +1,3 @@
-import { readFile, stat } from 'fs/promises';
 import {
   dirname,
   isAbsolute,
@@ -9,11 +8,6 @@ import {
 import { normalize, isRootDirectory, toPinyin } from '@blog/node';
 import type { RuntimeContext } from '@blog/types';
 import React from 'react';
-
-export interface FontFileCache {
-  version: string;
-  content: Buffer;
-}
 
 /** 获取字体路径 */
 export function resolveFontPath(src: string, options: {
@@ -88,34 +82,4 @@ export function getFontFamily(fontPath: string, used: ReadonlySet<string>) {
   }
 
   return family;
-}
-
-/** 同轮合并读取请求，跨轮按文件版本复用内容 */
-export function getFontContentBySrc(
-  src: string,
-  fileCache: Map<string, FontFileCache>,
-  pendingFiles: Map<string, Promise<Buffer>>,
-): Promise<Buffer> {
-  let content = pendingFiles.get(src);
-
-  if (!content) {
-    content = stat(src).then(async ({ mtimeMs, ctimeMs, size }) => {
-      const version = `${mtimeMs}:${ctimeMs}:${size}`;
-      const cached = fileCache.get(src);
-
-      if (cached?.version === version) {
-        return cached.content;
-      }
-
-      const buffer = await readFile(src);
-      fileCache.set(src, { version, content: buffer });
-      return buffer;
-    }).catch((error) => {
-      fileCache.delete(src);
-      throw error;
-    });
-    pendingFiles.set(src, content);
-  }
-
-  return content;
 }

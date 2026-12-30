@@ -1,3 +1,4 @@
+import { getAccessor } from '@blog/context/runtime';
 import { FontBucket, normalize } from '@blog/node';
 import type {
   AssetData,
@@ -10,6 +11,9 @@ import type {
   StyleAssetData,
   IBuildFontsOptions,
 } from '@blog/types';
+
+// 每轮构建加载一次模块，所有 Site 和 Page 共享本轮字体请求。
+const fontCache = FontBucket.createCache(getAccessor);
 
 export abstract class ResourceSet implements IResourceSet {
   #links = new Map<string, LinkAssetData>();
@@ -67,11 +71,16 @@ export abstract class ResourceSet implements IResourceSet {
     return this.#preloads.slice();
   }
 
-  ensureFontBucket(family: string, source: Buffer, options?: IFontBucketConfig): IFontBucket {
+  ensureFontBucket(
+    family: string,
+    source: string | Buffer,
+    options?: IFontBucketConfig,
+  ): IFontBucket {
     let bucket = this.#fontBuckets.get(family);
 
     if (!bucket) {
-      bucket = new FontBucket({ ...options, fontContent: source, fontFamily: family });
+      const input = typeof source === 'string' ? { fontSource: source } : { fontContent: source };
+      bucket = new FontBucket({ ...options, ...input, fontFamily: family }, fontCache);
       this.#fontBuckets.set(family, bucket);
     }
 

@@ -103,7 +103,11 @@ export interface IResourceSet {
   getPreloads(): PreloadAssetData[];
 
   /** 获取或创建字体桶 */
-  ensureFontBucket(family: string, source: Buffer, options?: IFontBucketConfig): IFontBucket;
+  ensureFontBucket(
+    family: string,
+    source: string | Buffer,
+    options?: IFontBucketConfig,
+  ): IFontBucket;
   /** 获取已有的字体桶 */
   getFontBucket(family: string): IFontBucket;
   /** 获取所有字体桶 */
