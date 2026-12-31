@@ -1,12 +1,12 @@
 import type {
-  DefineUtilsOptions,
+  DefineResourcesOptions,
   LinkAssetData,
   PreloadAssetData,
   ScriptAssetData,
   StyleAssetData,
   TemplateAsset,
+  TemplateResources,
   TemplateScriptAsset,
-  TemplateUtils,
 } from '@blog/types';
 import { mergeBrowserConfig } from '../browser-config';
 
@@ -50,10 +50,10 @@ function getKey(asset: TemplateAsset): string {
 /**
  * 收集模板资源引用
  */
-export function defineUtils(
+export function defineResources(
   assets: readonly TemplateAsset[] = [],
-  { browserConfig = {} }: DefineUtilsOptions = {},
-): TemplateUtils {
+  { browserConfig = {} }: DefineResourcesOptions = {},
+): TemplateResources {
   const references = assets.map(copyReference);
   const getAssetReferences = (): TemplateAsset[] => {
     const result = new Map<string, TemplateAsset>();
@@ -129,9 +129,9 @@ export function defineUtils(
 }
 
 /** 合并资源配置 */
-export function mergeUtils(...utils: TemplateUtils[]): TemplateUtils {
-  return defineUtils(utils.flatMap((item) => item.getAssetReferences()), {
-    browserConfig: mergeBrowserConfig(...utils.map((item) => item.getBrowserConfig())),
+export function mergeResources(...resources: TemplateResources[]): TemplateResources {
+  return defineResources(resources.flatMap((item) => item.getAssetReferences()), {
+    browserConfig: mergeBrowserConfig(...resources.map((item) => item.getBrowserConfig())),
   });
 }
 

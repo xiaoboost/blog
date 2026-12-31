@@ -86,12 +86,12 @@ async function buildPosts(posts: ReturnType<typeof createPost>[]) {
 
               return {
                 contents: `
-                  import { defineUtils } from '@blog/context/runtime';
+                  import { defineResources } from '@blog/context/runtime';
                   const data = ${JSON.stringify(posts)};
                   export default data.map((data) => ({
                     data,
                     Component: () => null,
-                    utils: defineUtils(),
+                    resources: defineResources(),
                   }));
                 `,
                 resolveDir: args.pluginData,

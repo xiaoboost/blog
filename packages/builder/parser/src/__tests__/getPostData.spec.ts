@@ -14,7 +14,7 @@ describe('getPostData', () => {
     expect(data.pathname).eq('posts/test');
     expect(data.public).false;
     expect(data).not.have.property('ast');
-    expect(data).not.have.property('utils');
+    expect(data).not.have.property('resources');
   });
 
   it('日期按 UTC 解析，不受构建机时区影响', async () => {

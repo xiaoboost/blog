@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, it } from '@blog/test-toolkit';
 import type { BuildContext } from '@blog/types';
 import { BrowserConfigGlobalKey, BrowserConfigReadyEvent } from '../../../../builder/context/src/runtime/browser-config';
-import { defineUtils, mergeUtils } from '../../../../builder/context/src/runtime/hook/assets';
+import { defineResources, mergeResources } from '../../../../builder/context/src/runtime/hook/assets';
 import { emitBrowserConfig } from '../../../../builder/generator/src/browser-config';
 import { Page } from '../../../../builder/generator/src/model/page';
 
@@ -23,14 +23,14 @@ const output = {
 };
 
 describe('页面浏览器配置', () => {
-  it('utils 合并配置但不把按需资源加入首屏引用，各页面追加互不污染', () => {
-    const template = defineUtils(['/player.js'], {
+  it('mergeResources 合并配置但不把按需资源加入首屏引用，各页面追加互不污染', () => {
+    const template = defineResources(['/player.js'], {
       browserConfig: { lazyScripts: { export: ['/export.js'] } },
     });
-    const component = defineUtils([], {
+    const component = defineResources([], {
       browserConfig: { lazyScripts: { editor: ['/editor.js'] } },
     });
-    const combined = mergeUtils(template, component, template);
+    const combined = mergeResources(template, component, template);
     assert.deepEqual(combined.getAssetNames(), ['/player.js']);
     assert.deepEqual(combined.getBrowserConfig(), {
       lazyScripts: { export: ['/export.js'], editor: ['/editor.js'] },
@@ -42,7 +42,7 @@ describe('页面浏览器配置', () => {
     first.addBrowserConfig({ lazyScripts: { own: ['/own.js'] } });
     assert.equal(second.getBrowserConfig().lazyScripts?.own, undefined);
     assert.equal(template.getBrowserConfig().lazyScripts?.own, undefined);
-    assert.throws(() => mergeUtils(template, defineUtils([], {
+    assert.throws(() => mergeResources(template, defineResources([], {
       browserConfig: { lazyScripts: { export: ['/another.js'] } },
     })), /名称冲突/);
   });

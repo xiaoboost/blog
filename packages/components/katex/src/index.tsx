@@ -1,4 +1,4 @@
-import { defineUtils } from '@blog/context/runtime';
+import { defineResources } from '@blog/context/runtime';
 import { default as Katex, type KatexOptions } from 'katex';
 
 import styles from './index.jss';
@@ -46,4 +46,4 @@ export function MathInline({ children, options }: Props) {
   );
 }
 
-export const utils = defineUtils(assets);
+export const resources = defineResources(assets);

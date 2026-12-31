@@ -1,4 +1,4 @@
-import { defineUtils } from '@blog/context/runtime';
+import { defineResources } from '@blog/context/runtime';
 import { stringifyClass } from '@xiao-ai/utils';
 import React, { useId } from 'react';
 
@@ -60,4 +60,4 @@ export function TextGloss({
   );
 }
 
-export const utils = defineUtils(assets);
+export const resources = defineResources(assets);

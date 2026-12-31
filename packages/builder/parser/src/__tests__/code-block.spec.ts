@@ -123,12 +123,12 @@ describe('remark TS code block', () => {
   it('文章编译传递 LSP 配置，资源收集识别插件生成的 import', async () => {
     const content = `$x$\n\n${fence('ts')}\n\n${fence('ts?lsp=false')}`;
     const post = await compilePost(content, 'lsp: true\n');
-    expect(post.utils.getAssetNames()).deep.eq(['@blog/template-post', '@blog/mdx-code-block-typescript', '@blog/mdx-katex']);
+    expect(post.resources.getAssetNames()).deep.eq(['@blog/template-post', '@blog/mdx-code-block-typescript', '@blog/mdx-katex']);
     expect(components(post.data.ast)).length(1);
     expect(post.code).contain('<MathInline>');
     expect(post.code).contain('<TsCodeBlock');
     expect(post.code).contain('_components.pre');
     const plain = await compilePost(fence('ts?lsp=false'), 'lsp: true\n');
-    expect(plain.utils.getAssetNames()).deep.eq(['@blog/template-post']);
+    expect(plain.resources.getAssetNames()).deep.eq(['@blog/template-post']);
   });
 });

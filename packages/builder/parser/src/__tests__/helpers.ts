@@ -1,5 +1,5 @@
 import { runInNewContext } from 'vm';
-import { defineUtils, mergeUtils } from '@blog/context/runtime';
+import { defineResources, mergeResources } from '@blog/context/runtime';
 import type { PostExportData, TemplateAsset } from '@blog/types';
 import {
   JsxEmit,
@@ -18,7 +18,7 @@ export async function compilePost(
   content: string,
   meta = '',
   format = false,
-  resources: Record<string, TemplateAsset[]> = {},
+  assetsBySource: Record<string, TemplateAsset[]> = {},
 ) {
   const code = await transform(postSource(content, meta), '/test/post.mdx', format);
   const js = transpileModule(code, {
@@ -38,16 +38,16 @@ export async function compilePost(
       }
 
       if (source === '@blog/context/runtime') {
-        return { mergeUtils, defineUtils };
+        return { mergeResources, defineResources };
       }
 
       if (source.startsWith('assets:') || /\.script(?:\.[cm]?[jt]s)?$/.test(source)) {
-        return { __esModule: true, default: resources[source] ?? [] };
+        return { __esModule: true, default: assetsBySource[source] ?? [] };
       }
 
-      return new Proxy({ utils: defineUtils(resources[source] ?? [source]) }, {
+      return new Proxy({ resources: defineResources(assetsBySource[source] ?? [source]) }, {
         get(target, key) {
-          return key === 'utils' ? target.utils : `${source}.${String(key)}`;
+          return key === 'resources' ? target.resources : `${source}.${String(key)}`;
         },
       });
     },

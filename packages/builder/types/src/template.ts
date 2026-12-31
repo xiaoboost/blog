@@ -19,13 +19,13 @@ export type TemplateAsset =
   | StyleAssetData
   | TemplateScriptAsset;
 
-/** 模板辅助函数的配置选项 */
-export interface DefineUtilsOptions {
+/** 模板资源声明的配置选项 */
+export interface DefineResourcesOptions {
   browserConfig?: BrowserConfig;
 }
 
-/** 模板辅助函数 */
-export interface TemplateUtils {
+/** 模板的资源引用和浏览器配置 */
+export interface TemplateResources {
   /** 获取当前页面配置 */
   getBrowserConfig(): BrowserConfig;
   /** 添加预加载资源 */

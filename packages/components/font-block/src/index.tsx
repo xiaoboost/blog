@@ -1,4 +1,4 @@
-import { defineUtils } from '@blog/context/runtime';
+import { defineResources } from '@blog/context/runtime';
 import { stringifyClass } from '@xiao-ai/utils';
 import React from 'react';
 import { useFontBlock } from './font';
@@ -117,4 +117,4 @@ export function FontBlock(props: FontBlockProps) {
   );
 }
 
-export const utils = defineUtils(script);
+export const resources = defineResources(script);

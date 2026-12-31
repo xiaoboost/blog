@@ -1,6 +1,6 @@
 import './slide/collect/plugin';
 
-import { defineUtils } from '@blog/context/runtime';
+import { defineResources } from '@blog/context/runtime';
 import assets from './index.script';
 
 export { Slide } from './slide/slide';
@@ -13,4 +13,4 @@ export * from './typo';
 export * from './layout';
 export * from './animation';
 
-export const utils = defineUtils(assets);
+export const resources = defineResources(assets);

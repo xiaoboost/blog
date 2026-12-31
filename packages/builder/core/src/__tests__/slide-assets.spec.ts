@@ -47,11 +47,11 @@ describe('Slide 自动资源入口', () => {
     return result!.contents as string;
   }
 
-  it('文章解析后注入带输出目录的 glob 导入，并合并进 utils', async () => {
+  it('文章解析后注入带输出目录的 glob 导入，并合并进 resources', async () => {
     const code = await compile('slide');
     const request = code.match(/import __slideAssets from ["']([^"']+)["']/)?.[1];
     assert.ok(request?.startsWith('assets:./**/*.{script,jss}.ts?outDir=posts%2F2026%2F'));
-    assert.match(code, /defineUtils\(__slideAssets\)/);
+    assert.match(code, /defineResources\(__slideAssets\)/);
     assert.match(code, /样例/);
     assert.match(code, /正文/);
     assert.equal(await compile('slide'), code, '缓存命中时不重复注入');
@@ -69,13 +69,13 @@ describe('Slide 自动资源入口', () => {
   it('普通文章不自动扫描，但可以手写公共 assets: 导入', async () => {
     assert.doesNotMatch(await compile('post'), /assets:/);
     const code = await compile('post', "import pageAssets from 'assets:./styles/*.jss.ts';\n\n# 正文");
-    assert.match(code, /defineUtils\(pageAssets\)/);
+    assert.match(code, /defineResources\(pageAssets\)/);
     assert.doesNotMatch(code, /__slideAssets/);
   });
 
   it('生成的绑定避开作者已有变量，代码块中的相同文本不影响正文', async () => {
     const code = await compile('slide', 'export const __slideAssets = 42;\n\n```ts\nconst example = "assets:";\n```');
-    assert.match(code, /defineUtils\(__slideAssets_\)/);
+    assert.match(code, /defineResources\(__slideAssets_\)/);
     assert.match(code, /const __slideAssets = 42/);
   });
 });

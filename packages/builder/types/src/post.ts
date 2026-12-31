@@ -1,7 +1,7 @@
 import type { Root } from 'mdast';
 import type { FC } from 'react';
 
-import type { TemplateUtils } from './template';
+import type { TemplateResources } from './template';
 
 /** 文章原始数据 */
 export interface PostMeta {
@@ -85,8 +85,8 @@ export interface PostData extends PostBasicData {
 export interface PostExportData {
   /** 文章数据 */
   data: PostBasicData;
-  /** 文章工具方法 */
-  utils: TemplateUtils;
+  /** 合并模板、组件和文章自身声明的资源 */
+  resources: TemplateResources;
 }
 
 /** 包含渲染函数的文章导出数据 */

@@ -1,11 +1,11 @@
-import { defineUtils, mergeUtils, withScriptOptions } from '@blog/context/runtime';
+import { defineResources, mergeResources, withScriptOptions } from '@blog/context/runtime';
 import { describe, expect, it } from '@blog/test-toolkit';
 import type { TemplateAsset } from '@blog/types';
 
 describe('模板资源引用', () => {
   it('通用 link 保留完整地址，按 rel、href、type 去重且不会被归为样式', () => {
     const href = 'https://example.com/rss.xml?lang=zh&limit=20';
-    const site = defineUtils([
+    const site = defineResources([
       {
         rel: 'alternate',
         href,
@@ -15,7 +15,7 @@ describe('模板资源引用', () => {
       { href, as: 'fetch' },
       { href },
     ]);
-    const page = defineUtils([
+    const page = defineResources([
       {
         rel: 'alternate',
         href,
@@ -25,7 +25,7 @@ describe('模板资源引用', () => {
       { rel: 'alternate', href, type: 'application/atom+xml' },
       { rel: 'help', href },
     ]);
-    const merged = mergeUtils(site, page, page);
+    const merged = mergeResources(site, page, page);
     expect(merged.getLinks()).deep.eq([
       {
         rel: 'alternate',
@@ -51,17 +51,17 @@ describe('模板资源引用', () => {
       '/image.png',
       '/layout.js',
     ];
-    const utils = defineUtils(paths);
-    expect(utils.getScripts()).deep.eq([{ src: '/layout.js' }]);
-    expect(utils.getStyles()).deep.eq([{ href: '/layout.css' }]);
-    expect(utils.getPreScripts()).deep.eq([]);
-    expect(utils.getAssetNames()).deep.eq(paths.slice(0, -1));
-    expect(defineUtils().getAssetNames()).deep.eq([]);
+    const resources = defineResources(paths);
+    expect(resources.getScripts()).deep.eq([{ src: '/layout.js' }]);
+    expect(resources.getStyles()).deep.eq([{ href: '/layout.css' }]);
+    expect(resources.getPreScripts()).deep.eq([]);
+    expect(resources.getAssetNames()).deep.eq(paths.slice(0, -1));
+    expect(defineResources().getAssetNames()).deep.eq([]);
   });
 
   it('显式配置覆盖普通引用，合并后 head 脚本不回到 body，预加载不会变成样式标签', () => {
-    const base = defineUtils(['/shared.js', '/shared.css']);
-    const configured = defineUtils([
+    const base = defineResources(['/shared.js', '/shared.css']);
+    const configured = defineResources([
       {
         src: '/shared.js',
         position: 'head',
@@ -73,7 +73,7 @@ describe('模板资源引用', () => {
       { href: '/font.woff2', as: 'font', media: 'print' },
       { href: '/font.woff2', as: 'font', media: 'screen' },
     ]);
-    const merged = mergeUtils(base, configured, base, configured);
+    const merged = mergeResources(base, configured, base, configured);
     expect(merged.getScripts()).deep.eq([]);
     expect(merged.getPreScripts()).deep.eq([{ src: '/shared.js', defer: true, crossOrigin: 'anonymous' }]);
     expect(merged.getStyles()).deep.eq([{ href: '/shared.css', media: 'print' }]);
@@ -94,11 +94,11 @@ describe('模板资源引用', () => {
       '/font.woff2',
       '/image.png',
     ];
-    const utils = defineUtils(withScriptOptions(paths, { position: 'head', type: 'module' }));
-    expect(utils.getPreScripts()).deep.eq([{ src: paths[0], type: 'module' }]);
-    expect(utils.getScripts()).deep.eq([]);
-    expect(utils.getStyles()).deep.eq([{ href: paths[1] }]);
-    expect(utils.getAssetNames()).deep.eq(paths);
+    const resources = defineResources(withScriptOptions(paths, { position: 'head', type: 'module' }));
+    expect(resources.getPreScripts()).deep.eq([{ src: paths[0], type: 'module' }]);
+    expect(resources.getScripts()).deep.eq([]);
+    expect(resources.getStyles()).deep.eq([{ href: paths[1] }]);
+    expect(resources.getAssetNames()).deep.eq(paths);
   });
 
   it('替换路径保留标签配置并同步预加载，调用方修改快照不影响原引用', () => {
@@ -106,17 +106,17 @@ describe('模板资源引用', () => {
       { src: '/old.js', position: 'head', async: true },
       { href: '/old.js', as: 'script' },
     ];
-    const utils = defineUtils(references);
+    const resources = defineResources(references);
     (references[0] as { src: string }).src = '/outside.js';
-    (utils.getAssetReferences()[0] as { src: string }).src = '/snapshot.js';
-    utils.getPreScripts()[0].async = false;
-    utils.replaceAssetName('/old.js', '/new.js');
-    expect(utils.getPreScripts()).deep.eq([{ src: '/new.js', async: true }]);
-    expect(utils.getPreloadAssets()).deep.eq([{ href: '/new.js', as: 'script' }]);
-    utils.insertAssetNames('/first.css');
-    utils.addAssetNames('/last.css');
-    utils.addPreloadAssets({ href: '/font.woff2', as: 'font' });
-    expect(utils.getAssetNames()).deep.eq([
+    (resources.getAssetReferences()[0] as { src: string }).src = '/snapshot.js';
+    resources.getPreScripts()[0].async = false;
+    resources.replaceAssetName('/old.js', '/new.js');
+    expect(resources.getPreScripts()).deep.eq([{ src: '/new.js', async: true }]);
+    expect(resources.getPreloadAssets()).deep.eq([{ href: '/new.js', as: 'script' }]);
+    resources.insertAssetNames('/first.css');
+    resources.addAssetNames('/last.css');
+    resources.addPreloadAssets({ href: '/font.woff2', as: 'font' });
+    expect(resources.getAssetNames()).deep.eq([
       '/first.css',
       '/new.js',
       '/last.css',

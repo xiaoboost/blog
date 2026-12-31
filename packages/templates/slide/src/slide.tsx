@@ -9,7 +9,7 @@ interface SlidePageProps extends LayoutProps {
 }
 
 export function SlidePage(props: SlidePageProps) {
-  const { post: { utils, data, Component } } = props;
+  const { post: { resources, data, Component } } = props;
   const coverImage = props.coverImage ?? (data.coverImage
     ? resolve(dirname(data.filePath), data.coverImage)
     : undefined);
@@ -18,7 +18,7 @@ export function SlidePage(props: SlidePageProps) {
     <Layout
       {...props}
       coverImage={coverImage}
-      assets={utils.getAssetReferences()}
+      assets={resources.getAssetReferences()}
       description={data.description}
       keywords={data.tags.map(({ name }) => name)}
       publishedTime={data.create}
