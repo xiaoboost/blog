@@ -13,7 +13,7 @@ export function Footer() {
         Github Pages
       </a>
       <span style={{ fontSize: '110%' }}> © </span>
-      <span>Since 2020</span>
+      <span>Since 2014</span>
     </footer>
   );
 }
