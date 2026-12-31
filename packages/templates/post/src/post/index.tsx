@@ -20,7 +20,7 @@ export interface PostProps extends LayoutProps {
 }
 
 export function Post(props: PostProps) {
-  const { post: { utils, data, Component } } = props;
+  const { post: { resources, data, Component } } = props;
   const coverImage = props.coverImage ?? (data.coverImage
     ? resolve(dirname(data.filePath), data.coverImage)
     : undefined);
@@ -30,7 +30,7 @@ export function Post(props: PostProps) {
     <Layout
       {...props}
       coverImage={coverImage}
-      assets={utils.getAssetReferences()}
+      assets={resources.getAssetReferences()}
       description={data.description}
       keywords={data.tags.map(({ name }) => name)}
       publishedTime={data.create}

@@ -425,7 +425,7 @@ import playerAssets from './slide.script';
 import exportAssets from './export/export-pdf.script';
 
 // 在导出资源时声明异步加载的部分
-export const utils = defineUtils(playerAssets, {
+export const resources = defineResources(playerAssets, {
   browserConfig: {
     lazyScripts: {
       'slide.export': exportAssets,

@@ -15,7 +15,7 @@ describe('parser stages', () => {
     expect(exportedData).deep.eq(data);
     expect(ast.type).eq('root');
     expect(post.code).contain('@blog/template-custom');
-    expect(post.code).contain('export const utils');
+    expect(post.code).contain('export const resources');
     expect(post.code).contain('export const data');
   });
 
@@ -24,7 +24,7 @@ describe('parser stages', () => {
     expect(code).contain('<MathInline>');
     expect(code).contain('<TsCodeBlock');
     expect(code).not.contain('@blog/template-');
-    expect(code).not.contain('export const utils');
+    expect(code).not.contain('export const resources');
     expect(code).not.contain('export const data');
   });
 

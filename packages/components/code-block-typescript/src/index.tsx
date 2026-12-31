@@ -1,5 +1,5 @@
 import {
-  defineUtils,
+  defineResources,
   getReference,
   Builder,
   onBuild,
@@ -29,7 +29,7 @@ import { TsServer } from './typescript/host';
 import { getImportedByPost, npmInstall, removeReference } from './utils';
 
 export { ScriptKind, Platform } from './typescript';
-export const utils = defineUtils(assets);
+export const resources = defineResources(assets);
 
 const { path: cacheTsServerDir } = Builder.getCacheAccessor(ComponentName);
 

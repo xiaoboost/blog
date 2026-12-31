@@ -1,4 +1,4 @@
-import { defineUtils } from '@blog/context/runtime';
+import { defineResources } from '@blog/context/runtime';
 import assets from './typo.script';
 
 export { TextGloss, type TextGlossProps } from './text-gloss';
@@ -17,4 +17,4 @@ export {
   type DefinitionProps,
 } from './definition-list';
 
-export const utils = defineUtils(assets);
+export const resources = defineResources(assets);

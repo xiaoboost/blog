@@ -55,8 +55,8 @@ describe('模板内部装配资源', () => {
                 }
 
                 return ctx.update(input, {
-                  code: input.code.replace('defineUtils(assets)',
-                    `defineUtils(assets, { browserConfig: { lazyScripts: { "${name}": ["/preview/scripts/${name}.js"] } } })`),
+                  code: input.code.replace('defineResources(assets)',
+                    `defineResources(assets, { browserConfig: { lazyScripts: { "${name}": ["/preview/scripts/${name}.js"] } } })`),
                   map: null,
                 });
               });
@@ -99,8 +99,8 @@ describe('模板内部装配资源', () => {
                     pathname: page.pathname,
                     description: post.data.description,
                     publishedTime: new Date(post.data.create).toISOString(),
-                    styles: post.utils.getStyles().map(({ href }) => href),
-                    scripts: post.utils.getScripts().map(({ src }) => src),
+                    styles: post.resources.getStyles().map(({ href }) => href),
+                    scripts: post.resources.getScripts().map(({ src }) => src),
                   });
                 });
               });

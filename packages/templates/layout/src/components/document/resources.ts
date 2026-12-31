@@ -1,4 +1,4 @@
-import { defineUtils, withScriptOptions } from '@blog/context/runtime';
+import { defineResources, withScriptOptions } from '@blog/context/runtime';
 import type { IRenderContext, TemplateAsset } from '@blog/types';
 import layoutAssets from '../../layout.script';
 import themeAssets from '../theme-toggle/theme.script';
@@ -8,7 +8,7 @@ export function getDocumentResources(
   { site, page }: Pick<IRenderContext, 'site' | 'page'>,
   assets: readonly TemplateAsset[] = [],
 ) {
-  const resources = defineUtils([
+  const resources = defineResources([
     ...[site, page].flatMap((source): TemplateAsset[] => [
       ...source.getStyles(),
       ...source.getLinks(),

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from '@blog/test-toolkit';
-import { defineUtils } from '../../../../builder/context/src/runtime/hook/assets';
+import { defineResources } from '../../../../builder/context/src/runtime/hook/assets';
 import { Page } from '../../../../builder/generator/src/model/page';
 import { assertUniquePagePaths } from '../../../../builder/generator/src/utils/page-paths';
 
@@ -13,7 +13,7 @@ function postPage(pathname: string, index = 1) {
     data: {
       post: {
         Component: () => null,
-        utils: defineUtils(),
+        resources: defineResources(),
         data: {
           title: '同名文章',
           pathname,

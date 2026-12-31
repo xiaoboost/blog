@@ -32,7 +32,7 @@ g(\delta) &\simeq \gamma
   it('支持行内公式和双美元符号块级公式', async () => {
     const { imports, values } = await getFormulas('状态 $\\gamma$，执行 $e$。\n\n$$\nx^{2}\n$$');
     expect(values).deep.eq(['\\gamma', 'e', 'x^{2}']);
-    // 组件导入和资源 utils 导入各一条。
+    // 组件和它声明的资源各导入一次。
     expect(imports.match(/@blog\/mdx-katex/g)).length(2);
   });
 
@@ -78,9 +78,9 @@ g(\delta) &\simeq \gamma
 
   it('只为含公式的文章收集 KaTeX 资源', async () => {
     const math = await compilePost('$x$');
-    expect(math.utils.getAssetNames()).deep.eq(['@blog/template-post', '@blog/mdx-katex']);
+    expect(math.resources.getAssetNames()).deep.eq(['@blog/template-post', '@blog/mdx-katex']);
     expect(math.data.description).eq('$x$');
     const plain = await compilePost('普通文章');
-    expect(plain.utils.getAssetNames()).deep.eq(['@blog/template-post']);
+    expect(plain.resources.getAssetNames()).deep.eq(['@blog/template-post']);
   });
 });

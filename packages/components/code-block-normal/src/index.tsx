@@ -1,4 +1,4 @@
-import { defineUtils, getReference } from '@blog/context/runtime';
+import { defineResources, getReference } from '@blog/context/runtime';
 import { Copy, Check, Close } from '@blog/icons';
 import { stringifyClass } from '@xiao-ai/utils';
 import highlight from 'highlight.js';
@@ -17,7 +17,7 @@ import {
 export * from './utils';
 export { styles };
 
-export const utils = defineUtils(script);
+export const resources = defineResources(script);
 
 /** 自定义行 */
 interface CustomLine {

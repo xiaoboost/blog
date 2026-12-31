@@ -12,7 +12,7 @@ describe('post compile pipeline', () => {
       '@blog/template-slide': ['/styles/slide.css'],
       [request]: ['/posts/example/styles/article.css'],
     });
-    expect(post.utils.getAssetNames()).deep.eq(['/styles/slide.css', '/posts/example/styles/article.css']);
+    expect(post.resources.getAssetNames()).deep.eq(['/styles/slide.css', '/posts/example/styles/article.css']);
     expect(post.data.description).eq('# 正文');
     expect(post.code.match(/^import .+ from ["']assets:/gm)).length(1);
   });
@@ -27,10 +27,10 @@ describe('post compile pipeline', () => {
           'assets:./**/*.{script,jss}.ts': ['/deck.css', '/page-01.css'],
         },
       );
-      expect(post.utils.getStyles()).deep.eq([{ href: '/slide.css' }, { href: '/deck.css' }, { href: '/page-01.css' }]);
-      expect(post.utils.getScripts()).deep.eq([{ src: '/viewer.js' }]);
+      expect(post.resources.getStyles()).deep.eq([{ href: '/slide.css' }, { href: '/deck.css' }, { href: '/page-01.css' }]);
+      expect(post.resources.getScripts()).deep.eq([{ src: '/viewer.js' }]);
       expect(post.code.match(/^import .+ from ["']assets:/gm)).length(1);
-      expect(post.code).contain('defineUtils(pageAssets)');
+      expect(post.code).contain('defineResources(pageAssets)');
     }
   });
 
@@ -47,10 +47,10 @@ describe('post compile pipeline', () => {
       'assets:./styles/*.jss.ts': ['/article.css'],
       './manual.script': ['/manual.js'],
     });
-    expect(post.utils.getAssetNames()).deep.eq(['/post.css', '/article.js', '/article.css']);
+    expect(post.resources.getAssetNames()).deep.eq(['/post.css', '/article.js', '/article.css']);
   });
 
-  it('保持 default、utils、data 导出，以及配置和组件 props 的行为', async () => {
+  it('保持 default、resources、data 导出，以及配置和组件 props 的行为', async () => {
     const post = await compilePost('{props.post.description}', [
       'description: 中文简介',
       'pathname: custom/path',
@@ -81,7 +81,7 @@ describe('post compile pipeline', () => {
     expect(post.default({ post: data })).deep.eq({
       type: 'Fragment', props: { children: '中文简介' },
     });
-    expect(post.utils.getAssetNames()).deep.eq(['@blog/template-post']);
+    expect(post.resources.getAssetNames()).deep.eq(['@blog/template-post']);
   });
 
   it('按包收集手写组件 import、去重、保留顺序，并支持指定模板', async () => {
@@ -94,14 +94,14 @@ describe('post compile pipeline', () => {
       '',
       '<MathInline>x</MathInline>',
     ].join('\n'), 'template: custom\n');
-    expect(post.utils.getAssetNames()).deep.eq([
+    expect(post.resources.getAssetNames()).deep.eq([
       '@blog/template-custom',
       '@blog/mdx-katex',
       '@blog/mdx-font-block',
       '@blog/mdx-typo',
     ]);
-    const utilsImports = post.code.match(/^import\s*\{\s*utils\s+as\s+/gm) ?? [];
-    expect(utilsImports).length(4);
+    const resourceImports = post.code.match(/^import\s*\{\s*resources\s+as\s+/gm) ?? [];
+    expect(resourceImports).length(4);
   });
 
   it('文章合并保留模板及组件的 head 脚本、标签属性和预加载声明', async () => {
@@ -133,8 +133,8 @@ describe('post compile pipeline', () => {
       const post = await compilePost(
         'import { Intro } from "@blog/mdx-typo";\n\n<Intro>正文</Intro>', '', format, resources,
       );
-      expect(post.utils.getPreScripts()).deep.eq([{ src: '/early.js', defer: true }]);
-      expect(post.utils.getScripts()).deep.eq([
+      expect(post.resources.getPreScripts()).deep.eq([{ src: '/early.js', defer: true }]);
+      expect(post.resources.getScripts()).deep.eq([
         {
           src: '/component.js',
           type: 'module',
@@ -142,11 +142,11 @@ describe('post compile pipeline', () => {
           crossOrigin: 'anonymous',
         },
       ]);
-      expect(post.utils.getStyles()).deep.eq([
+      expect(post.resources.getStyles()).deep.eq([
         { href: '/layout.css', media: 'screen' },
         { href: '/component.css', media: 'print', crossOrigin: 'use-credentials' },
       ]);
-      expect(post.utils.getPreloadAssets()).deep.eq([
+      expect(post.resources.getPreloadAssets()).deep.eq([
         { href: '/later.css', as: 'style' },
         {
           href: '/font.woff2',
@@ -209,7 +209,7 @@ describe('post compile pipeline', () => {
     expect(nodes.some((node) => node.type === 'delete')).true;
     expect(nodes.some((node) => node.type === 'table')).true;
     const esm = nodes.filter((node) => node.type === 'mdxjsEsm').map((node) => node.value).join('\n');
-    expect(esm).contain('export const utils');
+    expect(esm).contain('export const resources');
     expect(esm).not.contain('export const data');
     expect(JSON.stringify(data.ast)).not.match(/"(?:position|data)":/);
     expect(JSON.stringify(data.ast)).not.contain('"type":"JSXElement"');
@@ -221,8 +221,8 @@ describe('post compile pipeline', () => {
       compilePost(source, 'lsp: true\ntemplate: first\n'),
       compilePost(source, 'lsp: false\ntemplate: second\n'),
     ]);
-    expect(enabled.utils.getAssetNames()).deep.eq(['@blog/template-first', '@blog/mdx-code-block-typescript']);
-    expect(disabled.utils.getAssetNames()).deep.eq(['@blog/template-second']);
+    expect(enabled.resources.getAssetNames()).deep.eq(['@blog/template-first', '@blog/mdx-code-block-typescript']);
+    expect(disabled.resources.getAssetNames()).deep.eq(['@blog/template-second']);
     expect(enabled.data.lsp).true;
     expect(disabled.data.lsp).false;
     expect(disabled.code).contain('_components.pre');
@@ -233,7 +233,7 @@ describe('post compile pipeline', () => {
     const plain = await compilePost(content);
     const formatted = await compilePost(content, '', true);
     expect(formatted.data).deep.eq(plain.data);
-    expect(formatted.utils.getAssetNames()).deep.eq(plain.utils.getAssetNames());
+    expect(formatted.resources.getAssetNames()).deep.eq(plain.resources.getAssetNames());
     expect(formatted.default()).deep.eq(plain.default());
   });
 

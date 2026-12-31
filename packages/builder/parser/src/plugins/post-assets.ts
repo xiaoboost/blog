@@ -43,7 +43,7 @@ function getImportComponentNode(ast: Mdx.Root) {
   return { components: Array.from(importSet), assets: Array.from(assets) };
 }
 
-/** 在组件转换之后收集 import，并把模板和组件资源合并为 utils。 */
+/** 组件转换完成后，汇总模板、组件和文章导入的资源，导出为 resources。 */
 export const remarkPostAssets: Plugin<[], Mdx.Root> = () => (tree, file) => {
   const { template } = file.data;
 
@@ -53,30 +53,30 @@ export const remarkPostAssets: Plugin<[], Mdx.Root> = () => (tree, file) => {
   }
 
   const { components, assets } = getImportComponentNode(tree);
-  const imports = components.map((name, i) => createImport(name, new Map([['utils', `c${i}`]])));
+  const imports = components.map((name, i) => createImport(name, new Map([['resources', `c${i}`]])));
 
   imports.push(
-    createImport(`@blog/template-${template}`, new Map([['utils', 'template']])),
-    createImport('@blog/context/runtime', new Set(['mergeUtils', 'defineUtils'])),
+    createImport(`@blog/template-${template}`, new Map([['resources', 'template']])),
+    createImport('@blog/context/runtime', new Set(['mergeResources', 'defineResources'])),
   );
 
   const sources = ['template', ...components.map((_, i) => `c${i}`)];
   const assetCalls: EsTree.CallExpression[] = assets.map((name) => ({
     type: 'CallExpression',
-    callee: { type: 'Identifier', name: 'defineUtils' },
+    callee: { type: 'Identifier', name: 'defineResources' },
     arguments: [{ type: 'Identifier', name }],
     optional: false,
   }));
 
   tree.children.unshift(...imports);
   // 放在原有 import 之后，转成 CommonJS 时也能先取得资源列表。
-  tree.children.push(createExport('utils', {
+  tree.children.push(createExport('resources', {
     type: 'CallExpression',
-    callee: { type: 'Identifier', name: 'mergeUtils' },
+    callee: { type: 'Identifier', name: 'mergeResources' },
     arguments: [
       ...sources.map((name): EsTree.Identifier => ({ type: 'Identifier', name })),
       ...assetCalls,
     ],
     optional: false,
-  }, `mergeUtils(${[...sources, ...assets.map((name) => `defineUtils(${name})`)].join(', ')})`));
+  }, `mergeResources(${[...sources, ...assets.map((name) => `defineResources(${name})`)].join(', ')})`));
 };

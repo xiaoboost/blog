@@ -8,10 +8,10 @@ export function getImportCode(path: string, exportName: string) {
   const index = i++;
 
   return `
-import post_${index}_default, * as post_${index}_utils from '${path}';
+import post_${index}_default, * as post_${index}_exports from '${path}';
 const ${exportName} = {
   Component: post_${index}_default,
-  ...post_${index}_utils,
+  ...post_${index}_exports,
 };
 `.trimStart();
 }

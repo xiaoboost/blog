@@ -34,7 +34,7 @@ export function createPostPages(posts: PostsExportType) {
       render: renderPost,
     });
 
-    page.addBrowserConfig(post.utils.getBrowserConfig());
+    page.addBrowserConfig(post.resources.getBrowserConfig());
 
     return page;
   });

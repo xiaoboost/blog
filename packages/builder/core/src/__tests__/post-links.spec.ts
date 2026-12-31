@@ -83,7 +83,7 @@ async function createHarness(): Promise<Harness> {
           const post = {
             data: { ...data[name], toc },
             Component: components[name],
-            utils: { getAssetReferences: () => [] },
+            resources: { getAssetReferences: () => [] },
           };
           const context = { page: { data: { post } }, site: {}, dev: false, isPreBuild };
           return renderToStaticMarkup(

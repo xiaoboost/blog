@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@blog/test-toolkit';
 import type { PostBasicData } from '@blog/types';
-import { defineUtils } from '../../../../builder/context/src/runtime/hook/assets';
+import { defineResources } from '../../../../builder/context/src/runtime/hook/assets';
 import { createRobots, createRss, createSitemap } from '../../../../builder/core/src/plugins/site-discovery/assets';
 import { Page } from '../../../../builder/generator/src/model/page';
 import { Site } from '../../../../builder/generator/src/model/site';
@@ -40,7 +40,7 @@ function post(index: number, overrides: Partial<PostBasicData> = {}) {
           template: 'post',
           ...overrides,
         },
-        utils: defineUtils(),
+        resources: defineResources(),
         Component: () => null,
       },
     },
