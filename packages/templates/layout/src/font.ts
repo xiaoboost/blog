@@ -78,6 +78,7 @@ onBuild((runtime) => {
           scope: dirname(page.outputPath),
           cssFileName: 'content-fonts',
           cssMode: 'font-face',
+          cssOutput: 'inline',
           format: rename,
         })),
     );

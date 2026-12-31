@@ -98,4 +98,6 @@ export interface IBuildFontsOptions extends Omit<IFontBucketBuildOptions, 'minif
    * @default 'font-face'
    */
   cssMode?: 'font-face' | 'full';
+  /** 字体 CSS 默认外链 */
+  cssOutput?: 'inline' | 'external';
 }

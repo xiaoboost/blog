@@ -34,6 +34,7 @@ onBuild((runtime) => {
             scope: page.pathname,
             cssFileName: 'slide-fonts',
             cssMode: 'full',
+            cssOutput: 'inline',
             format: rename,
           });
         }),

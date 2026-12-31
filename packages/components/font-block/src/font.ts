@@ -45,6 +45,7 @@ export const useFontBlock = onBuildWithRender<FontBlockInput, string>(({
         scope: page.pathname,
         cssFileName: 'font-block',
         cssMode: 'full',
+        cssOutput: 'inline',
         format: rename,
       });
     }));

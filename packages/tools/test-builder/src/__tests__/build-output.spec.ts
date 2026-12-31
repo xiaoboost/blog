@@ -90,9 +90,11 @@ describe('博客构建 e2e', () => {
     title: '全站链接',
   };
   const resourcePages = new Map<string, { type: PageType; script: ScriptAssetData }>();
+  const pageFontPaths = new Map<string, string[]>();
+  const inlineCss = ':root{--test-inline:1}';
   let sharedPreScript: ScriptAssetData;
   let sharedScript: ScriptAssetData;
-  let sharedStyle: StyleAssetData;
+  let sharedStyle: Extract<StyleAssetData, { href: string }>;
   let sharedPreload: PreloadAssetData;
   let sharedPreloads: PreloadAssetData[] = [];
 
@@ -111,6 +113,9 @@ describe('博客构建 e2e', () => {
             builder.hooks.runner.tap('test-resource-config', (runner) => {
               runner.registerHook(({ hooks }) => {
                 hooks.beforePageRender.tap('test-resource-config', ({ page, site }) => {
+                  pageFontPaths.set(page.outputPath, [...page.getFontBuckets().values()]
+                    .filter((bucket) => bucket.isBuilt)
+                    .map((bucket) => bucket.getFont().path));
                   const resources = resourcePages.get(page.outputPath);
 
                   if (resources) {
@@ -119,6 +124,9 @@ describe('博客构建 e2e', () => {
                     page.addPreScript({ ...sharedPreScript });
                     page.addScript({ ...sharedScript });
                     page.addStyle({ ...sharedStyle });
+                    page.addStyle({ inline: true, css: inlineCss, media: 'print' });
+                    page.addStyle({ inline: true, css: inlineCss, media: 'screen' });
+                    page.addStyle({ inline: true, css: inlineCss, media: 'print' });
                     page.addPreload({ ...sharedPreload });
                     page.addLink({ ...sharedLink, title: '页面链接' });
                   }
@@ -223,6 +231,53 @@ describe('博客构建 e2e', () => {
     expect(brokenLinks, brokenLinks.join('\n')).to.be.empty;
   });
 
+  function inlineFontCss(html: string) {
+    const head = html.split('</head>')[0];
+    return [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)]
+      .map(([, css]) => css).filter((css) => css.includes('@font-face')).join('');
+  }
+
+  function fontPreloadsIn(html: string) {
+    const pattern = /<link\b[^>]*rel="preload"[^>]*href="([^"]+)"[^>]*as="font"/g;
+    return [...html.matchAll(pattern)].map(([, href]) => href);
+  }
+
+  it('全站字体共用外链，页面字体在原位置内联，WOFF2 路径与预加载一致', () => {
+    const shared = assets.filter(({ path }) => /\/layout-fonts\.[^/]+\.css$/.test(path));
+    const pageStyles = /\/(?:content-fonts|heading|slide-fonts|font-block)\.[^/]+\.css$/;
+    expect(shared).length(1);
+    expect(shared[0].content.toString()).include('@font-face');
+    expect(assets.some(({ path }) => pageStyles.test(path))).false;
+    for (const { path, content } of htmlAssets) {
+      const head = content.toString().split('</head>')[0];
+      const css = inlineFontCss(head);
+      const urls = [...css.matchAll(/url\("([^"]+\.woff2)"\)/g)].map(([, href]) => href);
+      expect(urls, path).to.have.members(pageFontPaths.get(path)!);
+      const preloads = fontPreloadsIn(head);
+      for (const url of urls) {
+        expect(assetMap.has(url), path).true;
+        expect(preloads.filter((href) => href === url), path).length(1);
+      }
+
+      expect(extractLinks(head).filter((href) => href === shared[0].path), path).length(1);
+
+      if (urls.length) {
+        expect(head.indexOf('@font-face'), path).greaterThan(head.indexOf(shared[0].path));
+        expect(head.lastIndexOf('@font-face'), path).lessThan(head.indexOf('/styles/layout.'));
+      }
+    }
+  });
+
+  it('内联样式保留媒体条件，相同内容按条件去重，其他页面不受影响', () => {
+    for (const { path, content } of htmlAssets) {
+      const head = content.toString().split('</head>')[0];
+      const tags = [...head.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)]
+        .map(([tag]) => tag).filter((tag) => tag.includes(inlineCss));
+      const media = resourcePages.has(path) ? ['print', 'screen'] : [];
+      expect(tags, path).deep.eq(media.map((m) => `<style media="${m}">${inlineCss}</style>`));
+    }
+  });
+
   it('404 单独加载页面资源和字体，同时复用 layout 的共享资源', () => {
     const html = assetMap.get('/404.html')?.toString();
     expect(html, '缺少根目录的 404.html').not.undefined;
@@ -231,9 +286,7 @@ describe('博客构建 e2e', () => {
     expect(extractMetaContent(html!, 'robots')).eq('noindex');
     expect(html).not.include('rel="canonical"');
     expect(html).not.include('property="og:url"');
-    const fontPreloadPattern = /<link\b[^>]*rel="preload"[^>]*href="([^"]+)"[^>]*as="font"/g;
-    const fontPreloads = [...html!.matchAll(fontPreloadPattern)]
-      .map(([, href]) => href);
+    const fontPreloads = fontPreloadsIn(html!);
     const sharedFontPreloads = sharedPreloads.filter(({ as }) => as === 'font').map(({ href }) => href);
     expect(sharedFontPreloads).not.empty;
     const titleFontPath = fontPreloads.find((href) => (
@@ -311,9 +364,8 @@ describe('博客构建 e2e', () => {
         .map((match) => match[1]);
       expect(html.includes('接续上一页的')).eq(years[0] === previousYear);
       previousYear = years.at(-1);
-      const fontCssPath = extractLinks(html).find((href) => href.startsWith(path.replace('index.html', '')) && /\/styles\/content-fonts[^/]+\.css$/.test(href));
-      expect(fontCssPath, `缺少页面字体：${path}`).not.undefined;
-      const css = assetMap.get(fontCssPath!)!.toString();
+      const css = inlineFontCss(html);
+      expect(css, path).include('@font-face');
       expect(css).match(/font-family:["']?list-item["']?;font-weight:600/);
       expect(css).match(/font-family:["']?archive-year["']?;font-weight:400/);
     });

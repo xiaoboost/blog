@@ -82,9 +82,9 @@ export interface IResourceSet {
   /** 获取所有通用 link 声明 */
   getLinks(): LinkAssetData[];
 
-  /** 添加样式资源引用及标签配置，按 href 去重 */
+  /** 外链样式按 href 去重，内联样式按 CSS 内容和媒体条件去重 */
   addStyle(style: StyleAssetData): void;
-  /** 获取所有样式资源引用 */
+  /** 按声明顺序获取外链和内联样式 */
   getStyles(): StyleAssetData[];
 
   /** 添加 body 末尾的脚本资源引用及标签配置，按 src 去重 */
@@ -115,7 +115,7 @@ export interface IResourceSet {
   /**
    * 构建字体并产出资源
    *   - 构建所有未构建的字体桶，并合并 CSS
-   *   - 产出 CSS 文件 + 字体文件 + preload 声明
+   *   - 登记内联或外链样式，产出字体文件及 preload 声明
    */
   buildFonts(opts: IBuildFontsOptions): Promise<void>;
 
