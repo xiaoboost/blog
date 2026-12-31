@@ -144,14 +144,15 @@ describe('FontBlock 构建与渲染', () => {
     assert.equal(first.page.getFontBuckets().size, 1);
     assert.equal(chars(first), 'ABC');
     assert.equal(chars(second), 'X');
-    assert.equal(first.page.getStyles()[0].href, '/first/font-block.css');
+    const [style] = first.page.getStyles();
+    assert.ok(style.inline);
     assert.equal(first.page.getPreloads().length, 1);
-    assert.equal(first.page.getAssets().length, 2);
+    assert.equal(first.page.getAssets().length, 1);
     assert.equal(first.page.getFontBucket('lato-regular').getFont().path, '/first/lato-regular.woff2');
     assert.equal(second.page.getFontBucket('lato-regular').getFont().path, '/second/lato-regular.woff2');
-    const css = first.page.getAssets().find(({ path }) => path.endsWith('.css'))!.content.toString();
-    assert.ok(css.includes('@font-face'));
-    assert.ok(css.includes('.lato-regular{'));
+    assert.ok(style.css.includes('@font-face'));
+    assert.ok(style.css.includes('url("/first/lato-regular.woff2")'));
+    assert.ok(style.css.includes('.lato-regular{'));
 
     const assets = first.page.getAssets();
     assert.equal(runtime.render({ src: source, text: 'NEW' }, {
@@ -178,7 +179,37 @@ describe('FontBlock 构建与渲染', () => {
     assert.equal(chars(ctx, 'lato-regular-4'), 'B');
     assert.equal(ctx.page.getStyles().length, 1);
     assert.equal(ctx.page.getPreloads().length, 2);
-    assert.equal(ctx.page.getAssets().length, 3);
+    assert.equal(ctx.page.getAssets().length, 2);
+    const [style] = ctx.page.getStyles();
+    assert.ok(style.inline);
+    assert.equal(style.css.match(/@font-face/g)?.length, 2);
+    assert.ok(style.css.includes('.lato-regular-3{'));
+    assert.ok(style.css.includes('.lato-regular-4{'));
+  });
+
+  it('同页分批构建字体，第一批内联后第二批仍默认外链并保持样式顺序', async () => {
+    const runtime = await nextBuild();
+    const { page } = runtime.context();
+    const options = {
+      scope: page.pathname,
+      format: ({ path }: { path: string }) => path,
+    };
+    page.ensureFontBucket('first', source).addText('A');
+    page.addStyle({ href: '/before.css' });
+    await page.buildFonts({ ...options, cssOutput: 'inline' });
+    page.ensureFontBucket('second', source).addText('B');
+    await page.buildFonts({ ...options, cssFileName: 'second' });
+    const [before, fontStyle, after] = page.getStyles();
+    assert.ok(!before.inline && before.href === '/before.css');
+    assert.ok(fontStyle.inline && fontStyle.css.includes('/first/first.woff2'));
+    assert.ok(!after.inline && after.href === '/first/second.css');
+    page.addStyle(fontStyle);
+    page.addStyle({ href: before.href });
+    assert.equal(page.getStyles().length, 3);
+    const css = page.getAssets().find(({ path }) => path === after.href);
+    assert.ok(css?.content.includes('/first/second.woff2'));
+    assert.equal(page.getAssets().filter(({ path }) => path.endsWith('.css')).length, 1);
+    assert.equal(page.getPreloads().length, 2);
   });
 
   it('新一轮重新收集文字，相同子集可以复用，页面链接仍然各自生成', async () => {
@@ -205,8 +236,8 @@ describe('FontBlock 构建与渲染', () => {
     assert.equal(reused.content, original.content);
     assert.equal(reused.path, '/other/lato-regular.woff2');
     assert.equal(otherPage.page.getPreloads()[0].href, reused.path);
-    const css = otherPage.page.getAssets().find((asset) => asset.path.endsWith('.css'));
-    assert.ok(css?.content.includes(reused.path));
+    const [style] = otherPage.page.getStyles();
+    assert.ok(style.inline && style.css.includes(reused.path));
   });
 
   it('正式渲染不能补登记字体，缺少渲染上下文时仍然报错', async () => {

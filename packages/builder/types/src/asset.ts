@@ -45,14 +45,23 @@ export interface ScriptAssetData {
 }
 
 /** 样式资源引用及标签配置；文件内容通过普通 AssetData 输出 */
-export interface StyleAssetData {
-  /** 样式资源路径 */
-  href: string;
+export type StyleAssetData = {
   /** 应用样式的媒体条件，如 print 或 screen and (min-width: 768px) */
   media?: string;
-  /** 跨域请求方式 */
-  crossOrigin?: 'anonymous' | 'use-credentials';
-}
+} & (
+  | {
+    inline?: false;
+    href: string;
+    crossOrigin?: 'anonymous' | 'use-credentials';
+    css?: never;
+  }
+  | {
+    inline: true;
+    css: string;
+    href?: never;
+    crossOrigin?: never;
+  }
+);
 
 export type PreloadAs = 'font' | 'style' | 'script' | 'image' | 'fetch';
 

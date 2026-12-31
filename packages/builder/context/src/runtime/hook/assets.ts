@@ -15,9 +15,14 @@ const isStylePath = (path: string) => path.split(/[?#]/)[0].endsWith('.css');
 const copyReference = (asset: TemplateAsset): TemplateAsset => (
   typeof asset === 'string' ? asset : { ...asset }
 );
-const getPath = (asset: TemplateAsset): string => (
-  typeof asset === 'string' ? asset : 'src' in asset ? asset.src : asset.href
-);
+
+function getPath(asset: TemplateAsset): string | undefined {
+  if (typeof asset === 'string') {
+    return asset;
+  }
+
+  return 'src' in asset ? asset.src : asset.href;
+}
 
 function getKey(asset: TemplateAsset): string {
   if (typeof asset === 'string') {
@@ -44,7 +49,9 @@ function getKey(asset: TemplateAsset): string {
     ])}`;
   }
 
-  return `style:${asset.href}`;
+  return asset.inline
+    ? `inline-style:${JSON.stringify([asset.css, asset.media])}`
+    : `style:${asset.href}`;
 }
 
 /**
@@ -58,7 +65,7 @@ export function defineResources(
   const getAssetReferences = (): TemplateAsset[] => {
     const result = new Map<string, TemplateAsset>();
     for (const asset of references) {
-      if (process.env.NODE_ENV === 'production' && getPath(asset).endsWith('.map')) {
+      if (process.env.NODE_ENV === 'production' && getPath(asset)?.endsWith('.map')) {
         continue;
       }
 
@@ -89,15 +96,18 @@ export function defineResources(
   return {
     getBrowserConfig: () => mergeBrowserConfig(browserConfig),
     getAssetReferences,
-    getAssetNames: () => [...new Set(getAssetReferences().map(getPath))],
+    getAssetNames: () => {
+      const paths = getAssetReferences().map(getPath).filter((path) => path !== undefined);
+      return [...new Set(paths)];
+    },
     getScripts: () => getScripts('body'),
     getPreScripts: () => getScripts('head'),
-    getStyles: (): StyleAssetData[] => getAssetReferences().flatMap((asset) => {
+    getStyles: () => getAssetReferences().flatMap<StyleAssetData>((asset) => {
       if (typeof asset === 'string') {
         return isStylePath(asset) ? [{ href: asset }] : [];
       }
 
-      return 'href' in asset && !('as' in asset) && !('rel' in asset) ? [asset] : [];
+      return 'src' in asset || 'as' in asset || 'rel' in asset ? [] : [asset];
     }),
     getLinks: () => getAssetReferences().filter(
       (asset): asset is LinkAssetData => typeof asset !== 'string' && 'rel' in asset,
@@ -116,13 +126,19 @@ export function defineResources(
     },
     replaceAssetName: (oldAsset, newAsset) => {
       references.forEach((asset, index) => {
-        if (getPath(asset) !== oldAsset) {
-          return;
+        if (typeof asset === 'string') {
+          if (asset === oldAsset) {
+            references[index] = newAsset;
+          }
         }
-
-        references[index] = typeof asset === 'string'
-          ? newAsset
-          : 'src' in asset ? { ...asset, src: newAsset } : { ...asset, href: newAsset };
+        else if ('src' in asset) {
+          if (asset.src === oldAsset) {
+            asset.src = newAsset;
+          }
+        }
+        else if (asset.href === oldAsset) {
+          asset.href = newAsset;
+        }
       });
     },
   };

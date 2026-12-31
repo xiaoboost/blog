@@ -68,16 +68,24 @@ export function Document(props: PropsWithChildren<DocumentProps>) {
           />
         ))}
         {dev ? <script type="text/javascript" src={HMRClientScriptPath} /> : ''}
-        {resources.styles.map((style, i) => (
-          <link
-            key={`style-${i}`}
-            rel="stylesheet"
-            type="text/css"
-            href={normalizeUrl(publicPath, style.href)}
-            media={style.media}
-            crossOrigin={style.crossOrigin}
-          />
-        ))}
+        {resources.styles.map((style, i) => {
+          const key = `style-${i}`;
+
+          if (style.inline) {
+            return <style key={key} media={style.media}>{style.css}</style>;
+          }
+
+          return (
+            <link
+              key={key}
+              rel="stylesheet"
+              type="text/css"
+              href={normalizeUrl(publicPath, style.href)}
+              media={style.media}
+              crossOrigin={style.crossOrigin}
+            />
+          );
+        })}
       </head>
       <body className={props.className}>
         {props.children}

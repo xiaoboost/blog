@@ -52,6 +52,7 @@ onBuild((runtime) => {
             scope: page.pathname,
             cssFileName: 'heading',
             cssMode: 'font-face',
+            cssOutput: 'inline',
             format: rename,
           });
         }),

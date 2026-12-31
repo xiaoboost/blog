@@ -1,4 +1,4 @@
-import { getAccessor } from '@blog/context/runtime';
+import { Builder, getAccessor } from '@blog/context/runtime';
 import { FontBucket, normalize } from '@blog/node';
 import type {
   AssetData,
@@ -34,13 +34,19 @@ export abstract class ResourceSet implements IResourceSet {
   }
 
   addStyle(style: StyleAssetData): void {
-    if (!this.#styles.some(({ href }) => href === style.href)) {
-      this.#styles.push(style);
+    const exists = this.#styles.some((item) => (
+      style.inline
+        ? item.inline && item.css === style.css && item.media === style.media
+        : item.href === style.href
+    ));
+
+    if (!exists) {
+      this.#styles.push({ ...style });
     }
   }
 
   getStyles(): StyleAssetData[] {
-    return this.#styles.slice();
+    return this.#styles.map((style) => ({ ...style }));
   }
 
   addScript(script: ScriptAssetData): void {
@@ -114,6 +120,7 @@ export abstract class ResourceSet implements IResourceSet {
     scope = '/',
     cssFileName = 'font',
     cssMode = 'font-face',
+    cssOutput,
     format,
     families,
   }: IBuildFontsOptions): Promise<void> {
@@ -147,10 +154,17 @@ export abstract class ResourceSet implements IResourceSet {
           : b.getFontFaceCss()
       ))
       .join('');
-    const cssFinal = normalize(scope, format({ path: `${cssFileName}.css`, content: Buffer.from(css) }));
 
-    this.addStyle({ href: cssFinal });
-    this.addAsset({ path: cssFinal, content: Buffer.from(css) });
+    // 保留样式在页面中的原始位置。热更新通过替换 link 刷新样式。
+    if (cssOutput === 'inline' && process.env.NODE_ENV === 'production' && !Builder.options.hmr) {
+      this.addStyle({ inline: true, css });
+    }
+    else {
+      const content = Buffer.from(css);
+      const path = normalize(scope, format({ path: `${cssFileName}.css`, content }));
+      this.addStyle({ href: path });
+      this.addAsset({ path, content });
+    }
 
     // 字体文件（路径已含 scope）
     for (const [, b] of entries) {

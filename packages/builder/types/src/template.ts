@@ -11,7 +11,7 @@ export interface TemplateScriptAsset extends ScriptAssetData {
   position?: 'head' | 'body';
 }
 
-/** 模板资源引用，不包含文件内容；字符串按后缀识别为普通脚本、样式或其他资源。 */
+/** 模板资源声明。字符串按后缀识别为普通脚本、样式或其他资源。 */
 export type TemplateAsset =
   | string
   | LinkAssetData
@@ -36,11 +36,11 @@ export interface TemplateResources {
   insertAssetNames(...assets: string[]): void;
   /** 替换资源 */
   replaceAssetName(oldAsset: string, newAsset: string): void;
-  /** 获取所有资源 */
+  /** 获取所有资源路径，跳过内联样式 */
   getAssetNames(): string[];
   /** 获取完整资源引用，供合并使用，保留标签配置及脚本位置。 */
   getAssetReferences(): TemplateAsset[];
-  /** 获取样式引用及标签配置 */
+  /** 按声明顺序获取外链和内联样式 */
   getStyles(): StyleAssetData[];
   /** 获取 body 脚本引用及标签配置 */
   getScripts(): ScriptAssetData[];

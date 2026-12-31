@@ -99,7 +99,8 @@ describe('模板内部装配资源', () => {
                     pathname: page.pathname,
                     description: post.data.description,
                     publishedTime: new Date(post.data.create).toISOString(),
-                    styles: post.resources.getStyles().map(({ href }) => href),
+                    styles: post.resources.getStyles()
+                      .flatMap((style) => style.inline ? [] : [style.href]),
                     scripts: post.resources.getScripts().map(({ src }) => src),
                   });
                 });
@@ -132,6 +133,11 @@ describe('模板内部装配资源', () => {
       expect(scripts.filter((src) => src === '/preview/scripts/layout.js'), path).length(1);
       expect(scripts.filter((src) => src === '/preview/scripts/theme.js'), path).length(1);
       expect(html, path).include('href="/preview/styles/layout.css"');
+      expect(html, path).not.include('<style>@font-face');
+      const fontPattern = /href="([^"]*\/(?:heading|slide-fonts|content-fonts)\.css)"/g;
+      const fontLinks = [...html.matchAll(fontPattern)];
+      expect(fontLinks, path).length(1);
+      expect(assets.some((asset) => asset.path === fontLinks[0][1]), path).true;
       // 构建器 publicPath 是资源前缀，页面导航仍使用 Site 中的站点路径。
       expect(html, path).include('href="/"');
       expect(html, path).include('href="/archive/"');
