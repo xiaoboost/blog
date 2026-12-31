@@ -8,7 +8,7 @@ import styles from './index.jss';
 
 interface ItemData {
   title: string;
-  subTitle: string;
+  subTitle: React.ReactNode;
   url: string;
 }
 
@@ -37,7 +37,7 @@ export function ItemList(props: ItemListProps) {
             <span>
               <a href={normalizeUrl(data.url)}>{data.title}</a>
             </span>
-            <time>{data.subTitle}</time>
+            <span className={styles.classes.itemListSubTitle}>{data.subTitle}</span>
           </div>
         ))}
       </div>

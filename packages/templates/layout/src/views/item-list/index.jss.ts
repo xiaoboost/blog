@@ -12,6 +12,7 @@ import { PostTitleStyle, PostSubTitleStyle } from '../main-index/index.jss';
 
 export default createStyles({
   itemListItem: {},
+  itemListSubTitle: PostSubTitleStyle,
   itemListTitle: {},
   itemList: {},
   itemListBody: {
@@ -52,9 +53,6 @@ export default createStyles({
           ...PostTitleStyle,
           fontSize: FontSizeMd,
           lineHeight: 1,
-        },
-        '& time': {
-          ...PostSubTitleStyle,
         },
       },
     },
