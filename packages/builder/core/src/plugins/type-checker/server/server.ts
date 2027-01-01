@@ -28,6 +28,9 @@ export class LanguageService {
   /** js/ts 语言服务 */
   private jsLanguageService: ts.LanguageService;
 
+  /** 同一项目的增量诊断，按文件版本和依赖关系复用上轮结果。 */
+  private diagnosticsBuilder?: ts.SemanticDiagnosticsBuilderProgram;
+
   /** 编译选项 */
   private tsConfigData: TypeScriptConfig = {
     compilerOptions: {},
@@ -251,10 +254,23 @@ export class LanguageService {
 
   getDiagnostics() {
     const program = this.jsLanguageService.getProgram();
+
+    if (!program) {
+      return [];
+    }
+
+    if (this.diagnosticsBuilder?.getProgram() !== program) {
+      this.diagnosticsBuilder = this.tsModule.createSemanticDiagnosticsBuilderProgram(
+        program,
+        this.tsModule.sys,
+        this.diagnosticsBuilder,
+      );
+    }
+
+    // 构建器不输出 .d.ts，只检查语法和语义。保留未修改文件中尚未修复的错误。
     const rawScriptDiagnostics = [
-      ...(program?.getSyntacticDiagnostics() ?? []),
-      ...(program?.getSemanticDiagnostics() ?? []),
-      ...(program?.getDeclarationDiagnostics() ?? []),
+      ...this.diagnosticsBuilder.getSyntacticDiagnostics(),
+      ...this.diagnosticsBuilder.getSemanticDiagnostics(),
     ];
 
     return rawScriptDiagnostics
@@ -318,6 +334,7 @@ export class LanguageService {
   }
 
   dispose() {
+    this.diagnosticsBuilder = undefined;
     this.jsLanguageService.dispose();
   }
 }
