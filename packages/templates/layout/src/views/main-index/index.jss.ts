@@ -65,16 +65,20 @@ export default createStyles({
 
       '& a': {
         ...PostTitleStyle,
+        // 标题独占行框，避免外层 span 的字体基线改变这一行的高度。
+        display: 'block',
         fontSize: `calc(${FontSizeLg} - 1px)`,
         lineHeight: 1.35,
       },
       '& time': {
         ...PostSubTitleStyle,
         fontSize: `calc(${FontSizeRegular} - 1px)`,
+        lineHeight: 1.15,
       },
     },
     '& $postsListItemDescription': {
       fontSize: FontSizeRegular,
+      lineHeight: 20 / 14,
       marginTop: 12,
     },
     '& $postsListItemFooter': {

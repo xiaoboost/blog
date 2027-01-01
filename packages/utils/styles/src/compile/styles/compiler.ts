@@ -219,12 +219,14 @@ export function createFontFaceStyles(
   style: string,
   weight: string,
   url: string,
+  fontDisplay?: 'auto' | 'block' | 'swap' | 'fallback' | 'optional',
 ): StyleSheet {
   return compileStyles({
     '@font-face': {
       fontFamily: family,
       fontStyle: style,
       fontWeight: weight,
+      ...(fontDisplay && { fontDisplay }),
       src: `url('${url}.woff2') format('woff2')`,
     },
   } as any);

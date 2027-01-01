@@ -45,6 +45,7 @@ const bodyBg = createThemeStyles({
 const global = createStyles({
   '@global': {
     ':root': {
+      lineHeight: 1.5,
       colorScheme: 'light dark',
       '&[data-theme="light"]': {
         colorScheme: 'light',

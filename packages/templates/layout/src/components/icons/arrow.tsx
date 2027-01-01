@@ -23,15 +23,7 @@ function ArrowBase(props: IconProps) {
 }
 
 export function ArrowRight(props: IconProps) {
-  return (
-    <ArrowBase
-      {...props}
-      style={{
-        ...props.style,
-        transform: 'translateY(2px)',
-      }}
-    />
-  );
+  return <ArrowBase {...props} />;
 }
 
 export function ArrowLeft(props: IconProps) {
@@ -40,7 +32,7 @@ export function ArrowLeft(props: IconProps) {
       {...props}
       style={{
         ...props.style,
-        transform: 'rotate(180deg) translateY(-2px)',
+        transform: 'rotate(180deg)',
       }}
     />
   );

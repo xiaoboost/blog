@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { extname } from 'node:path';
@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import sirv from 'sirv';
 
 const directory = fileURLToPath(new URL('../dist/', import.meta.url));
-const notFound = readFileSync(new URL('../dist/404.html', import.meta.url));
-const staticFiles = sirv(directory, { gzip: true, brotli: true });
+const notFound = new URL('../dist/404.html', import.meta.url);
+const staticFiles = sirv(directory, { dev: true, gzip: true, brotli: true });
 const host = process.env.HOST || '0.0.0.0';
 const port = Number(process.env.PORT || 9999);
 
@@ -28,7 +28,7 @@ const server = createServer((request, response) => {
     return;
   }
 
-  staticFiles(request, response, () => {
+  staticFiles(request, response, async () => {
     // 和 watch 一样，只为页面导航返回错误页，避免把资源或 API 请求变成 HTML。
     const extension = extname(pathname).toLowerCase();
     const destination = request.headers['sec-fetch-dest'];
@@ -36,7 +36,7 @@ const server = createServer((request, response) => {
       .some((type) => type.trim().split(';')[0] === 'text/html');
     const isNavigation = destination === 'document' || destination === 'iframe' || (!destination && acceptsHtml);
     const isPage = !extension || extension === '.html' || extension === '.htm';
-    const body = isNavigation && isPage ? notFound : undefined;
+    const body = isNavigation && isPage ? await readFile(notFound).catch(() => undefined) : undefined;
 
     response.statusCode = 404;
     response.setHeader('Cache-Control', 'no-store');

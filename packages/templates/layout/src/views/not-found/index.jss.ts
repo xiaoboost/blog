@@ -97,6 +97,7 @@ export default createStyles({
   inversePaw: { fill: BgPrimary },
   tracks: { fill: TextTertiary },
   title: {
+    alignSelf: 'stretch',
     margin: 0,
     color: TextSecondary,
     fontFamily: `${NotFoundTitleFontFamily}, ${FontBody}`,

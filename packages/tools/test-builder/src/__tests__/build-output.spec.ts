@@ -242,6 +242,29 @@ describe('博客构建 e2e', () => {
     return [...html.matchAll(pattern)].map(([, href]) => href);
   }
 
+  it('根节点设置无单位的基础行高，文章正文保留原有排版', () => {
+    const layout = assets.find(({ path }) => /\/layout\.[^/]+\.css$/.test(path))!;
+    const post = assets.find(({ path }) => /\/post\.[^/]+\.css$/.test(path))!;
+    expect(layout.content.toString()).match(/:root\s*\{[^}]*line-height:\s*1\.5\s*[;}]/);
+    const article = /\.post-article-[\w-]+\s*\{[^}]*line-height:\s*normal\s*[;}]/;
+    expect(post.content.toString()).match(article);
+  });
+
+  it('站名和 Lato 常规字体使用独立文件，每页只预加载一次', () => {
+    const layout = assets.find(({ path }) => /\/layout\.[^/]+\.css$/.test(path))!;
+    const shared = assets.find(({ path }) => /\/layout-fonts\.[^/]+\.css$/.test(path))!;
+    const regular = assets.find(({ path }) => /\/Lato-Regular\.[^/]+\.woff2$/.test(path))!;
+    const title = assets.find(({ path }) => /\/site-title\.[^/]+\.woff2$/.test(path))!;
+    expect(layout.content.toString()).include(regular.path);
+    expect(shared.content.toString()).include(title.path);
+    for (const { path, content } of htmlAssets) {
+      const preloads = fontPreloadsIn(content.toString());
+      for (const font of [regular, title]) {
+        expect(preloads.filter((url) => url === font.path), path).length(1);
+      }
+    }
+  });
+
   it('全站字体共用外链，页面字体在原位置内联，WOFF2 路径与预加载一致', () => {
     const shared = assets.filter(({ path }) => /\/layout-fonts\.[^/]+\.css$/.test(path));
     const pageStyles = /\/(?:content-fonts|heading|slide-fonts|font-block)\.[^/]+\.css$/;
@@ -558,6 +581,26 @@ describe('博客构建 e2e', () => {
     expect(extractMetaContent(indexHtml, 'og:type')).eq('website');
     expect(postPage, '没有找到文章页').not.undefined;
     expect(extractMetaContent(postPage!.content.toString('utf-8'), 'og:type')).eq('article');
+  });
+
+  it('本地文章插图按原图宽高预留空间', () => {
+    let count = 0;
+    for (const { path, content } of htmlAssets) {
+      const pattern = /<img\b[^>]*class="post-image-inner-[^"]+"[^>]*>/g;
+      for (const [tag] of content.toString().matchAll(pattern)) {
+        const src = /\bsrc="([^"]+)"/.exec(tag)![1];
+
+        if (!src.startsWith('/') || src.startsWith('//')) {
+          continue;
+        }
+
+        const [file] = linkToAssetPaths(src, path);
+        const { width, height } = readImageMetadata(assetMap.get(file)!);
+        expect(tag, src).include(`width="${width}"`).and.include(`height="${height}"`);
+        count++;
+      }
+    }
+    expect(count).greaterThan(0);
   });
 
   it('所有 OG 图片使用专用命名、真实输出信息和受控体积，默认图共享一份', () => {

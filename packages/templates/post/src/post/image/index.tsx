@@ -1,5 +1,6 @@
 import { dirname, resolve } from 'path';
 import { usePageAsset, useRenderContext } from '@blog/context/runtime';
+import { readImageMetadata } from '@blog/node';
 import { isUrl } from '@blog/shared';
 import React from 'react';
 
@@ -39,11 +40,16 @@ export function img({ src, alt, loading = 'lazy' }: Props) {
     );
   }
 
+  // 复用已登记的图片内容，让浏览器在懒加载前就能按比例留出空间。
+  const { width, height } = readImageMetadata(asset.content);
+
   return (
     <figure className={styles.classes.postImageBox}>
       <img
         className={styles.classes.postImageInner}
         src={finalPath}
+        width={width}
+        height={height}
         alt={alt}
         loading={loading}
       />

@@ -18,6 +18,7 @@ export default createStyles({
     color: TextTertiary,
     textAlign: 'center',
     fontSize: FontSizeSm,
+    lineHeight: '1.25em',
 
     ...createMediaStylesByTemplate(
       (width) => ({
