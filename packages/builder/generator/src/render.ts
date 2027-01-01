@@ -22,7 +22,7 @@ export async function renderPages(
   ctx: BuildContext,
   { isPreBuild, dev }: RenderOptions,
 ): Promise<AssetData[]> {
-  const { site, pages } = ctx;
+  const { site, pagesToRender: pages } = ctx;
   const assets: AssetData[] = [];
 
   for (const page of pages) {

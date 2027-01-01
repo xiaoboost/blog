@@ -4,6 +4,7 @@ import type {
   BuildContextWithPage,
   BuildHook,
   InitHook,
+  IPage,
   PostBasicData,
   RuntimeContext,
   RuntimeHooks,
@@ -18,6 +19,10 @@ export const hooks: RuntimeHooks = {
   beforeStart: new AsyncSeriesHook<[]>(),
   afterPostDataReady: new AsyncSeriesHook<[PostBasicData[]]>(['PostData']),
   afterReady: new AsyncSeriesHook<[BuildContext]>(['BuildContext']),
+  selectRenderPages: new AsyncSeriesWaterfallHook<[IPage[], BuildContext]>([
+    'Pages',
+    'BuildContext',
+  ]),
   beforeBuild: new AsyncSeriesHook<[BuildContext]>(['BuildContext']),
   beforePageRender: new AsyncSeriesHook<[BuildContextWithPage]>(['BuildContextWithPage']),
   afterPageRender: new AsyncSeriesHook<[BuildContextWithPage]>(['BuildContextWithPage']),

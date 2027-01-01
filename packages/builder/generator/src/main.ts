@@ -12,6 +12,7 @@ import {
   aboutPath,
   publicPath,
 } from './constant';
+import { fontCache } from './font-cache';
 import { Site } from './model/site';
 import { createPages } from './pages';
 import { renderPages } from './render';
@@ -41,12 +42,14 @@ const main: RunnerCb = async (assets) => {
 
   const ctx: BuildContext = {
     pages,
+    pagesToRender: pages,
     site,
     rename: (asset) => Builder.renameAsset(asset) ?? asset.path,
     logger: Builder.logger,
   };
 
   await callHook('afterReady', ctx);
+  ctx.pagesToRender = await callHook('selectRenderPages', ctx.pages.slice(), ctx);
   endPrepare();
 
   const endPreRender = Builder.startMeasure('generator.preRender');
@@ -68,6 +71,9 @@ const main: RunnerCb = async (assets) => {
 
   const staticAssets = assets.concat(preAssets).concat(htmlAssets);
   const allProcessed = await callHook('processAssets', staticAssets);
+
+  // 复用页面的资源已补齐，保留这些页面仍在使用的字体子集。
+  fontCache.retainSubsets(allProcessed);
   await callHook('afterBuild', allProcessed.slice());
   endRender();
 

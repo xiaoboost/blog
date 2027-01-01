@@ -22,7 +22,7 @@ import type {
   RunnerInstance,
 } from './builder';
 import type { ErrorData } from './error';
-import type { BuildContext, BuildContextWithPage } from './page';
+import type { BuildContext, BuildContextWithPage, IPage } from './page';
 import type { PostBasicData, PostExportData } from './post';
 import type { TransformState, TransformContext, SourceFormat } from './transform';
 
@@ -200,6 +200,8 @@ export interface RuntimeHooks {
   afterPostDataReady: AsyncSeriesHook<[PostBasicData[]]>;
   /** 所有实例就绪 */
   afterReady: AsyncSeriesHook<[BuildContext]>;
+  /** 选择参与本轮预渲染和正式渲染的页面，未选中页面的产物由筛选插件补齐 */
+  selectRenderPages: AsyncSeriesWaterfallHook<[IPage[], BuildContext]>;
   /** 预构建完成后，正式构建前 */
   beforeBuild: AsyncSeriesHook<[BuildContext]>;
   /** 页面渲染前 */

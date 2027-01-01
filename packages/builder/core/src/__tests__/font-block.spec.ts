@@ -122,9 +122,11 @@ describe('FontBlock 构建与渲染', () => {
   }
 
   async function buildFonts(runtime: Runtime, ...contexts: IRenderContext[]) {
+    const pages = contexts.map(({ page }) => page);
     const ctx: BuildContext = {
       site: contexts[0].site,
-      pages: contexts.map(({ page }) => page),
+      pages,
+      pagesToRender: pages,
       logger,
       rename: ({ path }) => path,
     };

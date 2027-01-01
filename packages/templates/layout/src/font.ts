@@ -62,7 +62,7 @@ onBuild((runtime) => {
   });
 
   // 构建 + 产出
-  runtime.hooks.beforeBuild.tapPromise('layout:fonts-build', async ({ site, pages, rename }: BuildContext) => {
+  runtime.hooks.beforeBuild.tapPromise('layout:fonts-build', async ({ site, pagesToRender: pages, rename }: BuildContext) => {
     // 全局字体
     await site.buildFonts({
       scope: '/',

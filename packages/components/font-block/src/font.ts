@@ -23,7 +23,7 @@ export const useFontBlock = onBuildWithRender<FontBlockInput, string>(({
   const pageFonts = new WeakMap<IPage, Map<string, FontBlockData>>();
 
   // 排在模板字体之前，保持页面 CSS 和 preload 的顺序。
-  hooks.beforeBuild.tapPromise({ name: 'font-block', stage: -100 }, async ({ pages, rename }) => {
+  hooks.beforeBuild.tapPromise({ name: 'font-block', stage: -100 }, async ({ pagesToRender: pages, rename }) => {
     await Promise.all(pages.map(async (page) => {
       const fonts = pageFonts.get(page);
 

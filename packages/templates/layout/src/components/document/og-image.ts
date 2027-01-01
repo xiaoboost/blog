@@ -74,7 +74,7 @@ export const useOgImage = onBuildWithRender<string | undefined, string | undefin
 }) => {
   const images = getAccessor('layout:og-image:images', () => new Map<string, CachedImage>()).get();
 
-  hooks.beforeBuild.tapPromise('layout:og-images', async ({ site, pages, rename }) => {
+  hooks.beforeBuild.tapPromise('layout:og-images', async ({ site, pagesToRender: pages, rename }) => {
     // 这里不能改为并发，因为可能处理同一个图片
     for (const page of pages) {
       const post = page.type === 'post' ? page.data.post.data : undefined;

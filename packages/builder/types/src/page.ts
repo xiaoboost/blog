@@ -178,7 +178,10 @@ export interface ISite extends IResourceSet {
  * @description 传入 hook 的统一参数
  */
 export interface BuildContext {
+  /** 全站页面，供列表和全站插件使用 */
   pages: IPage[];
+  /** 本轮参与两次渲染和页面资源构建的页面 */
+  pagesToRender: IPage[];
   site: ISite;
   logger: Pick<Console, 'info' | 'debug' | 'error'>;
   rename: (asset: AssetData) => string;
