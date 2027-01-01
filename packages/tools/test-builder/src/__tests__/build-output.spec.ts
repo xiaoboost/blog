@@ -331,7 +331,7 @@ describe('博客构建 e2e', () => {
       .sort((a, b) => (Number(a.path.split('/')[2]) || 0) - (Number(b.path.split('/')[2]) || 0));
   }
 
-  it('归档按 12 篇分页，文章完整且没有重复', () => {
+  it('归档按 14 篇分页，文章完整且没有重复', () => {
     const pages = archivePages();
     const postLinks = (html: string) => (
       extractLinks(html).filter((href) => listedPostUrls.has(href))
@@ -339,10 +339,10 @@ describe('博客构建 e2e', () => {
     const actual: string[] = [];
     pages.forEach(({ content }, index) => {
       const links = postLinks(content.toString());
-      expect(links.length).to.be.within(1, 12);
+      expect(links.length).to.be.within(1, 14);
 
       if (index < pages.length - 1) {
-        expect(links.length).eq(12);
+        expect(links.length).eq(14);
       }
 
       actual.push(...links);

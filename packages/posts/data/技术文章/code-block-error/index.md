@@ -4,9 +4,7 @@ pathname: posts/code-errors
 create: 2024/05/08
 update: 2026/10/17
 description: TypeScript 官网逆向工程其之二——代码框的错误提示功能。
-tags:
-  - 前端技术
-  - 语言服务
+tags: 前端技术
 lsp: true
 ---
 
