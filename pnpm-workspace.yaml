@@ -6,13 +6,18 @@ packages:
   - packages/utils/*
   - packages/builder/*
 
-allowBuilds:
-  core-js: false
-  esbuild: true
-  unrs-resolver: true
+permissions:
+  "@zumer/snapdom":
+    skills: false
+  core-js:
+    build: false
+  esbuild:
+    build: true
+  unrs-resolver:
+    build: true
 
-updateConfig:
-  ignoreDependencies:
+update:
+  ignoreDeps:
     - "@types/node"
     - esbuild
     - ora

@@ -19,7 +19,6 @@
   "dependencies": {
     "@blog/core": "workspace:*",
     "@blog/types": "workspace:*",
-    "dotenv": "18.0.10",
     "tslib": "2.9.1",
     "tsx": "4.23.16",
     "yargs": "17.7.3"
