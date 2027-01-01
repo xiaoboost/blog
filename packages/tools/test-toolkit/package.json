@@ -34,7 +34,6 @@
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "@blog/context": "workspace:*",
     "@xiao-ai/utils": "1.6.7"
   }
 }

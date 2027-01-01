@@ -3,12 +3,6 @@ description: 准备依赖环境
 runs:
   using: "composite"
   steps:
-    - name: Create Env File
-      shell: bash
-      run: |
-        touch .env
-        echo 'ENV=GITHUB_CI' >> .env
-
     - name: Setup Node
       uses: actions/setup-node@v6
       with:
