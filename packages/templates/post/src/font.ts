@@ -27,7 +27,7 @@ onBuild((runtime) => {
   });
 
   // 收集字符 + 构建字体
-  runtime.hooks.beforeBuild.tapPromise(PostTemplate, async ({ rename, pages }: BuildContext) => {
+  runtime.hooks.beforeBuild.tapPromise(PostTemplate, async ({ rename, pagesToRender: pages }) => {
     await Promise.all(
       pages
         .filter((page) => page.type === 'post')

@@ -64,8 +64,10 @@ export function collect(children: ReactNode, context = renderContext()) {
 }
 
 export function buildContext(...contexts: IRenderContext[]): BuildContext {
+  const pages = contexts.map(({ page }) => page);
   return {
-    pages: contexts.map(({ page }) => page),
+    pages,
+    pagesToRender: pages,
     site: contexts[0].site,
     logger: console,
     rename: ({ path }) => `scripts/${path}`,

@@ -19,7 +19,7 @@ onBuild((runtime) => {
     }
   });
 
-  runtime.hooks.beforeBuild.tapPromise(SlideTemplate, async ({ pages, rename }) => {
+  runtime.hooks.beforeBuild.tapPromise(SlideTemplate, async ({ pagesToRender: pages, rename }) => {
     await Promise.all(
       pages
         .filter((page) => page.type === 'post')

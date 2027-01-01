@@ -16,12 +16,28 @@ const subsetOptions = { targetFormat: 'woff2', noLayoutClosure: true } as const;
 
 interface FontData {
   content: Buffer;
+  /** 字体内容的摘要，用于匹配可复用的字体子集。 */
   digest?: string;
 }
 
+interface FontFileData extends FontData {
+  /** 根据文件时间和大小判断是否需要重新读取源文件。 */
+  version: string;
+}
+
 interface FontCache {
-  files: Map<string, FontData & { version: string }>;
+  files: Map<string, FontFileData>;
   subsets: Map<string, Buffer>;
+}
+
+/** 重建 Map 并浅拷贝文件记录，避免引用旧 VM。原字体和子集的 Buffer 直接复用。 */
+function createFontCache(source?: FontCache): FontCache {
+  return {
+    files: new Map(
+      Array.from(source?.files ?? [], ([path, file]) => [path, { ...file }] as const),
+    ),
+    subsets: new Map(source?.subsets),
+  };
 }
 
 /** 同一轮的并发请求共享一次操作，失败后允许重试。 */
@@ -40,19 +56,32 @@ function requestOnce<T>(pending: Map<string, Promise<T>>, key: string, load: () 
 }
 
 export class FontBucket implements IFontBucket {
-  /** 跨轮只保留上一轮使用过的文件和子集。请求、页面路径和样式均不跨轮复用。 */
+  /** 每轮构建只从上一轮复用字体文件和子集。 */
   static createCache(getAccessor?: RuntimeContext['getAccessor']) {
     const storage = getAccessor?.<FontCache>('font-bucket:cache');
-    const saved = storage?.get();
-    // 旧 Map 和普通对象会引用创建它们的 VM。只沿用 Buffer，索引在本轮重建。
-    const previous: FontCache = { files: new Map(), subsets: new Map(saved?.subsets) };
-    saved?.files.forEach((file, path) => previous.files.set(path, { ...file }));
-    const current: FontCache = { files: new Map(), subsets: new Map() };
+    /** 上一轮构建留下的缓存，供本轮查询。 */
+    const previous = createFontCache(storage?.get());
+    /** 本轮构建的所有页面共享这份缓存。 */
+    const current = createFontCache();
+
+    // 下一轮构建将读到本轮写入 current 的内容。
     storage?.set(current);
+
+    /** 复用整页时会跳过 build，根据最终产物中的 Buffer 引用保留对应的字体子集。 */
+    const retainSubsets = (assets: AssetData[]) => {
+      const used = new Set(assets.map((asset) => asset.content));
+
+      for (const [key, content] of previous.subsets) {
+        if (used.has(content)) {
+          current.subsets.set(key, content);
+        }
+      }
+    };
 
     return {
       previous,
       current,
+      retainSubsets,
       pendingFiles: new Map<string, Promise<FontData>>(),
       pendingSubsets: new Map<string, Promise<Buffer>>(),
       buffers: new WeakMap<Buffer, FontData>(),

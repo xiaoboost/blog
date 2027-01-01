@@ -94,6 +94,11 @@ export async function applyPlugin(builder: Builder) {
     GlobalAssetLoader([{ test: /\.(css|js)$/ }]).apply(builder);
 
     if (opt.watch) {
+      if (!isProduction) {
+        const { PostCache } = await import('../plugins/post-cache/index.js');
+        PostCache().apply(builder);
+      }
+
       const { Development } = await import('../plugins/development/index.js');
       Development({ port: opt.port, hmr: opt.hmr }).apply(builder);
     }

@@ -104,6 +104,9 @@ export const Development = (opt?: DevOptions): BuilderPlugin => ({
       const log = () => logger.info(`网站已生成，部署至：${ips.join(', ')}`);
       const diff = hmr ? getFilesDiff(assets, vfs) : undefined;
 
+      // 清理上一轮产物
+      vfs.clear();
+
       for (const file of assets) {
         vfs.set(file.path, file.content);
       }

@@ -12,7 +12,7 @@ export const useRegisterSlide = onBuildWithRender<ISlideStore>(({ hooks }) => {
     }
   });
 
-  hooks.beforeBuild.tap('slide:config', ({ pages }) => {
+  hooks.beforeBuild.tap('slide:config', ({ pagesToRender: pages }) => {
     for (const page of pages) {
       const store = slideStores.get(page);
 

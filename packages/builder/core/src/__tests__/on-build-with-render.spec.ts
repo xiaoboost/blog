@@ -162,6 +162,7 @@ describe('onBuildWithRender', () => {
     assert.equal(runtime.render(useText, 'C', second), '<span></span>');
     const buildContext: BuildContext = {
       pages: [first.page, second.page],
+      pagesToRender: [first.page, second.page],
       site,
       logger,
       rename: (asset) => asset.path,

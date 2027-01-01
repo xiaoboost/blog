@@ -30,7 +30,7 @@ describe('FontBucket 字体缓存', () => {
   let failSubset: boolean;
 
   // 模拟 watch 的不同轮次，只有运行时访问器的内存跨 VM 共享。
-  function nextBuild() {
+  function nextBuild(reused: Buffer[] = []) {
     const module = {
       exports: {} as { FontBucket: typeof FontBucket; getAccessor: typeof getAccessor },
     };
@@ -69,6 +69,7 @@ describe('FontBucket 字体缓存', () => {
     });
     const { FontBucket: Bucket, getAccessor: accessor } = module.exports;
     const shared = Bucket.createCache(accessor);
+    shared.retainSubsets(reused.map((content, i) => ({ path: `${i}.woff2`, content })));
     return async (src: string | Buffer, text?: string) => {
       const input = typeof src === 'string' ? { fontSource: src } : { fontContent: src };
       const bucket = new Bucket(input, shared);
@@ -177,6 +178,18 @@ describe('FontBucket 字体缓存', () => {
     await fs.writeFile(file, 'CHANGED');
     assert.equal((await nextBuild()(file, 'ABC')).toString(), 'CHANGEDABC');
     assert.equal(subsets, 2);
+  });
+
+  it('跳过页面渲染时，仅保留仍在输出中的字体子集', async () => {
+    const first = nextBuild();
+    const a = await first(file, 'A');
+    const b = await first(file, 'B');
+    nextBuild([a]);
+    nextBuild([a]);
+    const again = nextBuild();
+    assert.equal(await again(file, 'A'), a);
+    assert.notEqual(await again(file, 'B'), b);
+    assert.equal(subsets, 3);
   });
 
   it('子集化失败后可以重试，未使用的子集不再保留', async () => {

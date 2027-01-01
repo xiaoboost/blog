@@ -95,6 +95,7 @@ describe('Layout OG 原图路径与构建阶段', () => {
     await runtime.callHook('beforeBuild', {
       site: site as unknown as ISite,
       pages: pages as unknown as IPage[],
+      pagesToRender: pages as unknown as IPage[],
       logger: console,
       rename: ({ path, content }) => production
         ? `/images/${basename(path, '.jpg')}.${createHash('md5').update(content).digest('hex')}.jpg`

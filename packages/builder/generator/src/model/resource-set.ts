@@ -1,4 +1,4 @@
-import { Builder, getAccessor } from '@blog/context/runtime';
+import { Builder } from '@blog/context/runtime';
 import { FontBucket, normalize } from '@blog/node';
 import type {
   AssetData,
@@ -11,9 +11,7 @@ import type {
   StyleAssetData,
   IBuildFontsOptions,
 } from '@blog/types';
-
-// 每轮构建加载一次模块，所有 Site 和 Page 共享本轮字体请求。
-const fontCache = FontBucket.createCache(getAccessor);
+import { fontCache } from '../font-cache';
 
 export abstract class ResourceSet implements IResourceSet {
   #links = new Map<string, LinkAssetData>();
