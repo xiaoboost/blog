@@ -26,6 +26,7 @@ export const PostSubTitleStyle = {
   fontSize: FontSizeSm,
   fontWeight: 'normal',
   fontFamily: FontBody,
+  transform: 'translateY(0.5px)',
 };
 
 export default createStyles({

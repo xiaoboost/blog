@@ -109,7 +109,7 @@ export default createStyles({
   entries: { listStyle: 'none', margin: 0, padding: 0 },
   row: {
     display: 'flex',
-    alignItems: 'baseline',
+    alignItems: 'center',
     justifyContent: 'space-between',
     gap: 22,
     margin: 0,
