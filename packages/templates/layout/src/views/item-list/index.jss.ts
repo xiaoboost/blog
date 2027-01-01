@@ -20,6 +20,7 @@ export default createStyles({
 
     '& $itemListTitle': {
       fontSize: '2.4em',
+      lineHeight: 1.45,
       margin: [
         0,
         10,
@@ -49,6 +50,14 @@ export default createStyles({
           borderBottom: 'none',
         },
 
+        // 只收紧标题和日期，标签总数沿用全局行高。
+        '& > span:first-child': {
+          lineHeight: 1.125,
+        },
+        '& time': {
+          display: 'block',
+          lineHeight: 1.1,
+        },
         '& a': {
           ...PostTitleStyle,
           fontSize: FontSizeMd,

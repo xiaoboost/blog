@@ -11,6 +11,10 @@ import { PaginationShadow } from '../../styles/theme/token';
 
 export default createStyles({
   paginationAction: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 4,
+    lineHeight: 20 / 14,
     padding: 10,
     backgroundColor: BgSecondary,
     boxShadow: PaginationShadow,

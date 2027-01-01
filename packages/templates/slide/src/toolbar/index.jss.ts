@@ -87,7 +87,9 @@ export default createStyles({
     fontFamily: FontBody,
     fontSize: FontSizeRegular,
     userSelect: 'none',
-    '&[hidden], & [hidden], :fullscreen &': { display: 'none' },
+    // 首屏等待字体和图片时预留工具栏的位置，避免就绪后把页脚往下推。
+    '&[hidden]': { display: 'block', visibility: 'hidden' },
+    '& [hidden], :fullscreen &': { display: 'none' },
     '& button': {
       display: 'inline-flex',
       alignItems: 'center',

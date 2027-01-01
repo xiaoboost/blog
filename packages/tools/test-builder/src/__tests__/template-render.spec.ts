@@ -133,6 +133,7 @@ describe('模板内部装配资源', () => {
       expect(scripts.filter((src) => src === '/preview/scripts/layout.js'), path).length(1);
       expect(scripts.filter((src) => src === '/preview/scripts/theme.js'), path).length(1);
       expect(html, path).include('href="/preview/styles/layout.css"');
+      expect(html, path).include('href="/preview/fonts/Lato-Regular.woff2"');
       expect(html, path).not.include('<style>@font-face');
       const fontPattern = /href="([^"]*\/(?:heading|slide-fonts|content-fonts)\.css)"/g;
       const fontLinks = [...html.matchAll(fontPattern)];

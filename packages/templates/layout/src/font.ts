@@ -5,6 +5,7 @@ import ListItemTitleFontFile from '@blog/styles/fonts/SourceHanSerif/SourceHanSe
 import type { BuildContext } from '@blog/types';
 import SiteTitleFontFile from './assets/fonts/dancing/dancing.ttf?raw';
 import NotFoundTitleFontFile from './assets/fonts/KNMaiyuan/KNMaiyuan-Regular.ttf?raw';
+import latoRegular from './assets/fonts/Lato/Lato-Regular.woff2';
 import ArchiveYearFontFile from './assets/fonts/Lora/Lora-Regular.ttf?raw';
 import {
   SiteTitleFontFamily,
@@ -21,6 +22,12 @@ import {
 onBuild((runtime) => {
   // 注册共享字体
   runtime.hooks.afterReady.tap('layout:shared-fonts', ({ site }: BuildContext) => {
+    site.addPreload({
+      href: latoRegular,
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
     site.ensureFontBucket(SiteTitleFontFamily, SiteTitleFontFile);
     site.ensureFontBucket(
       ListTitleFontFamily,

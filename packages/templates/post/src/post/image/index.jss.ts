@@ -19,6 +19,7 @@ export default createStyles({
     '& $postImageInner': {
       cursor: 'zoom-in',
       maxWidth: '100%',
+      height: 'auto',
     },
   },
 });

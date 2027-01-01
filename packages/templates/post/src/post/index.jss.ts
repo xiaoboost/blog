@@ -114,12 +114,15 @@ export default createStyles({
     '& $postHeaderCreate': {
       color: TextTertiary,
       fontSize: `calc(${FontSizeRegular} - 1px)`,
+      lineHeight: 1.15,
       fontWeight: 'normal',
       fontFamily: FontBody,
     },
     '& $postArticle': {
       [ParagraphIndentToken]: '2em',
       fontSize: FontSizeMd,
+      // 保留正文内部原有的排版，段落、标题等仍使用自己的行高。
+      lineHeight: 'normal',
       ...createMediaStylesByTemplate(
         (width) => ({ padding: `16px ${width}px` }),
         { pc: indent, phone: smallIndent },

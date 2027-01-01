@@ -37,7 +37,7 @@ export function Pagination({ newer, older, numbered }: PaginationProps) {
             aria-label="新篇"
           >
             <ArrowLeft />
-            {' 新篇'}
+            新篇
           </a>
         )}
       </div>
@@ -83,7 +83,7 @@ export function Pagination({ newer, older, numbered }: PaginationProps) {
             rel="next"
             aria-label="旧闻"
           >
-            {'旧闻 '}
+            旧闻
             <ArrowRight />
           </a>
         )}

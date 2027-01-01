@@ -313,6 +313,11 @@ describe('mergeStyles — 合并 StyleSheet', () => {
 });
 
 describe('createFontFaceStyles — 字体声明', () => {
+  it('按需指定字体加载策略', () => {
+    const s = createFontFaceStyles('"Lato"', 'normal', 'normal', '/fonts/Lato-Regular', 'optional');
+    expect(s.toString()).include('font-display: optional;');
+  });
+
   it('生成 @font-face 规则', () => {
     const s = createFontFaceStyles('"Lato"', 'normal', 'bold', '/fonts/Lato-Bold');
     expect(s.toString()).to.equal(`@font-face {

@@ -30,14 +30,19 @@ export default createStyles({
     justifyContent: 'space-between',
     alignItems: 'center',
     width: WidthMain,
+    minWidth: 0,
     padding: [0, 10],
 
     '& $mainTitle': {
       display: 'flex',
       fontSize: FontSizeXl,
+      lineHeight: 1.2,
       color: TextPrimary,
       alignItems: 'center',
-      fontFamily: `${SiteTitleFontFamily}, ${FontHeading}`,
+      // 站名字体加载前，给导航留足空间，避免宽一些的备用字体把整个顶栏撑开。
+      fontFamily: `${SiteTitleFontFamily}, "Times New Roman", ${FontHeading}`,
+      minWidth: 0,
+      overflowX: 'clip',
       whiteSpace: 'nowrap',
 
       '@media (max-width: 480px)': {
@@ -48,6 +53,7 @@ export default createStyles({
   mainNav: {
     display: 'flex',
     alignItems: 'center',
+    whiteSpace: 'nowrap',
     height: '100%',
   },
   mainNavItem: {
@@ -69,6 +75,9 @@ export default createStyles({
 
     '@media (max-width: 480px)': {
       marginLeft: 10,
+    },
+    '@media (max-width: 340px)': {
+      marginLeft: 6,
     },
   },
   mainNavItemBar: {

@@ -46,6 +46,7 @@ export default createStyles({
   range: {
     color: TextTertiary,
     fontSize: 12,
+    lineHeight: 1.1,
     fontVariantNumeric: 'tabular-nums',
     letterSpacing: '.08em',
     whiteSpace: 'nowrap',
