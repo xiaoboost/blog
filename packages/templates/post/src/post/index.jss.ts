@@ -32,7 +32,6 @@ import {
   BgCode,
   CodeUnderline,
   EmphasisUnderline,
-  EmphasisShadow,
   EmphasisStrongBg,
   EmphasisStrongShadow,
   FontEm,
@@ -222,10 +221,17 @@ export default createStyles({
       '& em': {
         margin: '0 2px',
         fontStyle: 'normal',
-        textDecoration: 'none',
         fontFamily: FontEm,
-        backgroundImage: EmphasisUnderline,
-        textShadow: EmphasisShadow,
+        textDecorationLine: 'underline',
+        textDecorationColor: EmphasisUnderline,
+        textDecorationThickness: '1px',
+        textUnderlineOffset: '0.2em',
+        textDecorationSkipInk: 'auto',
+
+        // 三个✳的强调，去掉外层原生下划线避免穿透到 strong
+        '&:has(> strong)': {
+          textDecorationLine: 'none',
+        },
 
         // 三个✳的强调，样式和普通的强调有所不同
         '& > strong': {
@@ -237,7 +243,6 @@ export default createStyles({
           fontWeight: 'bold',
           webkitBoxDecorationBreak: 'clone',
           backgroundImage: EmphasisStrongBg,
-          // 这里下面的方向是 2.5，多出来的 0.5 是为了遮住 em 原本的 2px 下划线
           padding: [
             0,
             2,

@@ -11,6 +11,5 @@ export const [FontEmToken, FontEm] = createToken('font-em');
 
 // em 强调复合 token
 export const [EmphasisUnderlineToken, EmphasisUnderline] = createToken('emphasis-underline');
-export const [EmphasisShadowToken, EmphasisShadow] = createToken('emphasis-shadow');
 export const [EmphasisStrongBgToken, EmphasisStrongBg] = createToken('emphasis-strong-bg');
 export const [EmphasisStrongShadowToken, EmphasisStrongShadow] = createToken('emphasis-strong-shadow');

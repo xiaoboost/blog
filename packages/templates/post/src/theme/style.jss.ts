@@ -16,7 +16,6 @@ import {
   TocShadowToken,
   FontEmToken,
   EmphasisUnderlineToken,
-  EmphasisShadowToken,
   EmphasisStrongBgToken,
   EmphasisStrongShadowToken,
 } from './token';
@@ -73,39 +72,10 @@ export default createThemeStylesByVars({
     light: `${CustomFont.EMLora}, ${FontDefault}`,
   },
 
-  // em 强调 — 下划线
+  // em 强调 — 下划线颜色
   [EmphasisUnderlineToken]: {
-    light: [
-      'linear-gradient(',
-      'to top,',
-      'transparent,',
-      'transparent 0px,',
-      `${Gray[400]} 0px,`,
-      `${Gray[400]} 1px,`,
-      'transparent 1px',
-      ')',
-    ].join(' '),
-    dark: [
-      'linear-gradient(',
-      'to top,',
-      'transparent,',
-      'transparent 0px,',
-      `${Gray[600]} 0px,`,
-      `${Gray[600]} 1px,`,
-      'transparent 1px',
-      ')',
-    ].join(' '),
-  },
-
-  // em 强调 — 镂空阴影
-  [EmphasisShadowToken]: {
-    light: [
-      `-1px -1px 0 ${Gray[0]},`,
-      `1px -1px 0 ${Gray[50]},`,
-      `-1px 1px 0 ${Gray[50]},`,
-      `1px 1px ${Gray[50]}`,
-    ].join(' '),
-    dark: 'none',
+    light: Gray[400].toString(),
+    dark: Gray[600].toString(),
   },
 
   // em > strong — 填充背景
