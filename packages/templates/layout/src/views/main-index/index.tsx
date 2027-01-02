@@ -1,4 +1,5 @@
 import { useRenderContext } from '@blog/context/runtime';
+import { OpenBook, SlideScreen } from '@blog/icons';
 import { normalizeUrl } from '@blog/node';
 import type { PostExportData } from '@blog/types';
 import Moment from 'moment';
@@ -10,35 +11,60 @@ import { ListItemTitleFontFamily } from '../../constant/font';
 
 import styles from './index.jss';
 
-function Post({ data: post }: PostExportData) {
+function PostFormat({ data, config }: PostExportData) {
+  if (data.template === 'slide') {
+    const count = config.slide?.sections.length;
+    return (
+      <span className={styles.classes.postsListItemFormat}>
+        <SlideScreen className={styles.classes.postsListItemFooterIcon} />
+        <span className={styles.classes.postsListItemFooterText}>
+          {count ? `幻灯片 · ${count} 页` : '幻灯片'}
+        </span>
+      </span>
+    );
+  }
+
+  const { wordCount } = config;
+  return (
+    <span className={styles.classes.postsListItemFormat}>
+      <OpenBook className={styles.classes.postsListItemFooterIcon} />
+      <span className={styles.classes.postsListItemFooterText}>
+        {wordCount ? `${wordCount.toLocaleString('zh-CN')} 字` : '文章'}
+      </span>
+    </span>
+  );
+}
+
+function Post(props: PostExportData) {
+  const { data: post } = props;
+
   return (
     <article className={styles.classes.postsListItem}>
       <header className={styles.classes.postsListItemHeader}>
         <span>
           <a href={normalizeUrl(post.pathname)}>{post.title}</a>
         </span>
-        <time dateTime={new Date(post.create).toISOString()}>{Moment.utc(post.create).format('yyyy-MM-DD')}</time>
       </header>
+      <time dateTime={new Date(post.create).toISOString()}>
+        {Moment.utc(post.create).format('YYYY-MM-DD')}
+      </time>
       <div className={styles.classes.postsListItemDescription}>{post.description}</div>
-      {post.tags.length !== 0 && (
-        <footer className={styles.classes.postsListItemFooter}>
-          <Tags className={styles.classes.postsListItemFooterIcon} />
-          {post.tags.map((tag, i, arr) => (
-            <React.Fragment key={tag.name}>
-              <a
-                href={tag.url}
-                title={`跳转至“${tag.name}”标签页面`}
-                className={styles.classes.postsListItemFooterTag}
-              >
-                {tag.name}
-              </a>
-              {i !== arr.length - 1 && (
-                <span className={styles.classes.postsListItemFooterTagSplit}>、</span>
-              )}
-            </React.Fragment>
-          ))}
-        </footer>
-      )}
+      <footer className={styles.classes.postsListItemFooter}>
+        {post.tags.length > 0 && (
+          <span className={styles.classes.postsListItemTags}>
+            <Tags className={styles.classes.postsListItemFooterIcon} aria-hidden="true" />
+            <span className={styles.classes.postsListItemFooterText}>
+              {post.tags.map((tag, i) => (
+                <React.Fragment key={tag.name}>
+                  {i > 0 && '、'}
+                  <a href={tag.url} title={`跳转至“${tag.name}”标签页面`}>{tag.name}</a>
+                </React.Fragment>
+              ))}
+            </span>
+          </span>
+        )}
+        <PostFormat {...props} />
+      </footer>
     </article>
   );
 }

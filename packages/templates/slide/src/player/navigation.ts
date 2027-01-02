@@ -1,6 +1,5 @@
-import type { SectionConfig } from '@blog/types';
+import type { SlideMeta } from '@blog/types';
 
-export type PageInfo = Pick<SectionConfig, 'title' | 'chapter'>;
 export interface Entry {
   index: number;
   name: string;
@@ -15,7 +14,7 @@ export function pagePosition(index: number, count: number) {
 }
 
 /** 没有章节标记时，目录仍可以按页跳转。封面不额外生成圆点。 */
-export function getDirectory(pages: PageInfo[]) {
+export function getDirectory(pages: SlideMeta['sections']) {
   const chapters: Entry[] = [];
   pages.forEach(({ chapter }, index) => {
     if (chapter) {

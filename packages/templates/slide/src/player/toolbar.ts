@@ -1,11 +1,12 @@
+import type { SlideMeta } from '@blog/types';
 import styles from '../toolbar/index.jss';
-import { type PageInfo, formatPage, getDirectory } from './navigation';
+import { formatPage, getDirectory } from './navigation';
 import { bindProgress } from './progress';
 
 interface ToolbarOptions {
   toolbar: HTMLElement;
   card: HTMLElement;
-  pages: PageInfo[];
+  pages: SlideMeta['sections'];
   show: (index: number) => void;
   signal: AbortSignal;
 }
@@ -26,7 +27,7 @@ export function bindToolbar({
   const prev = find<HTMLButtonElement>(s.prev);
   const next = find<HTMLButtonElement>(s.next);
   const announcement = find(s.announcement);
-  const input = toolbar.querySelector<HTMLInputElement>(`.${s.currentPage}`);
+  const input = find<HTMLInputElement>(s.currentPage);
   const { entries, chapters } = getDirectory(pages);
   const options = { signal };
   const last = pages.length - 1;
@@ -96,28 +97,26 @@ export function bindToolbar({
   prev.addEventListener('click', () => show(current - 1), options);
   next.addEventListener('click', () => show(current === last ? 0 : current + 1), options);
 
-  if (input) {
-    const total = formatPage(last);
-    find(s.totalPages).textContent = total;
-    input.style.width = `${total.length}ch`;
-    input.addEventListener('focus', () => input.select(), options);
-    input.addEventListener('blur', () => {
-      input.value = formatPage(current);
-    }, options);
-    input.addEventListener('keydown', (event) => {
-      if (event.isComposing || (event.key !== 'Enter' && event.key !== 'Escape')) {
-        return;
-      }
+  const total = formatPage(last);
+  find(s.totalPages).textContent = total;
+  input.style.width = `${total.length}ch`;
+  input.addEventListener('focus', () => input.select(), options);
+  input.addEventListener('blur', () => {
+    input.value = formatPage(current);
+  }, options);
+  input.addEventListener('keydown', (event) => {
+    if (event.isComposing || (event.key !== 'Enter' && event.key !== 'Escape')) {
+      return;
+    }
 
-      event.preventDefault();
-      const value = input.value.trim();
-      card.focus({ preventScroll: true });
+    event.preventDefault();
+    const value = input.value.trim();
+    card.focus({ preventScroll: true });
 
-      if (event.key === 'Enter' && /^\d+$/.test(value)) {
-        show(Number(value) - 1);
-      }
-    }, options);
-  }
+    if (event.key === 'Enter' && /^\d+$/.test(value)) {
+      show(Number(value) - 1);
+    }
+  }, options);
 
   return (index: number) => {
     close();
@@ -130,7 +129,7 @@ export function bindToolbar({
     next.title = index === last ? '回到封面' : '下一页';
     next.setAttribute('aria-label', next.title);
 
-    if (input && document.activeElement !== input) {
+    if (document.activeElement !== input) {
       input.value = formatPage(index);
     }
 

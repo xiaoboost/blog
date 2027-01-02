@@ -9,6 +9,10 @@ export const useRegisterSlide = onBuildWithRender<ISlideStore>(({ hooks }) => {
   hooks.afterReady.tap('slide:config', ({ pages }) => {
     for (const page of pages) {
       slideStores.delete(page);
+
+      if (page.type === 'post') {
+        delete page.data.post.config.slide;
+      }
     }
   });
 
@@ -24,7 +28,12 @@ export const useRegisterSlide = onBuildWithRender<ISlideStore>(({ hooks }) => {
         continue;
       }
 
-      page.addBrowserConfig({ slide: store.getConfig() });
+      const slide = store.getConfig();
+      page.addBrowserConfig({ slide });
+
+      if (page.type === 'post') {
+        page.data.post.config.slide = slide;
+      }
     }
   });
 

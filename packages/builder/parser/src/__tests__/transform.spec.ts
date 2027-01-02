@@ -13,6 +13,7 @@ describe('post compile pipeline', () => {
       [request]: ['/posts/example/styles/article.css'],
     });
     expect(post.resources.getAssetNames()).deep.eq(['/styles/slide.css', '/posts/example/styles/article.css']);
+    expect(post.config).deep.eq({});
     expect(post.code).contain('const __slideAssets = 42');
   });
 
@@ -43,6 +44,7 @@ describe('post compile pipeline', () => {
       '',
     ].join('\n'));
     const { data } = post;
+    expect(post.config.wordCount).eq(0);
     expect(data).include({ public: false, toc: false, draft: true });
     expect(data.tags.map(({ name }) => name)).deep.eq(['标签甲', '标签乙']);
     expect(data.filePath).eq('/test/post.mdx');
@@ -173,11 +175,14 @@ describe('post compile pipeline', () => {
     expect(disabled.data.lsp).false;
   });
 
-  it('格式化不会改变导出数据、资源与渲染结果', async () => {
+  it('格式化不会改变导出数据、字数、资源与渲染结果', async () => {
     const content = '# 标题\n\n"引号"、反斜杠 \\ 与 $x$\n\n![图](./image.png)';
     const plain = await compilePost(content);
     const formatted = await compilePost(content, '', true);
     expect(formatted.data).deep.eq(plain.data);
+    // 标题和正文共八个汉字，忽略公式和图片说明。
+    expect(plain.config).deep.eq({ wordCount: 8 });
+    expect(formatted.config).deep.eq(plain.config);
     expect(formatted.resources.getAssetNames()).deep.eq(plain.resources.getAssetNames());
     expect(formatted.default()).deep.eq(plain.default());
   });

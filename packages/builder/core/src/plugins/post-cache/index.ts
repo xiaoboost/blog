@@ -1,5 +1,10 @@
 import { dirname, isAbsolute } from 'node:path';
-import type { AssetData, BuilderPlugin, RunnerInstance } from '@blog/types';
+import type {
+  AssetData,
+  BuilderPlugin,
+  PostConfig,
+  RunnerInstance,
+} from '@blog/types';
 import { findChangedPost, isInside, postSignature } from './selection';
 
 const pluginName = 'post-cache';
@@ -7,6 +12,7 @@ const pluginName = 'post-cache';
 interface CachedPost {
   signature: string;
   assets: AssetData[];
+  config: PostConfig;
 }
 
 /** 缓存仅属于本次 watch，不跨轮保存页面实例或 React 组件。 */
@@ -76,7 +82,7 @@ export const PostCache = (): BuilderPlugin => ({
               target = undefined;
             }
 
-            pending.set(filePath, { signature, assets: [] });
+            pending.set(filePath, { signature, assets: [], config: {} });
           }
 
           if (!target || pending.size !== committed.size) {
@@ -95,6 +101,7 @@ export const PostCache = (): BuilderPlugin => ({
               return true;
             }
 
+            page.data.post.config = structuredClone(cached.config);
             pending.set(filePath, cached);
             reused.push(...cached.assets);
             return false;
@@ -102,10 +109,15 @@ export const PostCache = (): BuilderPlugin => ({
         });
 
         hooks.afterPageRender.tap(pluginName, ({ page }) => {
-          const post = page.type === 'post' && pending.get(page.data.post.data.filePath);
+          if (page.type !== 'post') {
+            return;
+          }
 
-          if (post) {
-            post.assets = [page.toAsset(), ...page.getAssets()]
+          const cached = pending.get(page.data.post.data.filePath);
+
+          if (cached) {
+            cached.config = structuredClone(page.data.post.config);
+            cached.assets = [page.toAsset(), ...page.getAssets()]
               .map(({ path, content }) => ({ path, content }));
           }
         });

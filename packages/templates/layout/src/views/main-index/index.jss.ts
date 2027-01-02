@@ -1,5 +1,6 @@
 import {
   createStyles,
+  mediaPhone,
   TextPrimary,
   BgSecondary,
   BorderPrimary,
@@ -31,12 +32,13 @@ export const PostSubTitleStyle = {
 
 export default createStyles({
   postsListItemFooter: {},
+  postsListItemFooterIcon: { marginRight: 4 },
+  postsListItemFooterText: PostSubTitleStyle,
   postsListItemDescription: {},
   postsListItemHeader: {},
   postsListItem: {},
-  postsListItemFooterIcon: {},
-  postsListItemFooterTag: {},
-  postsListItemFooterTagSplit: {},
+  postsListItemTags: {},
+  postsListItemFormat: {},
   postsList: {
     color: TextPrimary,
     backgroundColor: BgSecondary,
@@ -46,6 +48,10 @@ export default createStyles({
     boxShadow: ShadowCard,
 
     '& $postsListItem': {
+      display: 'grid',
+      gridTemplateColumns: 'minmax(0, 1fr) auto',
+      gridTemplateAreas: '"title date" "summary summary" "meta meta"',
+      gap: [12, 16],
       margin: 0,
       padding: '20px 24px',
       boxShadow: 'none',
@@ -55,14 +61,33 @@ export default createStyles({
       fontWeight: 'normal',
       color: TextPrimary,
 
+      '& > time': {
+        ...PostSubTitleStyle,
+        gridArea: 'date',
+        alignSelf: 'center',
+        whiteSpace: 'nowrap',
+        fontSize: `calc(${FontSizeRegular} - 1px)`,
+        lineHeight: 1.15,
+      },
+      [mediaPhone]: {
+        gridTemplateAreas: '"title title" "summary summary" "meta date"',
+        padding: [20, 18],
+        columnGap: 10,
+
+        '& > time': {
+          fontSize: FontSizeSm,
+          lineHeight: 1.5,
+          alignSelf: 'end',
+        },
+      },
       '&:last-child': {
         borderBottom: 'none',
       },
     },
     '& $postsListItemHeader': {
+      gridArea: 'title',
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'space-between',
 
       '& a': {
         ...PostTitleStyle,
@@ -70,40 +95,35 @@ export default createStyles({
         display: 'block',
         fontSize: `calc(${FontSizeLg} - 1px)`,
         lineHeight: 1.35,
-      },
-      '& time': {
-        ...PostSubTitleStyle,
-        fontSize: `calc(${FontSizeRegular} - 1px)`,
-        lineHeight: 1.15,
+        textWrap: 'balance',
       },
     },
     '& $postsListItemDescription': {
+      gridArea: 'summary',
       fontSize: FontSizeRegular,
       lineHeight: 20 / 14,
-      marginTop: 12,
     },
     '& $postsListItemFooter': {
+      gridArea: 'meta',
+      color: TextTertiary,
       fontSize: FontSizeSm,
       lineHeight: 1.5,
-      marginTop: 12,
       display: 'flex',
+      flexWrap: 'wrap',
+      gap: [4, 16],
       alignItems: 'center',
 
-      '& $postsListItemFooterIcon': {
-        marginRight: 4,
-        color: TextTertiary,
+      '& $postsListItemTags, & $postsListItemFormat': {
+        display: 'inline-flex',
+        alignItems: 'center',
       },
-      '& $postsListItemFooterTagSplit': {
-        color: TextTertiary,
-        cursor: 'default',
+      '& $postsListItemTags': {
+        '& $postsListItemFooterText': { display: 'inline-flex', flexWrap: 'wrap' },
+        '& a': { color: 'inherit', '&:hover': { color: TextPrimary } },
       },
-      '& $postsListItemFooterTag': {
-        margin: 0,
-        color: TextTertiary,
-
-        '&:hover': {
-          color: TextPrimary,
-        },
+      '& $postsListItemFormat': {
+        whiteSpace: 'nowrap',
+        '& $postsListItemFooterIcon': { fontSize: 14 },
       },
     },
   },

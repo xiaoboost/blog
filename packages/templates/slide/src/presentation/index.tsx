@@ -5,11 +5,10 @@ import styles from './index.jss';
 
 interface PresentationProps {
   title: string;
-  showPageNumber: boolean;
   children: ReactNode;
 }
 
-export function Presentation({ title, children, showPageNumber }: PresentationProps) {
+export function Presentation({ title, children }: PresentationProps) {
   return (
     <div className={styles.classes.presentation}>
       <article
@@ -23,7 +22,7 @@ export function Presentation({ title, children, showPageNumber }: PresentationPr
         <ReadingHint />
         <noscript>请启用 JavaScript 查看幻灯片。</noscript>
       </article>
-      <Toolbar title={title} showPageNumber={showPageNumber} />
+      <Toolbar title={title} />
       <LoadingError />
     </div>
   );
