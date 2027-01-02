@@ -179,9 +179,13 @@ export default createStyles({
           boxSizing: 'border-box',
           textAlign: 'center',
         },
-        '&:hover $postAnchor': {
+        '&:hover $postAnchor, & $postAnchor:focus-visible': {
           opacity: 1,
         },
+      },
+      '& a:focus-visible': {
+        outlineOffset: -1,
+        backgroundColor: 'color-mix(in srgb, currentColor 12%, transparent)',
       },
       '& span$postSoftBreak': {
         display: 'inline-block',

@@ -4,6 +4,8 @@ import {
   BgSecondary,
   BorderPrimary,
   DurationNormal,
+  DurationFast,
+  mediaPhone,
 } from '@blog/styles/compile';
 import { GotoTopShadow } from '../../styles/theme/token';
 
@@ -16,7 +18,19 @@ export default createStyles({
     fontSize: '1.4em',
     borderRadius: '100%',
     lineHeight: '2em',
-    opacity: 0,
+    transition: `opacity ${DurationNormal} linear, visibility ${DurationNormal} linear`,
+
+    '&[inert]': {
+      opacity: 0,
+      visibility: 'hidden',
+      pointerEvents: 'none',
+    },
+    [mediaPhone]: {
+      transitionDuration: DurationFast,
+    },
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
 
     '& $gotoTopBtn': {
       display: 'flex',

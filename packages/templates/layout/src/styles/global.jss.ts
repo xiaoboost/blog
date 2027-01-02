@@ -12,6 +12,7 @@ import {
   FontBody,
   FontHeading,
   FontSizeRegular,
+  RadiusSm,
   DurationFast,
   DurationNormal,
 } from '@blog/styles/compile';
@@ -77,10 +78,16 @@ const global = createStyles({
       color: LinkDefault,
       transition: `color ${DurationFast}, background ${DurationNormal}`,
 
-      '&:hover, &:focus': {
-        outline: 0,
+      '&:hover, &:focus-visible': {
         color: LinkHover,
       },
+      '&:focus-visible': {
+        borderRadius: RadiusSm,
+      },
+    },
+    'a:focus-visible, button:focus-visible': {
+      outline: `2px solid ${LinkDefault}`,
+      outlineOffset: 3,
     },
     body: {
       display: 'flex',

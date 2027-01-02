@@ -11,7 +11,7 @@ import {
   FontSizeLg,
 } from '@blog/styles/compile';
 import { SiteTitleFontFamily } from '../../constant/font';
-import { ShadowHeader } from '../../styles/theme/token';
+import { LinkDefault, ShadowHeader } from '../../styles/theme/token';
 
 export default createStyles({
   mainTitle: {},
@@ -71,6 +71,18 @@ export default createStyles({
 
     '&:hover': {
       color: TextSecondary,
+    },
+    // 链接的点击区域占满顶栏，焦点框只围住文字，给底部的当前页标记留出空间。
+    '&:focus-visible': {
+      outline: 'none',
+      '&::after': {
+        content: '""',
+        position: 'absolute',
+        inset: '8px -2px',
+        outline: `2px solid ${LinkDefault}`,
+        borderRadius: 'inherit',
+        pointerEvents: 'none',
+      },
     },
 
     '@media (max-width: 480px)': {

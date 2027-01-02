@@ -3,7 +3,7 @@ import styles from './index.jss';
 
 export function GotoTop() {
   return (
-    <div className={styles.classes.gotoTop}>
+    <div className={styles.classes.gotoTop} inert>
       <button type="button" className={styles.classes.gotoTopBtn} aria-label="回到顶部">
         <svg
           aria-hidden="true"

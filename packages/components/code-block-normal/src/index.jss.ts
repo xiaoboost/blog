@@ -96,7 +96,7 @@ export default createStyles({
       margin: 0,
       padding: 0,
       border: 0,
-      outline: 'none',
+      outlineOffset: 0,
       borderRadius: RadiusMd,
       backgroundColor: 'transparent',
       color: CodeGutterColor,
