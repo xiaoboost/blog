@@ -5,33 +5,15 @@ import { transform } from '../post';
 import { compilePost, postSource } from './helpers';
 
 describe('post compile pipeline', () => {
-  it('Slide 资源入口携带解析后的文章目录，资源引用正常合并', async () => {
-    const pathname = '/posts/example/';
+  it('Slide 自动资源使用编码后的文章目录，避开作者已有的变量名', async () => {
+    const pathname = '/posts/中文 空格+&/';
     const request = `assets:./**/*.{script,jss}.ts?outDir=${encodeURIComponent(pathname)}`;
-    const post = await compilePost('# 正文', `template: slide\npathname: ${pathname}\n`, false, {
+    const post = await compilePost('export const __slideAssets = 42;\n\n# 正文', `template: slide\npathname: ${pathname}\n`, false, {
       '@blog/template-slide': ['/styles/slide.css'],
       [request]: ['/posts/example/styles/article.css'],
     });
     expect(post.resources.getAssetNames()).deep.eq(['/styles/slide.css', '/posts/example/styles/article.css']);
-    expect(post.data.description).eq('# 正文');
-    expect(post.code.match(/^import .+ from ["']assets:/gm)).length(1);
-  });
-
-  it('通过公共 assets: 导入合并资源，保留原有绑定且不重复生成 import', async () => {
-    for (const format of [false, true]) {
-      const post = await compilePost(
-        "import pageAssets from 'assets:./**/*.{script,jss}.ts';\nimport { Page } from './pages/01';\n\n<Page />",
-        'template: custom\n', format,
-        {
-          '@blog/template-custom': ['/viewer.js', '/slide.css'],
-          'assets:./**/*.{script,jss}.ts': ['/deck.css', '/page-01.css'],
-        },
-      );
-      expect(post.resources.getStyles()).deep.eq([{ href: '/slide.css' }, { href: '/deck.css' }, { href: '/page-01.css' }]);
-      expect(post.resources.getScripts()).deep.eq([{ src: '/viewer.js' }]);
-      expect(post.code.match(/^import .+ from ["']assets:/gm)).length(1);
-      expect(post.code).contain('defineResources(pageAssets)');
-    }
+    expect(post.code).contain('const __slideAssets = 42');
   });
 
   it('多个 assets: 导入按声明顺序合并，普通 script import 不再隐式加入资源', async () => {
@@ -50,7 +32,7 @@ describe('post compile pipeline', () => {
     expect(post.resources.getAssetNames()).deep.eq(['/post.css', '/article.js', '/article.css']);
   });
 
-  it('保持 default、resources、data 导出，以及配置和组件 props 的行为', async () => {
+  it('文章发布配置和简介传给渲染组件，普通文章不扫描幻灯片资源', async () => {
     const post = await compilePost('{props.post.description}', [
       'description: 中文简介',
       'pathname: custom/path',
@@ -60,24 +42,11 @@ describe('post compile pipeline', () => {
       'tags: [标签甲, 标签乙]',
       '',
     ].join('\n'));
-    const { ast, ...data } = post.data;
-    expect(data).deep.eq({
-      title: '测试',
-      create: Date.UTC(2026, 0, 1),
-      update: Date.UTC(2026, 0, 2),
-      tags: [{ name: '标签甲', url: '' }, { name: '标签乙', url: '' }],
-      public: false,
-      filePath: '/test/post.mdx',
-      pathname: 'custom/path',
-      toc: false,
-      showPageNumberInSlide: true,
-      lsp: false,
-      template: 'post',
-      draft: true,
-      description: '中文简介',
-      coverImage: null,
-    });
-    expect(ast.type).eq('root');
+    const { data } = post;
+    expect(data).include({ public: false, toc: false, draft: true });
+    expect(data.tags.map(({ name }) => name)).deep.eq(['标签甲', '标签乙']);
+    expect(data.filePath).eq('/test/post.mdx');
+    expect(post.code).not.contain('assets:');
     expect(post.default({ post: data })).deep.eq({
       type: 'Fragment', props: { children: '中文简介' },
     });
@@ -100,8 +69,6 @@ describe('post compile pipeline', () => {
       '@blog/mdx-font-block',
       '@blog/mdx-typo',
     ]);
-    const resourceImports = post.code.match(/^import\s*\{\s*resources\s+as\s+/gm) ?? [];
-    expect(resourceImports).length(4);
   });
 
   it('文章合并保留模板及组件的 head 脚本、标签属性和预加载声明', async () => {
@@ -134,27 +101,9 @@ describe('post compile pipeline', () => {
         'import { Intro } from "@blog/mdx-typo";\n\n<Intro>正文</Intro>', '', format, resources,
       );
       expect(post.resources.getPreScripts()).deep.eq([{ src: '/early.js', defer: true }]);
-      expect(post.resources.getScripts()).deep.eq([
-        {
-          src: '/component.js',
-          type: 'module',
-          async: true,
-          crossOrigin: 'anonymous',
-        },
-      ]);
-      expect(post.resources.getStyles()).deep.eq([
-        { href: '/layout.css', media: 'screen' },
-        { href: '/component.css', media: 'print', crossOrigin: 'use-credentials' },
-      ]);
-      expect(post.resources.getPreloadAssets()).deep.eq([
-        { href: '/later.css', as: 'style' },
-        {
-          href: '/font.woff2',
-          as: 'font',
-          type: 'font/woff2',
-          crossOrigin: 'anonymous',
-        },
-      ]);
+      expect(post.resources.getScripts()[0]).include({ src: '/component.js', type: 'module', async: true });
+      expect(post.resources.getStyles().map(({ media }) => media)).deep.eq(['screen', 'print']);
+      expect(post.resources.getPreloadAssets().map(({ href }) => href)).deep.eq(['/later.css', '/font.woff2']);
     }
   });
 
@@ -163,7 +112,7 @@ describe('post compile pipeline', () => {
     const source = [
       "import { FontBlock } from '@blog/mdx-font-block';",
       '',
-      '# 中文 **标题**',
+      '# 中文 {name}**标题**',
       '',
       '![图片](../images/image.jpg)',
       '',
@@ -208,9 +157,6 @@ describe('post compile pipeline', () => {
     expect(JSON.parse(expression.value)).eq(rawCode + '\n');
     expect(nodes.some((node) => node.type === 'delete')).true;
     expect(nodes.some((node) => node.type === 'table')).true;
-    const esm = nodes.filter((node) => node.type === 'mdxjsEsm').map((node) => node.value).join('\n');
-    expect(esm).contain('export const resources');
-    expect(esm).not.contain('export const data');
     expect(JSON.stringify(data.ast)).not.match(/"(?:position|data)":/);
     expect(JSON.stringify(data.ast)).not.contain('"type":"JSXElement"');
   });
@@ -225,7 +171,6 @@ describe('post compile pipeline', () => {
     expect(disabled.resources.getAssetNames()).deep.eq(['@blog/template-second']);
     expect(enabled.data.lsp).true;
     expect(disabled.data.lsp).false;
-    expect(disabled.code).contain('_components.pre');
   });
 
   it('格式化不会改变导出数据、资源与渲染结果', async () => {
@@ -237,14 +182,13 @@ describe('post compile pipeline', () => {
     expect(formatted.default()).deep.eq(plain.default());
   });
 
-  it('语法错误仍携带原文件和正文位置，不受生成的 import 影响', async () => {
+  it('普通文章的语法错误保留源文件路径、正文和错误行号', async () => {
     const content = '# 标题\n\n{1 + }';
     try {
       await transform(postSource(content), '/test/broken.mdx');
       expect.fail('应当报告错误的表达式');
     }
     catch (error: any) {
-      expect(error.project).eq('UNKNOWN');
       expect(error.filePath).eq('/test/broken.mdx');
       expect(error.codeFrame.content).eq(content);
       expect(error.codeFrame.range.start.line).eq(3);

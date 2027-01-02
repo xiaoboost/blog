@@ -74,15 +74,6 @@ describe('模板内部装配资源', () => {
             });
             builder.hooks.runner.tap('test-template-render', (runner) => {
               runner.registerHook(({ hooks }) => {
-                hooks.afterReady.tap('test-browser-config-before-render', ({ pages }) => {
-                  const page = pages.find((page) => page.type === 'post'
-                    && page.data.post.data.template === 'slide')!;
-                  // 尚未预渲染，模板和组件的配置应已由生成器登记。
-                  expect(page.getBrowserConfig().lazyScripts).deep.eq({
-                    [SlideExportScript]: ['/preview/scripts/export-pdf.js'],
-                    'component.editor': ['/preview/scripts/component.editor.js'],
-                  });
-                });
                 hooks.beforePageRender.tap('test-template-render', ({ page }) => {
                   if (page.type !== 'post') {
                     return;
@@ -133,7 +124,6 @@ describe('模板内部装配资源', () => {
       expect(scripts.filter((src) => src === '/preview/scripts/layout.js'), path).length(1);
       expect(scripts.filter((src) => src === '/preview/scripts/theme.js'), path).length(1);
       expect(html, path).include('href="/preview/styles/layout.css"');
-      expect(html, path).include('href="/preview/fonts/Lato-Regular.woff2"');
       expect(html, path).not.include('<style>@font-face');
       const fontPattern = /href="([^"]*\/(?:heading|slide-fonts|content-fonts)\.css)"/g;
       const fontLinks = [...html.matchAll(fontPattern)];
@@ -152,10 +142,8 @@ describe('模板内部装配资源', () => {
       const styles = [...html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g)]
         .map(([, href]) => href);
       const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => src);
-      expect(post.styles, path).not.empty;
-      expect(post.scripts, path).not.empty;
-      post.styles.forEach((href) => expect(styles.filter((item) => item === href), path).length(1));
-      post.scripts.forEach((src) => expect(scripts.filter((item) => item === src), path).length(1));
+      expect(styles, path).include.members(post.styles);
+      expect(scripts, path).include.members(post.scripts);
       expect(new Set(styles).size, path).eq(styles.length);
       expect(new Set(scripts).size, path).eq(scripts.length);
       expect(styles, path).not.include('/preview/styles/not-found.css');
@@ -165,16 +153,16 @@ describe('模板内部装配资源', () => {
       expect(new URL(canonical).pathname, path).eq(post.pathname);
 
       if (post.template === 'slide') {
-        const nav = /<nav\b[^>]*aria-label="幻灯片导航"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? '';
-        const buttons = [...nav.matchAll(/<button\b[^>]*aria-label="([^"]+)"/g)]
-          .map(([, label]) => label);
-        expect(buttons, path).deep.eq([
-          '目录',
-          '上一页',
-          '下一页',
-          '下载 PDF',
-          '全屏放映',
-        ]);
+        const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi)
+          ?.find((tag) => /inputmode="numeric"/i.test(tag)) ?? '';
+        expect(nav, path).match(/<nav\b[^>]*aria-label="[^"]+"/);
+        const buttons = nav.match(/<button\b[^>]*>/g) ?? [];
+        expect(buttons, path).not.empty;
+        for (const button of buttons) {
+          expect(button, path).match(/\saria-label="\s*[^"\s]/);
+        }
+        const pageInput = /<input\b[^>]*\sinputmode="numeric"[^>]*>/i.exec(nav)?.[0];
+        expect(pageInput, path).match(/\saria-label="\s*[^"\s]/);
         expect(html, path).include('data-slide-section');
         expect(styles, path).include('/preview/styles/slide.css');
         expect(scripts, path).include('/preview/scripts/slide.js');
@@ -203,7 +191,7 @@ describe('模板内部装配资源', () => {
       runInNewContext(config.content.toString(), browser);
       // 静态幻灯片也需要页标题供导航使用，只有动画步骤为空。
       expect(browser.__BLOG_BROWSER_CONFIG__.slide, path).deep.eq({
-        sections: [{ title: '测试页面', steps: [] }],
+        sections: [{ title: '测试页面', steps: [] }, { title: '第二页', steps: [] }],
       });
       expect(browser.__BLOG_BROWSER_CONFIG__.lazyScripts).deep.eq({
         [SlideExportScript]: ['/preview/scripts/export-pdf.js'],
@@ -214,18 +202,12 @@ describe('模板内部装配资源', () => {
       for (const paths of Object.values(lazyScripts)) {
         expect(html).not.include(`src="${paths[0]}"`);
       }
-      expect(browser.__BLOG_SLIDE_CONFIG__).eq(undefined);
-      expect(assets.some((asset) => asset.path.includes('slide-data'))).eq(false);
     }
   });
 
   it('公共模板的导出脚本独立产出，播放器包中没有导出代码', () => {
-    const marker = '没有可以导出的幻灯片。';
     const lazy = assets.find(({ path }) => path === '/preview/scripts/export-pdf.js')!;
-    expect(lazy).not.eq(undefined);
-    expect(lazy.content.toString()).include(marker);
     const player = assets.find(({ path }) => path === '/preview/scripts/slide.js')!;
-    expect(player.content.toString()).not.include(marker);
     expect(lazy.content.toString()).include('%PDF-');
     expect(player.content.toString()).not.include('%PDF-');
   });

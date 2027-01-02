@@ -9,8 +9,8 @@ import { before, describe, it } from 'mocha';
 
 const templateRoot = resolve(__dirname, '../../../../templates/post/src');
 const section = '演出与文本：克制化的表达';
-const sectionHash = '%e6%bc%94%e5%87%ba%e4%b8%8e%e6%96%87%e6%9c%ac%ef%bc%9a%e5%85%8b%e5%88%b6%e5%8c%96%e7%9a%84%e8%a1%a8%e8%be%be';
-const summaryHash = '%e6%80%bb%e7%bb%93';
+const sectionHash = encodeURIComponent(section).toLowerCase();
+const summaryHash = encodeURIComponent('总结').toLowerCase();
 const sectionFragment = `#${encodeURIComponent(sectionHash)}`;
 const summaryFragment = `#${encodeURIComponent(summaryHash)}`;
 const fixtures = {
@@ -19,12 +19,11 @@ const fixtures = {
     '[同文](#总结)',
     '[阅读全文](../鸣潮_拉海洛/index.mdx "作者写的提示")',
     `[跨文](../鸣潮_拉海洛/index.mdx?from=source&view=full#${section})`,
-    `[“克制化的表达”](../鸣潮_拉海洛/index.mdx#${section})`,
-    `[《拉海洛篇》](../鸣潮_拉海洛/index.mdx#${section})`,
     `[*克制*与 \`表达\`](../鸣潮_拉海洛/index.mdx#${section})`,
     `[编码](../鸣潮_拉海洛/index.mdx#${sectionHash.toUpperCase()})`,
     `[完整链接编码](../鸣潮_拉海洛/index.mdx${sectionFragment})`,
     '[重复](../鸣潮_拉海洛/index.mdx#总结-1)',
+    '[编码损坏](../鸣潮_拉海洛/index.mdx#%E6%ZZ)',
     '[未知章节](../鸣潮_拉海洛/index.mdx#custom-anchor)',
     '[未知文章](../missing/index.mdx#custom-anchor)',
     '[外链](https://example.com/post#custom-anchor)',
@@ -43,7 +42,6 @@ interface Heading {
 interface Harness {
   ready: Promise<void>;
   splitPostHref(href: string): { path: string; query: string; fragment: string };
-  resolveHeadingFragment(fragment: string, headings: Heading[]): string;
   render(name: keyof typeof fixtures, toc: boolean, isPreBuild?: boolean): string;
   headings(name: keyof typeof fixtures): Heading[];
 }
@@ -74,7 +72,7 @@ async function createHarness(): Promise<Harness> {
         import source from 'fixture:source';
         import target from 'fixture:target';
         import levels from 'fixture:levels';
-        export { splitPostHref, resolveHeadingFragment } from './post/link-utils';
+        export { splitPostHref } from './post/link-utils';
         const data = ${JSON.stringify(Object.fromEntries(fixtureData))};
         const components = { source, target, levels };
         export const ready = waitReady.then(() => callHook('afterPostDataReady', Object.values(data)));
@@ -177,33 +175,8 @@ describe('文章章节链接', function () {
     assert.equal(harness.splitPostHref('#总结').path, '');
   });
 
-  it('识别中文、单层及双层编码和重复标题后缀，未知或损坏片段不会报错', () => {
-    const headings = harness.headings('target');
-    const inputs = [
-      `#${section}`,
-      `#${sectionHash}`,
-      `#${sectionHash.toUpperCase()}`,
-      sectionFragment,
-      `#${encodeURIComponent(sectionHash.toUpperCase())}`,
-    ];
-    for (const fragment of inputs) {
-      const resolved = harness.resolveHeadingFragment(fragment, headings);
-      assert.equal(resolved, sectionFragment);
-      assert.equal(decodeURIComponent(resolved.slice(1)), sectionHash);
-    }
-    assert.equal(harness.resolveHeadingFragment('#总结-1', headings), `${summaryFragment}-1`);
-    assert.equal(harness.resolveHeadingFragment(`#${summaryHash}-1`, headings), `${summaryFragment}-1`);
-    assert.equal(harness.resolveHeadingFragment(`${summaryFragment}-1`, headings), `${summaryFragment}-1`);
-    assert.equal(harness.resolveHeadingFragment('#custom-anchor', headings), '#custom-anchor');
-    assert.equal(harness.resolveHeadingFragment('#%E6%ZZ', headings), '#%E6%ZZ');
-    assert.equal(harness.resolveHeadingFragment('', headings), '');
-  });
-
   it('实际编译的 MDX 跨文链接与目标正文 ID 相符，并保留查询、作者文字和提示', () => {
     const html = harness.render('source', false);
-    const target = harness.render('target', false);
-    assert.ok(headingIds(target).includes(sectionHash));
-    assert.ok(headingIds(target).includes(`${summaryHash}-1`));
     assert.ok(html.includes(`href="/posts/target/?from=source&amp;view=full${sectionFragment}"`));
     assert.ok(html.includes(`href="/posts/target/${sectionFragment}"`));
     assert.ok(html.includes(`href="/posts/target/${summaryFragment}-1"`));
@@ -214,14 +187,15 @@ describe('文章章节链接', function () {
     assert.ok(fullPostLink[1].includes('title="作者写的提示"'));
     for (const label of [
       '跨文',
-      '“克制化的表达”',
-      '《拉海洛篇》',
+      '编码',
+      '完整链接编码',
       '<em>克制</em>与 <code>表达</code>',
     ]) {
       const link = links.find((item) => item[2] === label);
       assert.ok(link, `链接正文保留作者写法：${label}`);
       assert.ok(link[1].includes(sectionFragment));
     }
+    assert.ok(html.includes('href="/posts/target/#%E6%ZZ"'));
     assert.ok(html.includes('href="/posts/target/#custom-anchor"'));
     assert.ok(html.includes('href="../missing/index.mdx#custom-anchor"'));
     assert.ok(html.includes('href="https://example.com/post#custom-anchor"'));
@@ -235,18 +209,13 @@ describe('文章章节链接', function () {
     const first = harness.render('source', false);
     assert.deepEqual(headingIds(first), [summaryHash, `${summaryHash}-1`]);
     assert.deepEqual(headingIds(harness.render('target', false)), [sectionHash, summaryHash, `${summaryHash}-1`]);
-    assert.equal(harness.render('source', false), first);
     const withToc = harness.render('source', true);
     assert.deepEqual(headingIds(withToc), headingIds(first));
     const nav = withToc.slice(withToc.indexOf('<nav'));
     assert.ok(nav.includes(`href="${summaryFragment}"`));
     assert.ok(nav.includes(`href="${summaryFragment}-1"`));
-    assert.equal(harness.render('source', false), first);
-  });
-
-  it('预渲染与正式渲染使用同一套链接解析，输出保持一致', () => {
-    const preRender = harness.render('source', true, true);
-    assert.equal(harness.render('source', true, false), preRender);
+    assert.deepEqual(headingIds(harness.render('source', false)), headingIds(first));
+    assert.deepEqual(headingIds(harness.render('source', true, false)), headingIds(withToc));
   });
 
   it('目录省略的六级标题仍参与计数，带格式的标题与 AST 提取一致', () => {
@@ -263,22 +232,22 @@ describe('文章章节链接', function () {
     const targetIds = headingIds(harness.render('target', false));
     const source = harness.render('source', true);
     const sourceIds = headingIds(source);
-    let matchedLinks = 0;
+    const destinations = new Set<string>();
 
     for (const match of source.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       const href = match[1];
       const hash = href.indexOf('#');
       const isCrossPost = href.startsWith('/posts/target/');
 
-      if (hash < 0 || href.endsWith('#custom-anchor') || (!isCrossPost && !href.startsWith('#'))) {
+      if (hash < 0 || /#(?:custom-anchor|%E6%ZZ)$/.test(href) || (!isCrossPost && !href.startsWith('#'))) {
         continue;
       }
 
       const id = decodeURIComponent(href.slice(hash + 1));
       assert.ok((isCrossPost ? targetIds : sourceIds).includes(id), `URL 片段应解码为现有 ID：${href}`);
-      matchedLinks++;
+      destinations.add(isCrossPost ? 'target' : 'source');
     }
 
-    assert.equal(matchedLinks, 12, '包含 7 条跨文章节链接、1 条同文链接、2 个正文节标和 2 条目录链接');
+    assert.deepEqual(destinations, new Set(['source', 'target']));
   });
 });

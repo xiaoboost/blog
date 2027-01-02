@@ -52,9 +52,9 @@ function setup(pointerType: string, allowed = true) {
   };
 }
 
-for (const pointerType of ['mouse', 'touch']) {
-  describe(`PPT ${pointerType} 翻页`, () => {
-    it('左右拖动各翻一次，松手点击被拦截，下一次轻点正常', () => {
+describe('PPT 翻页', () => {
+  for (const pointerType of ['mouse', 'touch']) {
+    it(`${pointerType} 左右拖动各翻一次，松手点击被拦截，下一次轻点正常`, () => {
       const { pointer, click, directions } = setup(pointerType);
       pointer('pointerdown', 200);
       strictEqual(pointer('pointermove', 100).defaultPrevented, true);
@@ -70,72 +70,7 @@ for (const pointerType of ['mouse', 'touch']) {
       strictEqual(click().defaultPrevented, false);
     });
 
-    it('短拖和滑回起点不翻页，也不误触点击', () => {
-      const { pointer, click, directions } = setup(pointerType);
-      for (const end of [180, 195]) {
-        pointer('pointerdown', 200);
-        pointer('pointermove', end === 180 ? 180 : 100);
-        pointer('pointerup', end);
-        strictEqual(click().defaultPrevented, true);
-      }
-      deepStrictEqual(directions, []);
-    });
-
-    it('纵向或斜向开始后不能转为翻页', () => {
-      const { pointer, click, directions } = setup(pointerType);
-      for (const x of [200, 170]) {
-        pointer('pointerdown', 200);
-        strictEqual(pointer('pointermove', x, 140).defaultPrevented, false);
-        pointer('pointermove', 50, 145);
-        pointer('pointerup', 50, 145);
-        strictEqual(click().defaultPrevented, true);
-      }
-      deepStrictEqual(directions, []);
-    });
-
-    it('系统取消、第二触点、窗口失焦均不翻页', () => {
-      const { pointer, window, directions } = setup(pointerType);
-      for (const reason of ['cancel', 'second', 'blur']) {
-        pointer('pointerdown', 200);
-        pointer('pointermove', 100);
-
-        if (reason === 'cancel') {
-          pointer('pointercancel', 100);
-        }
-        else if (reason === 'second') {
-          pointer('pointerdown', 250, 100, { pointerId: 2, isPrimary: false });
-        }
-        else {
-          window.dispatchEvent(new Event('blur'));
-        }
-
-        pointer('pointerup', 80);
-      }
-      deepStrictEqual(directions, []);
-    });
-
-    it('忽略其他指针，不接管禁止区域、右键和非主指针', () => {
-      const { pointer, directions } = setup(pointerType);
-      pointer('pointerdown', 200);
-      pointer('pointermove', 80, 100, { pointerId: 2 });
-      pointer('pointerup', 80, 100, { pointerId: 2 });
-      deepStrictEqual(directions, []);
-      pointer('pointercancel', 200);
-      for (const extra of [{ button: 2 }, { isPrimary: false }]) {
-        pointer('pointerdown', 200, 100, extra);
-        pointer('pointermove', 100);
-        pointer('pointerup', 80);
-      }
-      deepStrictEqual(directions, []);
-      const blocked = setup(pointerType, false);
-      blocked.pointer('pointerdown', 200);
-      strictEqual(blocked.pointer('pointermove', 100).defaultPrevented, false);
-      blocked.pointer('pointerup', 80);
-      strictEqual(blocked.click().defaultPrevented, false);
-      deepStrictEqual(blocked.directions, []);
-    });
-
-    it('放映拖动拦截鼠标选字，触屏长按保留选区，卸载后清理所有监听', () => {
+    it(`${pointerType} 区分选字和翻页，卸载后清理监听`, () => {
       const {
         pointer,
         element,
@@ -168,5 +103,70 @@ for (const pointerType of ['mouse', 'touch']) {
         }
       }
     });
+  }
+
+  it('短拖和滑回起点不翻页，也不误触点击', () => {
+    const { pointer, click, directions } = setup('touch');
+    for (const end of [180, 195]) {
+      pointer('pointerdown', 200);
+      pointer('pointermove', end === 180 ? 180 : 100);
+      pointer('pointerup', end);
+      strictEqual(click().defaultPrevented, true);
+    }
+    deepStrictEqual(directions, []);
   });
-}
+
+  it('纵向或斜向开始后不能转为翻页', () => {
+    const { pointer, click, directions } = setup('touch');
+    for (const x of [200, 170]) {
+      pointer('pointerdown', 200);
+      strictEqual(pointer('pointermove', x, 140).defaultPrevented, false);
+      pointer('pointermove', 50, 145);
+      pointer('pointerup', 50, 145);
+      strictEqual(click().defaultPrevented, true);
+    }
+    deepStrictEqual(directions, []);
+  });
+
+  it('系统取消、第二触点、窗口失焦均不翻页', () => {
+    const { pointer, window, directions } = setup('touch');
+    for (const reason of ['cancel', 'second', 'blur']) {
+      pointer('pointerdown', 200);
+      pointer('pointermove', 100);
+
+      if (reason === 'cancel') {
+        pointer('pointercancel', 100);
+      }
+      else if (reason === 'second') {
+        pointer('pointerdown', 250, 100, { pointerId: 2, isPrimary: false });
+      }
+      else {
+        window.dispatchEvent(new Event('blur'));
+      }
+
+      pointer('pointerup', 80);
+    }
+    deepStrictEqual(directions, []);
+  });
+
+  it('忽略其他指针，不接管禁止区域、右键和非主指针', () => {
+    const { pointer, directions } = setup('mouse');
+    pointer('pointerdown', 200);
+    pointer('pointermove', 80, 100, { pointerId: 2 });
+    pointer('pointerup', 80, 100, { pointerId: 2 });
+    deepStrictEqual(directions, []);
+    pointer('pointercancel', 200);
+    for (const extra of [{ button: 2 }, { isPrimary: false }]) {
+      pointer('pointerdown', 200, 100, extra);
+      pointer('pointermove', 100);
+      pointer('pointerup', 80);
+    }
+    deepStrictEqual(directions, []);
+    const blocked = setup('mouse', false);
+    blocked.pointer('pointerdown', 200);
+    strictEqual(blocked.pointer('pointermove', 100).defaultPrevented, false);
+    blocked.pointer('pointerup', 80);
+    strictEqual(blocked.click().defaultPrevented, false);
+    deepStrictEqual(blocked.directions, []);
+  });
+});

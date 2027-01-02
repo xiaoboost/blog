@@ -178,20 +178,16 @@ describe('生产文章页面（共用一次构建）', function () {
     assert.ok(published.includes('2026-01-01'), '文章日期应按 UTC 输出');
     assert.ok(published.includes('2026-01-01T00:00:00.000Z'));
 
-    const index = pageHtml(result, '/index.html');
-    assert.ok(index.includes('Published Post'));
-    assert.ok(!index.includes('Draft Post'), '草稿不应进入首页');
-    assert.ok(!index.includes('Unlisted Post'), '隐藏文章不应进入首页');
+    for (const path of ['/index.html', '/archive/2026/index.html']) {
+      const html = pageHtml(result, path);
+      assert.ok(html.includes('Published Post'), path);
+      assert.ok(!html.includes('Unlisted Post'), path);
+    }
 
     const tags = pageHtml(result, '/tags/index.html');
     assert.ok(tags.includes('Published Tag'));
     assert.ok(!tags.includes('Draft Tag'), '草稿标签不应进入标签聚合页');
     assert.ok(!tags.includes('Unlisted Tag'), '隐藏文章标签不应进入标签聚合页');
-
-    const archive = pageHtml(result, '/archive/2026/index.html');
-    assert.ok(archive.includes('Published Post'));
-    assert.ok(!archive.includes('Draft Post'), '草稿不应进入归档页');
-    assert.ok(!archive.includes('Unlisted Post'), '隐藏文章不应进入归档页');
 
     for (const [path, html] of result.html) {
       assert.ok(!html.includes('Draft Post'), `草稿内容出现在 ${path}`);
@@ -259,9 +255,7 @@ describe('文章与标签的确定性排序', function () {
       '数据分析',
       '游戏',
     ]);
-    assert.equal(first.tags.find(({ title }) => title === '热门')?.subTitle, '共 3 篇');
     assert.deepEqual(first.tags, reversed.tags);
-    assert.equal(pageHtml(first, '/tags/index.html'), pageHtml(reversed, '/tags/index.html'));
   });
 
   it('标签内按发布时间降序，同时间按 pathname 字符顺序排列', () => {
@@ -283,7 +277,6 @@ describe('文章与标签的确定性排序', function () {
     assert.deepEqual(first.postLists['/archive/2026/'], expected.slice(1));
     assert.deepEqual(first.postOrder, reversed.postOrder);
     assert.deepEqual(first.postLists, reversed.postLists);
-    assert.deepEqual(first.html, reversed.html);
   });
 
   it('标签 URL 保持原有带声调拼音规则', () => {

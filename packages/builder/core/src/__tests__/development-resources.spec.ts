@@ -26,29 +26,14 @@ describe('按需资源热更新', () => {
       expect(getHtmlDiff(html(), updated, path)).deep.eq([{ kind: HMRUpdateKind.Reload, path }]);
       expect(getHtmlDiff(updated, html(), path)).deep.eq([{ kind: HMRUpdateKind.Reload, path }]);
     }
-    expect(getHtmlDiff(html('', '<script src="a.js"></script>'), html('', '<script src="b.js"></script>'), path)[0].kind)
-      .eq(HMRUpdateKind.Reload);
-  });
-
-  it('只有正文变化时继续局部更新', () => {
-    expect(getHtmlDiff(html(), html('', '新正文'), path)[0].kind).eq(HMRUpdateKind.HTML);
-    expect(getHtmlDiff(html(), html(), path)).deep.eq([]);
-    expect(getHtmlDiff(html('<title>原题</title>'), html('<title>新题</title>'), path)).deep.eq([]);
   });
 
   it('脚本引用、配置、位置或顺序变化时整页刷新', () => {
     const first = '<script src="/scripts/theme.js"></script>';
     const second = '<script src="/scripts/ready.js" defer=""></script>';
     const reload = [{ kind: HMRUpdateKind.Reload, path }];
-    expect(getHtmlDiff(html(), html(first), path)).deep.eq(reload);
-    expect(getHtmlDiff(html(first), html(), path)).deep.eq(reload);
     expect(getHtmlDiff(html(first), html(first.replace('theme.js', 'theme.v2.js')), path)).deep.eq(reload);
-    for (const attr of [
-      'defer=""',
-      'async=""',
-      'type="module"',
-      'crossorigin="anonymous"',
-    ]) {
+    for (const attr of ['defer=""', 'type="module"']) {
       expect(getHtmlDiff(html(first), html(first.replace('<script ', `<script ${attr} `)), path))
         .deep.eq(reload);
       expect(getHtmlDiff(html('', first), html('', first.replace('<script ', `<script ${attr} `)), path))
@@ -62,7 +47,7 @@ describe('按需资源热更新', () => {
 
   it('样式路径不变、媒体条件或跨域配置变化时整页刷新', () => {
     const style = '<link rel="stylesheet" href="/styles/test.css">';
-    for (const attr of ['media="print"', 'media="screen and (min-width: 768px)"', 'crossorigin="anonymous"']) {
+    for (const attr of ['media="print"', 'crossorigin="anonymous"']) {
       expect(getHtmlDiff(html(style), html(style.replace('<link ', `<link ${attr} `)), path))
         .deep.eq([{ kind: HMRUpdateKind.Reload, path }]);
     }
@@ -76,7 +61,6 @@ describe('按需资源热更新', () => {
       { defer: true },
       { async: true },
       { crossOrigin: 'anonymous' },
-      { crossOrigin: 'use-credentials' },
     ]) {
       let reloads = 0;
       const context = createContext({

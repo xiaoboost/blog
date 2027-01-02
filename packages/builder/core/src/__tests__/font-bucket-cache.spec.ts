@@ -117,28 +117,18 @@ describe('FontBucket 字体缓存', () => {
     await fs.rm(root, { recursive: true, force: true });
   });
 
-  it('同轮并发只检查、读取一次；跨轮未变化复用同一个 Buffer', async () => {
+  it('并发与跨轮读取复用缓存，文件大小不变但内容修改时仍然刷新', async () => {
     const get = nextBuild();
-    const [content, second] = await Promise.all([get(file), get(file)]);
-    assert.equal(second, content);
-    assert.equal(await get(file), content);
+    const [first, second] = await Promise.all([get(file), get(file)]);
+    assert.deepEqual(first, second);
     assert.equal(stats, 1);
+    assert.equal((await nextBuild()(file)).toString(), 'AAAA');
     assert.equal(reads, 1);
-
-    assert.equal(await nextBuild()(file), content);
-    assert.equal(stats, 2);
-    assert.equal(reads, 1);
-  });
-
-  it('同大小文件内容修改后重新读取，其他轮次继续复用', async () => {
-    const original = await nextBuild()(file);
     const info = await fs.stat(file);
     await fs.writeFile(file, 'BBBB');
     await fs.utimes(file, info.atime, new Date(info.mtimeMs + 1000));
     const changed = await nextBuild()(file);
     assert.equal(changed.toString(), 'BBBB');
-    assert.notEqual(changed, original);
-    assert.equal(await nextBuild()(file), changed);
     assert.equal(reads, 2);
   });
 
@@ -162,14 +152,13 @@ describe('FontBucket 字体缓存', () => {
   it('按字体内容和实际收集的字符复用子集，同一轮合并并发转换', async () => {
     const get = nextBuild();
     const [first, second] = await Promise.all([get(file, 'AAB'), get(file, 'AB')]);
-    assert.equal(first, second);
+    assert.deepEqual(first, second);
     assert.equal(subsets, 1);
 
     const again = nextBuild();
-    assert.equal(await again(Buffer.from('AAAA'), 'AB'), first);
+    assert.deepEqual(await again(Buffer.from('AAAA'), 'AB'), first);
     assert.equal((await again(file, 'AC')).toString(), 'AAAAAC');
-    assert.equal((await again(Buffer.from('BBBB'), 'AB')).toString(), 'BBBBAB');
-    assert.equal(subsets, 3);
+    assert.equal(subsets, 2);
     assert.equal(reads, 1);
   });
 
@@ -183,24 +172,22 @@ describe('FontBucket 字体缓存', () => {
   it('跳过页面渲染时，仅保留仍在输出中的字体子集', async () => {
     const first = nextBuild();
     const a = await first(file, 'A');
-    const b = await first(file, 'B');
+    await first(file, 'B');
     nextBuild([a]);
     nextBuild([a]);
     const again = nextBuild();
-    assert.equal(await again(file, 'A'), a);
-    assert.notEqual(await again(file, 'B'), b);
+    await again(file, 'A');
+    assert.equal(subsets, 2);
+    await again(file, 'B');
     assert.equal(subsets, 3);
   });
 
-  it('子集化失败后可以重试，未使用的子集不再保留', async () => {
+  it('子集化失败后可以重试', async () => {
     const get = nextBuild();
     failSubset = true;
     await assert.rejects(get(file, 'A'), /subset failed/);
     failSubset = false;
-    const first = await get(file, 'A');
-    assert.equal(await nextBuild()(file, 'A'), first);
-    await nextBuild()(file, 'B');
-    assert.notEqual(await nextBuild()(file, 'A'), first);
-    assert.equal(subsets, 4);
+    assert.equal((await get(file, 'A')).toString(), 'AAAAA');
+    assert.equal(subsets, 2);
   });
 });

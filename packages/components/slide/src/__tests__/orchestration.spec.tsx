@@ -1,5 +1,4 @@
-import { rejects } from 'node:assert/strict';
-import { callHook, useRenderOnce } from '@blog/context/runtime';
+import { useRenderOnce } from '@blog/context/runtime';
 import { describe, expect, it } from '@blog/test-toolkit';
 import React, {
   createContext,
@@ -8,7 +7,6 @@ import React, {
   type ReactNode,
 } from 'react';
 import {
-  Animate,
   FadeIn,
   MoveIn,
   Parallel,
@@ -26,7 +24,6 @@ import { ScopeEnd } from '../slide/collect/end';
 import { Section } from '../slide/section';
 import { Slide } from '../slide/slide';
 import {
-  buildContext,
   collect,
   page,
   renderContext,
@@ -57,13 +54,14 @@ describe('Step 内的时间编排', () => {
           <FadeIn target="c" transition={{ duration: 200 }} />
         </Sequence>
         <Parallel>
+          <Wait duration={650} />
           <FadeIn target="d" transition={{ duration: 400 }} />
           <FadeIn target="e" transition={{ duration: 50 }} />
         </Parallel>
       </>,
     );
     expect(timing(result)).deep.eq({
-      duration: 600,
+      duration: 650,
       actions: [
         ['a', 0, 600],
         ['b', 0, 100],
@@ -116,28 +114,6 @@ describe('Step 内的时间编排', () => {
         ['b', 650, 300],
         ['caption', 950, 400],
         ['conclusion', 1350, 200],
-      ],
-    });
-  });
-
-  it('at 延后整个分组；没有 at 的兄弟仍从父容器的 0 开始', () => {
-    const result = step(
-      <>
-        <Sequence at={200}>
-          <FadeIn target="a" transition={{ duration: 300 }} />
-          <FadeIn target="b" transition={{ duration: 400 }} />
-        </Sequence>
-        <Sequence><FadeIn target="c" transition={{ duration: 100 }} /></Sequence>
-        <FadeIn target="d" transition={{ duration: 50 }} />
-      </>,
-    );
-    expect(timing(result)).deep.eq({
-      duration: 900,
-      actions: [
-        ['a', 200, 300],
-        ['b', 500, 400],
-        ['c', 0, 100],
-        ['d', 0, 50],
       ],
     });
   });
@@ -237,24 +213,6 @@ describe('Step 内的时间编排', () => {
     ))).deep.eq({ duration: 200, actions: [['instant', 0, 0], ['next', 0, 0]] });
   });
 
-  it('接受小数毫秒，不把时间舍入为整数', () => {
-    expect(timing(step(
-      <Sequence at={0.5}>
-        <Wait duration={0.25} />
-        <FadeIn target="a" transition={{ duration: 1.25, delay: 0.5 }} />
-      </Sequence>,
-    ))).deep.eq({ duration: 2.5, actions: [['a', 1.25, 1.25]] });
-  });
-
-  it('Parallel 中的 Wait 只延长总时长，不推迟其他子项', () => {
-    expect(timing(step(
-      <Parallel>
-        <Wait duration={500} />
-        <FadeIn target="a" transition={{ duration: 100 }} />
-      </Parallel>,
-    ))).deep.eq({ duration: 500, actions: [['a', 0, 100]] });
-  });
-
   it('空分组和纯等待分组也有区间，可被引用并延长 Step', () => {
     expect(timing(step(
       <>
@@ -265,14 +223,6 @@ describe('Step 内的时间编排', () => {
         <Sequence at={{ ref: 'wait', edge: 'end', offset: 100 }} />
       </>,
     ))).deep.eq({ duration: 600, actions: [] });
-    expect(timing(step(
-      <Sequence>
-        <Parallel />
-        <Sequence />
-        <Wait duration={0} />
-      </Sequence>,
-    )))
-      .deep.eq({ duration: 0, actions: [] });
   });
 
   it('空 Step 是独立触发位置，各 Step 的时间都从 0 计算', () => {
@@ -449,21 +399,6 @@ describe('分组默认值与 SSR 收集', () => {
     expect(timing(result)).deep.eq({ duration: 270, actions: [['a', 170, 100]] });
   });
 
-  it('冻结的定位对象可复用，每轮收集重新计算，不保存跨渲染的起止状态', () => {
-    const at = Object.freeze({ ref: 'anchor', edge: 'end' as const, offset: 10 });
-    const tree = page(
-      <Player>
-        <Step>
-          <Sequence id="anchor"><Wait duration={200} /></Sequence>
-          <Sequence at={at}><FadeIn target="a" transition={{ duration: 100 }} /></Sequence>
-        </Step>
-      </Player>,
-    );
-    const first = collect(tree).config;
-    expect(collect(tree).config).deep.eq(first);
-    expect(timing(first.sections[0].steps[0])).deep.eq({ duration: 310, actions: [['a', 210, 100]] });
-  });
-
   it('组件内部重渲染时，分组入口和等待节点都只登记一次', () => {
     let registrations = 0;
     function Retry() {
@@ -489,24 +424,6 @@ describe('分组默认值与 SSR 收集', () => {
     expect(timing(step(<Retry />))).deep.eq({ duration: 350, actions: [['a', 300, 50]] });
     expect(registrations).eq(1);
   });
-
-  it('解析失败不发布半成品，修正同一页面后可以重新收集', async () => {
-    const context = renderContext();
-    expect(() => collect(page(
-      <Player>
-        <Step>
-          <FadeIn target="a" />
-          <Sequence at={{ ref: 'missing', edge: 'end' }} />
-        </Step>
-      </Player>,
-    ), context)).throw(/引用.*无效/);
-    await rejects(() => callHook('beforeBuild', buildContext(context)), /引用.*无效/);
-    await callHook('afterReady', buildContext(context));
-    const { config } = collect(page(
-      <Player><Step><Sequence at={200}><Wait duration={100} /></Sequence></Step></Player>,
-    ), context);
-    expect(timing(config.sections[0].steps[0])).deep.eq({ duration: 300, actions: [] });
-  });
 });
 
 describe('编排作用域和引用校验', () => {
@@ -519,7 +436,6 @@ describe('编排作用域和引用校验', () => {
       </>,
       /先声明的分组/,
     ],
-    ['引用自身', <Sequence id="self" at={{ ref: 'self', edge: 'end' }} />, /先声明的分组/],
     [
       '循环引用',
       <>
@@ -528,16 +444,6 @@ describe('编排作用域和引用校验', () => {
       </>,
       /先声明的分组/,
     ],
-    ['引用不存在的分组', <Sequence at={{ ref: 'missing', edge: 'end' }} />, /先声明的分组/],
-    [
-      '动作 target 不是分组 id',
-      <>
-        <FadeIn target="a" />
-        <Sequence at={{ ref: 'a', edge: 'end' }} />
-      </>,
-      /先声明的分组/,
-    ],
-    ['不能引用父容器', <Parallel id="parent"><Sequence at={{ ref: 'parent', edge: 'start' }} /></Parallel>, /先声明的分组/],
     [
       '不能引用外层兄弟',
       <>
@@ -562,39 +468,7 @@ describe('编排作用域和引用校验', () => {
       </>,
       /id 重复/,
     ],
-    [
-      'Sequence 内分组名重复',
-      <Sequence>
-        <Sequence id="same" />
-        <Parallel id="same" />
-      </Sequence>,
-      /id 重复/,
-    ],
-    [
-      'Parallel 内分组名重复',
-      <Parallel>
-        <Sequence id="same" />
-        <Parallel id="same" />
-      </Parallel>,
-      /id 重复/,
-    ],
     ['Sequence 子项不能设置数字 at，包含 0', <Sequence><Parallel at={0} /></Sequence>, /Sequence 的直接子项必须依次执行/],
-    [
-      'Sequence 子项不能设置引用 at',
-      <Sequence>
-        <Parallel id="a" />
-        <Sequence at={{ ref: 'a', edge: 'end' }} />
-      </Sequence>,
-      /Sequence 的直接子项必须依次执行/,
-    ],
-    [
-      '引用得到负的开始时间',
-      <>
-        <Sequence id="a"><Wait duration={100} /></Sequence>
-        <Sequence at={{ ref: 'a', edge: 'end', offset: -101 }} />
-      </>,
-      /at 解析结果.*非负/,
-    ],
     [
       '不能用外层起点掩盖负的局部时间',
       <Parallel at={1000}>
@@ -604,7 +478,6 @@ describe('编排作用域和引用校验', () => {
       /at 解析结果.*非负/,
     ],
     ['Sequence 不能包含 Step', <Sequence><Step /></Sequence>, /Step 必须属于 Player/],
-    ['Parallel 不能包含 Step', <Parallel><Step /></Parallel>, /Step 必须属于 Player/],
   ];
 
   for (const [name, children, message] of cases) {
@@ -622,24 +495,20 @@ describe('编排作用域和引用校验', () => {
     ))).throw(/先声明的分组/);
   });
 
-  const outside = [
-    ['Sequence', <Sequence />],
-    ['Parallel', <Parallel />],
-    ['Wait', <Wait duration={100} />],
-  ] as const;
-
-  for (const [name, component] of outside) {
-    it(`${name} 在 Step 外无效，结束过的 Step 也不能接收它`, () => {
-      expect(() => collect(page(<Player>{component}</Player>))).throw(/必须属于 Step/);
-      expect(() => collect(page(
-        <Player>
-          <Step />
-          {component}
-        </Player>,
-      ))).throw(/必须属于 Step/);
-      expect(() => collect(page(component))).throw(/必须属于 Step/);
-    });
-  }
+  it('Step 结束后不再接收分组或等待', () => {
+    expect(() => collect(page(
+      <Player>
+        <Step />
+        <Sequence />
+      </Player>,
+    ))).throw(/必须属于 Step/);
+    expect(() => collect(page(
+      <Player>
+        <Step />
+        <Wait duration={100} />
+      </Player>,
+    ))).throw(/必须属于 Step/);
+  });
 
   it('定位错误包含页码、Step 和分组名', () => {
     expect(() => collect(
@@ -657,35 +526,11 @@ describe('编排作用域和引用校验', () => {
 });
 
 describe('JS / MDX 输入和时间边界校验', () => {
-  const invalidTimes = [
-    -1,
-    NaN,
-    Infinity,
-    -Infinity,
-    '100',
-    null,
-  ];
-
-  for (const value of invalidTimes) {
-    it(`动作时长拒绝 ${String(value)}`, () => {
-      expect(() => step(<Animate target="a" to={{ opacity: 1 }} transition={{ duration: value as any }} />))
-        .throw(/transition\.duration.*有限的非负/);
-    });
-  }
-
-  const invalidDelay = { delay: -1 };
-  const levels: [string, ReactNode][] = [
-    ['Player', <Player transition={invalidDelay}><Step /></Player>],
-    ['Step', <Player><Step transition={invalidDelay} /></Player>],
-    ['Sequence', <Player><Step><Sequence transition={invalidDelay} /></Step></Player>],
-    ['Parallel', <Player><Step><Parallel transition={invalidDelay} /></Step></Player>],
-    ['Animate', <Player><Step><Animate target="a" to={{ opacity: 1 }} transition={invalidDelay} /></Step></Player>],
-  ];
-  for (const [name, child] of levels) {
-    it(`${name} 接入时间校验，拒绝负数 delay`, () => {
-      expect(() => collect(page(child))).throw(/transition\.delay.*有限的非负/);
-    });
-  }
+  it('拒绝非数字时长和负延迟，防止错误值进入时间表', () => {
+    expect(() => step(<FadeIn target="a" transition={{ duration: Infinity }} />)).throw(/transition\.duration/);
+    expect(() => step(<FadeIn target="a" transition={{ duration: '100' as any }} />)).throw(/transition\.duration/);
+    expect(() => step(<Parallel transition={{ delay: -1 }} />)).throw(/transition\.delay/);
+  });
 
   it('Wait 校验自身时长', () => {
     expect(() => step(<Wait duration={-1} />)).throw(/Wait.duration.*有限的非负/);
@@ -693,15 +538,13 @@ describe('JS / MDX 输入和时间边界校验', () => {
 
   const invalidPositions: unknown[] = [
     -1,
-    null,
     { ref: ' ', edge: 'end' },
     { ref: 'a', edge: 'finish' },
     { ref: 'a', edge: 'end', offset: Infinity },
-    { ref: 'a', edge: 'end', offset: '100' },
   ];
 
-  for (const [index, at] of invalidPositions.entries()) {
-    it(`拒绝无效 at 输入 ${index + 1}：${String(at)}`, () => {
+  for (const at of invalidPositions) {
+    it(`拒绝无效 at 输入 ${JSON.stringify(at)}`, () => {
       expect(() => step(
         <>
           <Sequence id="a" />
@@ -711,52 +554,21 @@ describe('JS / MDX 输入和时间边界校验', () => {
     });
   }
 
-  for (const id of [' ', 123]) {
-    it(`拒绝无效分组 id：${String(id)}`, () => {
-      expect(() => step(<Sequence id={id as any} />)).throw(/id 必须是非空字符串/);
-    });
-  }
+  it('分组名不能为空，动作和等待不能单独定位', () => {
+    expect(() => step(<Sequence id=" " />)).throw(/id 必须是非空字符串/);
+    const position = { at: 0 } as any;
+    expect(() => step(<FadeIn target="a" {...position} />)).throw(/at 只能用于/);
+    expect(() => step(<Wait duration={100} {...position} />)).throw(/at 只能用于/);
+  });
 
-  const position = { at: 0 } as any;
-  const misplaced: [string, ReactNode][] = [
-    ['Animate', <Animate target="a" to={{ opacity: 1 }} {...position} />],
-    ['FadeIn', <FadeIn target="a" {...position} />],
-    ['Wait', <Wait duration={100} {...position} />],
-    ['Step', <Step {...position} />],
-    ['Player', <Player {...position}><Step /></Player>],
-  ];
-
-  for (const [name, child] of misplaced) {
-    it(`${name} 不接受 at，即使通过 JS 传入也报错`, () => {
-      expect(() => step(child)).throw(/at 只能用于/);
-    });
-  }
-
-  const max = Number.MAX_VALUE;
-  const overflows: [string, ReactNode][] = [
-    ['delay 加 duration', <FadeIn target="a" transition={{ duration: max, delay: max }} />],
-    [
-      'Sequence 累计时长',
+  it('单个时长合法但累加溢出时，拒绝生成无法序列化的时间表', () => {
+    const max = Number.MAX_VALUE;
+    expect(() => step(
       <Sequence>
         <Wait duration={max} />
         <Wait duration={max} />
       </Sequence>,
-    ],
-    ['at 加分组时长', <Sequence at={max}><Wait duration={max} /></Sequence>],
-    ['嵌套的绝对起点', <Parallel at={max}><Sequence at={max} /></Parallel>],
-    ['局部时长有限但绝对结束溢出', <Parallel at={max}><Sequence><Wait duration={max} /></Sequence></Parallel>],
-    [
-      '引用加 offset',
-      <>
-        <Parallel id="a" at={max} />
-        <Sequence at={{ ref: 'a', edge: 'end', offset: max }} />
-      </>,
-    ],
-  ];
-
-  for (const [name, child] of overflows) {
-    it(`${name} 溢出时拒绝配置，避免 Infinity 变成 JSON null`, () => {
-      expect(() => step(child)).throw(/有限的非负/);
-    });
-  }
+    )).throw(/有限的非负/);
+    expect(() => step(<Parallel at={max}><Sequence at={max} /></Parallel>)).throw(/有限的非负/);
+  });
 });

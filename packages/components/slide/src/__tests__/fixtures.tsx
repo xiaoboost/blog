@@ -3,6 +3,7 @@ import type {
   BrowserConfig,
   AssetData,
   BuildContext,
+  IPage,
   IRenderContext,
   ScriptAssetData,
 } from '@blog/types';
@@ -16,7 +17,7 @@ import type { SlideProps } from '../slide/types';
 
 before(() => waitReady);
 
-export function renderContext(): IRenderContext {
+export function renderContext() {
   const configs: BrowserConfig[] = [];
   const assets: AssetData[] = [];
   const scripts: ScriptAssetData[] = [];
@@ -26,12 +27,12 @@ export function renderContext(): IRenderContext {
       getBrowserConfig: () => mergeBrowserConfig(...configs),
       type: 'post',
       pathname: '/slides/example/',
-      data: { post: { data: { template: 'slide' } } },
+      data: { post: { data: { template: 'slide' }, config: {} } },
       addAsset: (asset: AssetData) => assets.push(asset),
       getAssets: () => assets.slice(),
       addPreScript: (script: ScriptAssetData) => scripts.push(script),
       getPreScripts: () => scripts.slice(),
-    } as unknown as IRenderContext['page'],
+    } as unknown as IPage<'post'>,
     site: {} as IRenderContext['site'],
     dev: false,
     isPreBuild: true,

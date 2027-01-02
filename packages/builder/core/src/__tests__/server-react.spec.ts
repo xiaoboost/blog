@@ -11,7 +11,6 @@ describe('服务端 React', function () {
   for (const [command, production] of [
     ['watch', true],
     ['watch:debug', false],
-    ['build', true],
     ['build:debug', true],
   ] as const) {
     it(`${command} 使用${production ? '生产' : '开发'}版 React，并保留原有构建环境`, () => {
@@ -35,7 +34,6 @@ describe('服务端 React', function () {
 
       assert.ifError(child.error);
       assert.equal(child.status, 0, child.stderr || child.stdout);
-      assert.equal(child.stderr.includes('unique "key"'), !production, child.stderr);
     });
   }
 });

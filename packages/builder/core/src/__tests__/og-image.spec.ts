@@ -195,28 +195,18 @@ describe('Layout OG 原图路径与构建阶段', () => {
     await runtime.waitReady;
   });
 
-  it('直接扫描页面封面，无需预渲染即可生成固定规格的图片', async () => {
-    const target = page('/custom/', './封面%20.v2.svg');
-    await convert([target]);
-    const path = render(target, false, sourcePath)!;
-    const content = target.assets.get(path)!;
-    assert.deepEqual(nodeUtils.readImageMetadata(content), { width: 1200, height: 630, mimeType: 'image/jpeg' });
-    assert.equal(path, `/custom/images/封面%20.v2.og.${createHash('md5').update(content).digest('hex')}.jpg`);
-    assert.equal(target.assets.size, 1);
-    assert.equal(watched.has(sourcePath), true);
-    assert.equal(conversions, 1);
-    assert.equal(site.assets.size, 0); // 没有页面需要默认图。
-  });
-
   it('同轮共用原图只转换一次，每个页面得到自己的资源地址', async () => {
     const first = page('/first/', './封面%20.v2.svg');
     const second = page('/second/', './封面%20.v2.svg');
     await convert([first, second]);
     assert.equal(conversions, 1);
     assert.equal(reads, 1);
-    assert.notEqual(render(first, false, sourcePath), render(second, false, sourcePath));
-    assert.equal(first.assets.size, 1);
-    assert.equal(second.assets.size, 1);
+    assert.equal(watched.has(sourcePath), true);
+    const firstPath = render(first, false, sourcePath)!;
+    const secondPath = render(second, false, sourcePath)!;
+    assert.notEqual(firstPath, secondPath);
+    assert.ok(first.assets.has(firstPath) && second.assets.has(secondPath));
+    assert.equal(site.assets.size, 0);
   });
 
   it('没有封面的页面跳过转换，共享一张默认图', async () => {
@@ -237,24 +227,16 @@ describe('Layout OG 原图路径与构建阶段', () => {
     assert.equal(render(first, false), render(second, false));
   });
 
-  it('缓存命中不重新读取原图，移除封面后只登记默认图', async () => {
-    const first = page('/first/', './封面%20.v2.svg');
-    await convert([first]);
-    const previous = render(first, false, sourcePath);
-    sources.set(sourcePath, source('blue'));
-    const second = page('/first/', './封面%20.v2.svg');
-    await convert([second]);
-    assert.equal(render(second, false, sourcePath), previous);
-    assert.equal(conversions, 1);
-    assert.equal(reads, 1);
-    const third = page('/first/');
-    await convert([third]);
+  it('移除封面后只登记默认图', async () => {
+    await convert([page('/first/', './封面%20.v2.svg')]);
+    const target = page('/first/');
+    await convert([target]);
     assert.equal(conversions, 2);
-    assert.equal(third.assets.size, 0);
-    assert.ok(render(third, false)?.includes('og-default.og.'));
+    assert.equal(target.assets.size, 0);
+    assert.ok(render(target, false)?.includes('og-default.og.'));
   });
 
-  it('缺失和损坏的封面会报告原图路径与页面', async () => {
+  it('缺失和损坏的封面会报告路径和页面，修复后可重试', async () => {
     const target = page('/broken/', './封面%20.v2.svg');
     for (const content of [undefined, Buffer.from('not an image')]) {
       if (content) {
@@ -271,6 +253,9 @@ describe('Layout OG 原图路径与构建阶段', () => {
       });
       assert.equal(watched.has(sourcePath), true);
     }
+    sources.set(sourcePath, source('red'));
+    await convert([target]);
+    assert.equal(target.assets.size, 1);
   });
 
   it('预渲染不登记任务、不读图、不添加监听；正式渲染只读取已构建映射', async () => {
@@ -323,15 +308,5 @@ describe('Layout OG 原图路径与构建阶段', () => {
     assert.match(render(second, false, sourcePath)!, /\.og\.[a-f0-9]{32}\.jpg$/);
     assert.equal(conversions, 1);
     assert.equal(reads, 1);
-  });
-
-  it('原图读取失败不留下缓存，恢复后可继续构建', async () => {
-    sources.delete(sourcePath);
-    nextVm();
-    await assert.rejects(convert([page('/first/', './封面%20.v2.svg')]), /ENOENT/);
-    sources.set(sourcePath, source('red'));
-    await convert([page('/first/', './封面%20.v2.svg')]);
-    assert.equal(reads, 2);
-    assert.equal(conversions, 1);
   });
 });

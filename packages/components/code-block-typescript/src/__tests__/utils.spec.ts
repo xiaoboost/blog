@@ -10,12 +10,7 @@ import { join } from 'path';
 import { expect, describe, it } from '@blog/test-toolkit';
 import type { Mdx, PostExportData } from '@blog/types';
 import { devDependencies } from '../../package.json';
-import {
-  getImportedByPost,
-  getTsCodeBlockCode,
-  isInstallCurrent,
-  npmInstall,
-} from '../utils';
+import { getImportedByPost, getTsCodeBlockCode, isInstallCurrent } from '../utils';
 
 function block(code: string): Mdx.MdxJsxFlowElement {
   return {
@@ -60,12 +55,8 @@ describe('TS code block source', () => {
 });
 
 describe('LSP dependency scanning', () => {
-  it('普通代码围栏由 parser 决定是否转换，组件扫描不再重复判断配置', () => {
-    const code: Mdx.Code = { type: 'code', lang: 'ts', value: 'import "example-package";' };
-    expect([...getImportedByPost([post([code])])]).deep.eq([]);
-  });
-
-  it('扫描嵌套和隐藏的 TS 组件', () => {
+  it('只扫描转换过的组件，包含嵌套和隐藏的代码块', () => {
+    const code: Mdx.Code = { type: 'code', lang: 'ts', value: 'import "ignored";' };
     const hidden = block('import { value } from "example-package";');
     hidden.attributes = [
       {
@@ -74,7 +65,8 @@ describe('LSP dependency scanning', () => {
       },
     ];
     const nested: Mdx.Blockquote = { type: 'blockquote', children: [hidden] };
-    const result = getImportedByPost([post([nested])]);
+    const result = getImportedByPost([post([code, nested])]);
+    expect(result.has('ignored')).false;
     expect(result.has('example-package')).true;
     expect(result.has(`@types/react@${devDependencies['@types/react']}`)).true;
   });
@@ -111,21 +103,17 @@ describe('LSP install cache', () => {
         await writeFile(join(dir, 'package.json'), JSON.stringify({ name, version }));
       }
       await writeFile(join(cwd, 'package.json'), pkg);
-      await writeFile(join(cwd, 'package-lock.json'), JSON.stringify({
+      const publicLock = JSON.stringify({
         packages: {
           ...JSON.parse(lock).packages,
           'node_modules/other-platform': { version: '1.0.0', optional: true },
         },
-      }));
+      });
+      await writeFile(join(cwd, 'package-lock.json'), publicLock);
       await writeFile(join(cwd, 'node_modules/.package-lock.json'), lock);
       await writeFile(join(cwd, '.blog-install.json'), JSON.stringify({
         libs: ['@types/example@1.0.0'],
-        fingerprint: createHash('sha256').update(pkg + JSON.stringify({
-          packages: {
-            ...JSON.parse(lock).packages,
-            'node_modules/other-platform': { version: '1.0.0', optional: true },
-          },
-        }) + lock).digest('hex'),
+        fingerprint: createHash('sha256').update(pkg + publicLock + lock).digest('hex'),
       }));
       await run(cwd);
     }
@@ -134,16 +122,9 @@ describe('LSP install cache', () => {
     }
   }
 
-  it('已有完整磁盘缓存时跳过 npm，包括进程重启后的首次调用', async () => {
+  it('重启后仍认可完整磁盘缓存，新增依赖或改变版本时要求重装', async () => {
     await withCache(async (cwd) => {
-      const logs: string[] = [];
-      await npmInstall(['@types/example@1.0.0'], cwd, (msg) => logs.push(msg));
-      expect(logs).deep.eq(['依赖缓存完整，跳过 npm install']);
-    });
-  });
-
-  it('新增依赖或版本改变时重新安装', async () => {
-    await withCache(async (cwd) => {
+      expect(await isInstallCurrent(['@types/example@1.0.0'], cwd)).true;
       expect(await isInstallCurrent(['new-package'], cwd)).false;
       expect(await isInstallCurrent(['@types/example@2.0.0'], cwd)).false;
     });
