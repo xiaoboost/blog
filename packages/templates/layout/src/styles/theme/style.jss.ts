@@ -190,11 +190,11 @@ export default createThemeStylesByVars({
   // 链接
   // ═══════════════════════════════════════════════════════
   [LinkDefaultToken]: {
-    light: linkBase.alpha(0.6).toString(),
-    dark: Blue[300].alpha(0.7).toString(),
+    light: linkBase.toString(),
+    dark: Blue[300].toString(),
   },
   [LinkHoverToken]: {
-    light: linkBase.toString(),
+    light: linkBase.mix(Gray[700], 0.3).toString(),
     dark: Blue[200].toString(),
   },
 

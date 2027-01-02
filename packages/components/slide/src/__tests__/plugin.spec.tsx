@@ -30,18 +30,20 @@ describe('动画资源构建插件', () => {
       </Slide>, first);
     renderPage(<Slide><Section title="静态页" chapter>正文</Section></Slide>, second);
     expect(first.page.getBrowserConfig()).deep.eq({});
+    expect(first.page.data.post.config).deep.eq({});
 
     await callHook('beforeBuild', build);
-    const config = first.page.getBrowserConfig().slide!;
+    const config = first.page.data.post.config.slide!;
     expect(config.sections).length(2);
     expect(config.sections[0].steps).length(0);
     expect(config.sections[1].steps[0].actions[0].target).eq('last');
-    expect(second.page.getBrowserConfig().slide?.sections).deep.eq([{ title: '静态页', chapter: '静态页', steps: [] }]);
+    expect(first.page.getBrowserConfig().slide).deep.eq(config);
+    expect(second.page.data.post.config.slide?.sections).deep.eq([{ title: '静态页', chapter: '静态页', steps: [] }]);
     expect(first.page.getAssets()).length(0);
     expect(first.page.getPreScripts()).length(0);
 
     renderPage(page(null), { ...first, isPreBuild: false });
-    expect(first.page.getBrowserConfig().slide?.sections).length(2);
+    expect(first.page.data.post.config.slide?.sections).length(2);
   });
 
   it('拒绝同页第二个 Slide', () => {
@@ -75,6 +77,7 @@ describe('动画资源构建插件', () => {
     ), context)).not.throw();
     await rejects(() => callHook('beforeBuild', build), /引用.*无效/);
     expect(context.page.getBrowserConfig()).deep.eq({});
+    expect(context.page.data.post.config).deep.eq({});
 
     await callHook('afterReady', build);
     renderPage(page(<Player><Step><FadeIn target="fixed" /></Step></Player>), context);
@@ -90,8 +93,10 @@ describe('动画资源构建插件', () => {
     await callHook('beforeBuild', build);
     expect(context.page.getBrowserConfig().slide!.sections[0].steps[0].actions[0].target).eq('old');
     await callHook('afterReady', build);
+    expect(context.page.data.post.config.slide).eq(undefined);
     renderPage(<div>已删除 Slide</div>, context);
     await rejects(() => callHook('beforeBuild', build), /必须包含一个 Slide/);
+    expect(context.page.data.post.config.slide).eq(undefined);
   });
 
   it('普通文章不需要 Slide，也不附加幻灯片配置', async () => {
@@ -101,6 +106,7 @@ describe('动画资源构建插件', () => {
     await callHook('afterReady', build);
     renderPage(<div>文章</div>, context);
     await callHook('beforeBuild', build);
+    expect(context.page.data.post.config).deep.eq({});
     expect(context.page.getBrowserConfig()).deep.eq({});
   });
 });

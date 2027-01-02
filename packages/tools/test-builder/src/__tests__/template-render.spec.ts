@@ -135,6 +135,20 @@ describe('模板内部装配资源', () => {
     }
   });
 
+  it('首页按正文统计中英文字数，按渲染结果统计幻灯片页数', () => {
+    const html = assets.find((asset) => asset.path === '/index.html')!.content.toString();
+    const articles = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
+      .map(([, text]) => text);
+    expect(articles).length(2);
+    // 标题四个字，正文三个汉字、两个英文词、一组数字和一个行内代码词。
+    // 围栏代码与 MDX 表达式不参与统计。
+    expect(articles.find((text) => text.includes('普通文章模板测试'))).match(/>11 字</);
+    expect(articles.find((text) => text.includes('Slide 模板测试'))).match(/幻灯片.*?2 页/);
+    for (const article of articles) {
+      expect(article.match(/<time\b/g)).length(1);
+    }
+  });
+
   it('普通文章和 Slide 在内部消费编译后的资源，保留文章元数据且不重复引用', () => {
     expect(new Set([...posts.values()].map(({ template }) => template))).deep.eq(new Set(['post', 'slide']));
     for (const [path, post] of posts) {

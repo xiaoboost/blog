@@ -1,6 +1,7 @@
 import type { Root } from 'mdast';
 import type { FC } from 'react';
 
+import type { SlideConfig } from './slide';
 import type { TemplateResources } from './template';
 
 /** 文章原始数据 */
@@ -19,8 +20,6 @@ export interface PostMeta {
   pathname?: string;
   /** 是否启用目录 */
   toc?: boolean;
-  /** Slide 是否显示页码 */
-  showPageNumberInSlide?: boolean;
   /** 文章代码块是否默认启用类型提示与诊断 */
   lsp?: boolean;
   /** 是否可以被列表检索 */
@@ -65,8 +64,6 @@ export interface PostBasicData {
   ast: Root;
   /** 是否启用目录 */
   toc: boolean;
-  /** Slide 是否显示页码 */
-  showPageNumberInSlide: boolean;
   /** 文章代码块是否默认启用类型提示与诊断 */
   lsp: boolean;
   /** 文章模板 */
@@ -81,10 +78,20 @@ export interface PostData extends PostBasicData {
   content: string;
 }
 
+/** 解析和预渲染阶段收集的文章配置 */
+export interface PostConfig {
+  /** 普通文章解析时统计的正文字数 */
+  wordCount?: number;
+  /** 预渲染时收集的幻灯片配置 */
+  slide?: SlideConfig;
+}
+
 /** 文章导出数据 */
 export interface PostExportData {
   /** 文章数据 */
   data: PostBasicData;
+  /** 文章配置 */
+  config: PostConfig;
   /** 合并模板、组件和文章自身声明的资源 */
   resources: TemplateResources;
 }

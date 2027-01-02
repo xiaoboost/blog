@@ -7,7 +7,6 @@ const s = styles.classes;
 
 interface ToolbarProps {
   title: string;
-  showPageNumber: boolean;
 }
 
 function Icon({ path, size = 18 }: { path: string; size?: number }) {
@@ -52,7 +51,7 @@ export function ReadingHint() {
   );
 }
 
-export function Toolbar({ title, showPageNumber }: ToolbarProps) {
+export function Toolbar({ title }: ToolbarProps) {
   const { page } = useRenderContext();
   const titleFont = page.getFontBucket(PrimaryTitleFont.fontFamily);
 
@@ -95,20 +94,18 @@ export function Toolbar({ title, showPageNumber }: ToolbarProps) {
           >
             <Icon size={22} path="M20 12H4m7-7-7 7 7 7" />
           </button>
-          {showPageNumber && (
-            <span className={s.counter}>
-              <input
-                className={s.currentPage}
-                type="text"
-                inputMode="numeric"
-                enterKeyHint="go"
-                aria-label="当前页码，输入后按回车跳转"
-                title="输入页码，按回车跳转"
-              />
-              <span aria-hidden="true">/</span>
-              <span className={s.totalPages} />
-            </span>
-          )}
+          <span className={s.counter}>
+            <input
+              className={s.currentPage}
+              type="text"
+              inputMode="numeric"
+              enterKeyHint="go"
+              aria-label="当前页码，输入后按回车跳转"
+              title="输入页码，按回车跳转"
+            />
+            <span aria-hidden="true">/</span>
+            <span className={s.totalPages} />
+          </span>
           <button
             className={s.next}
             type="button"

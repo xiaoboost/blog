@@ -1,7 +1,7 @@
+import type { SlideMeta } from '@blog/types';
 import styles from '../toolbar/index.jss';
 import {
   type Entry,
-  type PageInfo,
   formatPage,
   pagePosition,
   seekTarget,
@@ -9,7 +9,7 @@ import {
 
 interface ProgressOptions {
   rail: HTMLElement;
-  pages: PageInfo[];
+  pages: SlideMeta['sections'];
   chapters: Entry[];
   jump: (index: number) => void;
   openMenu: () => void;

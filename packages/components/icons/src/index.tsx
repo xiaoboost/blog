@@ -11,4 +11,6 @@ export { Close } from './close';
 export { ArrowUpRight } from './arrow-up-right';
 export { Export } from './export';
 export { Play } from './play';
+export { OpenBook } from './open-book';
+export { SlideScreen } from './slide-screen';
 export { ProgressRing } from './progress-ring';

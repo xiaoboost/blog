@@ -13,6 +13,7 @@ function postPage(pathname: string, index = 1) {
     data: {
       post: {
         Component: () => null,
+        config: {},
         resources: defineResources(),
         data: {
           title: '同名文章',
@@ -27,7 +28,6 @@ function postPage(pathname: string, index = 1) {
           lsp: false,
           template: 'post',
           description: '',
-          showPageNumberInSlide: true,
           coverImage: null,
           ast: { type: 'root', children: [] },
         },

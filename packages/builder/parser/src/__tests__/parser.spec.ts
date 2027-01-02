@@ -19,6 +19,7 @@ describe('parser stages', () => {
     expect(code).not.contain('@blog/template-');
     expect(code).not.contain('export const resources');
     expect(code).not.contain('export const data');
+    expect(code).not.contain('export const config');
   });
 
   it('parse 只返回原始语法树，不转换组件或注入 import', async () => {

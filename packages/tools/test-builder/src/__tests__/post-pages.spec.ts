@@ -27,7 +27,6 @@ function createPost(options: {
     draft: options.draft ?? false,
     toc: false,
     lsp: false,
-    showPageNumberInSlide: true,
     coverImage: null,
     template: 'post',
     description: `${options.title} 的简介`,
@@ -90,6 +89,7 @@ async function buildPosts(posts: ReturnType<typeof createPost>[]) {
                   const data = ${JSON.stringify(posts)};
                   export default data.map((data) => ({
                     data,
+                    config: {},
                     Component: () => null,
                     resources: defineResources(),
                   }));

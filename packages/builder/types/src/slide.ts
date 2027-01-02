@@ -36,15 +36,24 @@ export interface StepConfig {
   actions: ActionConfig[];
 }
 
-export interface SectionConfig {
+/** 单页元数据，供目录和进度条使用。 */
+export interface SectionMeta {
   /** 进度条预览的页面标题。 */
   title?: string;
   /** 仅章节首页设置，值为目录中的显示名称。 */
   chapter?: string;
+}
+
+export interface SectionConfig extends SectionMeta {
   steps: StepConfig[];
 }
 
-/** PPT 配置 */
-export interface SlideConfig {
+/** 按放映顺序排列的页面，页数由 sections.length 得到。 */
+export interface SlideMeta {
+  readonly sections: readonly SectionMeta[];
+}
+
+/** 包含每页动画步骤的完整幻灯片配置。 */
+export interface SlideConfig extends SlideMeta {
   sections: SectionConfig[];
 }

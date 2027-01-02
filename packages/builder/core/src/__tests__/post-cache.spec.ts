@@ -39,6 +39,7 @@ function page(filePath: string, path: string, text: string, heading = '第一章
             children: [{ type: 'heading', children: [{ type: 'text', value: heading }] }],
           },
         },
+        config: {},
         resources: { getAssetReferences: () => [] },
       },
     },
@@ -47,7 +48,7 @@ function page(filePath: string, path: string, text: string, heading = '第一章
       { path: `/${path}/browser-config.js`, content: Buffer.from(text) },
       { path: `/${path}/font.woff2`, content: Buffer.from(text) },
     ],
-  } as unknown as IPage;
+  } as unknown as IPage<'post'>;
 }
 
 /** 复用 Builder 和 Runner，模拟每轮重建的运行时钩子和页面产物。 */
@@ -138,12 +139,26 @@ describe('PostCache 文章增量渲染', () => {
     const b = page(slide, 'books', '旧配置');
     assert.deepEqual((await run([], [a, b])).rendered, [a, b]);
     const updated = page(slide, 'books', '新配置');
+    updated.data.post.config.slide = {
+      sections: [
+        { title: '封面', steps: [] },
+        { title: '第二页', chapter: '第一章', steps: [{ duration: 100, actions: [] }] },
+      ],
+    };
     assert.deepEqual((await run([chapter, data], [a, updated])).rendered, [updated]);
+    const expected = structuredClone(updated.data.post.config);
+    updated.data.post.config.slide.sections[0].title = '写入后修改';
     const { rendered, output } = await run([article], [a, b]);
     assert.deepEqual(rendered, [a]);
+    assert.deepEqual(b.data.post.config, expected);
     const cached = output.filter((file) => file.path.startsWith('/books/'));
     assert.equal(cached.length, 3);
     assert.ok(cached.every((file) => file.content.toString() === '新配置'));
+
+    b.data.post.config.slide!.sections[0].title = '恢复后修改';
+    const next = page(slide, 'books', '幻灯片');
+    await run([article], [a, next]);
+    assert.deepEqual(next.data.post.config, expected);
   });
 
   it('公共组件、跨目录导入、锚点或入口变化走普通流程，清除已删除文章的产物', async () => {
