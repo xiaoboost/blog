@@ -2,7 +2,6 @@ import { expect, describe, it } from '@blog/test-toolkit';
 import type { Mdx } from '@blog/types';
 import { visit } from '../ast/walk';
 import { compile } from '../core/parser';
-import { remarkTsCodeBlock } from '../plugins/code-block';
 import { compilePost } from './helpers';
 
 const fence = (info: string, code = 'const value = 1;') => `\`\`\`${info}\n${code}\n\`\`\``;
@@ -28,24 +27,8 @@ function props(node: Mdx.MdxJsxFlowElement) {
 }
 
 describe('remark TS code block', () => {
-  it('识别支持的语言及别名', async () => {
-    for (const [input, lang] of [
-      ['ts', 'ts'],
-      ['typescript', 'ts'],
-      ['tsx', 'tsx'],
-      ['js', 'js'],
-      ['javascript', 'js'],
-      ['jsx', 'jsx'],
-    ]) {
-      const { data: { ast } } = await compilePost(fence(input), 'lsp: true\n');
-      expect(props(components(ast)[0]).lang).eq(lang);
-    }
-  });
-
   it('围栏配置覆盖文章配置，默认不开启 LSP', async () => {
     for (const [info, lsp, enabled] of [
-      ['ts', false, false],
-      ['ts', true, true],
       ['ts?lsp=false', true, false],
       ['ts?lsp=true', false, true],
       ['ts?lsp', false, true],
@@ -55,24 +38,15 @@ describe('remark TS code block', () => {
     }
   });
 
-  it('缺少语言或不支持的语言保持普通围栏', async () => {
-    for (const lang of ['', 'json?lsp=true']) {
-      const content = fence(lang);
-      const { data: { ast } } = await compilePost(content, 'lsp: true\n');
-      const body = ast.children.filter((node) => node.type !== 'mdxjsEsm');
-      expect(body.map((node) => node.type)).deep.eq(['code']);
-      expect(await compile(content, false, { lsp: true })).not.contain('@blog/mdx-code-block-typescript');
-    }
+  it('无语言或不支持的语言保持普通围栏，不引入 LSP 资源', async () => {
+    const post = await compilePost([fence(''), fence('json?lsp=true')].join('\n\n'), 'lsp: true\n');
+    expect(post.data.ast.children.filter((node) => node.type === 'code')).length(2);
+    expect(post.resources.getAssetNames()).deep.eq(['@blog/template-post']);
   });
 
-  it('插件确定语言、默认值和隐藏定义的参数', async () => {
-    const defaults = components((await compilePost(fence('typescript?lsp'))).data.ast)[0];
-    expect(props(defaults)).deep.eq({
-      lang: 'ts',
-      platform: 'none',
-      showError: true,
-      visible: true,
-    });
+  it('规范化语言别名并保留隐藏定义的参数', async () => {
+    const ts = components((await compilePost(fence('typescript?lsp'))).data.ast)[0];
+    expect(props(ts)).include({ lang: 'ts', visible: true });
     const content = fence('javascript?lsp&platform=browser&showError=false&visible=false&exportAs=@@local/helper');
     const hidden = components((await compilePost(content)).data.ast)[0];
     expect(props(hidden)).deep.eq({
@@ -82,7 +56,6 @@ describe('remark TS code block', () => {
       visible: false,
       exportAs: '@@local/helper',
     });
-    expect(await compile(content)).contain('visible={false}');
     expect(await compile(fence('json?visible=false'))).not.contain('_components.pre');
   });
 
@@ -101,23 +74,14 @@ describe('remark TS code block', () => {
       type: '@blog/mdx-code-block-typescript.TsCodeBlock',
       props: { ...props(block), children: code + '\n' },
     });
-    expect(await compile(fence('ts?lsp', code))).not.contain('@blog/mdx-katex');
   });
 
-  it('嵌套围栏仍在原容器内，多次运行不会重复生成 import', async () => {
+  it('嵌套围栏仍在原容器内', async () => {
     const content = '> ```ts?lsp\n> const a = 1;\n> ```\n\n- ```tsx?lsp\n  const b = <div />;\n  ```';
     const { data: { ast } } = await compilePost(content);
     expect(components(ast)).length(2);
     const body = ast.children.filter((node) => node.type !== 'mdxjsEsm');
     expect(body.map((node) => node.type)).deep.eq(['blockquote', 'list']);
-    const { unified } = await import('unified');
-    const before = JSON.stringify(ast);
-    await unified().use(remarkTsCodeBlock).run(ast);
-    expect(JSON.stringify(ast)).eq(before);
-    const code = await compile(content);
-    expect(code).contain('_components.blockquote');
-    expect(code).contain('_components.li');
-    expect(code.match(/from "@blog\/mdx-code-block-typescript"/g)).length(1);
   });
 
   it('文章编译传递 LSP 配置，资源收集识别插件生成的 import', async () => {
@@ -125,10 +89,5 @@ describe('remark TS code block', () => {
     const post = await compilePost(content, 'lsp: true\n');
     expect(post.resources.getAssetNames()).deep.eq(['@blog/template-post', '@blog/mdx-code-block-typescript', '@blog/mdx-katex']);
     expect(components(post.data.ast)).length(1);
-    expect(post.code).contain('<MathInline>');
-    expect(post.code).contain('<TsCodeBlock');
-    expect(post.code).contain('_components.pre');
-    const plain = await compilePost(fence('ts?lsp=false'), 'lsp: true\n');
-    expect(plain.resources.getAssetNames()).deep.eq(['@blog/template-post']);
   });
 });

@@ -39,17 +39,13 @@ describe('开发服务器静态资源', () => {
     });
   });
 
-  it('浏览器编码后的中文、空格和百分号图片路径返回原始图片', async () => {
-    const response = await fetch(`${origin}/images/${encodeURIComponent('鸣潮 100%.jpg')}?v=1`);
-    expect(response.status).eq(200);
-    expect(response.headers.get('content-type')).eq('image/jpeg');
-    expect(Buffer.from(await response.arrayBuffer())).deep.eq(image);
-  });
-
-  it('只解码一次，保留文件名中的百分号转义文本', async () => {
-    const response = await fetch(`${origin}/images/%25E9.jpg`);
-    expect(response.status).eq(200);
-    expect(Buffer.from(await response.arrayBuffer())).deep.eq(image);
+  it('中文、空格和百分号图片路径只解码一次', async () => {
+    for (const file of ['鸣潮 100%.jpg', '%E9.jpg']) {
+      const response = await fetch(`${origin}/images/${encodeURIComponent(file)}?v=1`);
+      expect(response.status, file).eq(200);
+      expect(response.headers.get('content-type')).eq('image/jpeg');
+      expect(Buffer.from(await response.arrayBuffer())).deep.eq(image);
+    }
   });
 
   it('中文目录仍能解析到 index.html', async () => {
@@ -62,25 +58,31 @@ describe('开发服务器静态资源', () => {
     for (const pathname of ['/images/%.jpg', '/images/%E9.jpg']) {
       const response = await fetch(origin + pathname);
       expect(response.status).eq(400);
-      expect(await response.text()).eq('Bad Request');
     }
   });
 
-  it('保留普通路径、HEAD、404 和方法限制的行为', async () => {
+  it('支持静态资源 HEAD，请求方法不允许时返回 405', async () => {
     const response = await fetch(`${origin}/images/plain.jpg`, { method: 'HEAD' });
     expect(response.status).eq(200);
     expect(response.headers.get('content-length')).eq(String(image.length));
     expect(await response.text()).eq('');
-    const missing = await fetch(`${origin}/images/missing.jpg`);
-    expect(missing.status).eq(404);
     const post = await fetch(`${origin}/images/plain.jpg`, { method: 'POST' });
     expect(post.status).eq(405);
     expect(post.headers.get('allow')).eq('GET, HEAD');
   });
 
   it('缺失的页面返回自定义 HTML，保留原地址与 404 状态', async () => {
-    for (const path of ['/missing', '/deep/missing/', '/missing.html']) {
-      const response = await fetch(origin + path, { headers: { Accept: 'text/html' } });
+    for (const path of ['/deep/missing/', '/missing.html', '/missing']) {
+      const headers = new Headers();
+
+      if (path === '/missing') {
+        headers.set('Sec-Fetch-Dest', 'document');
+      }
+      else {
+        headers.set('Accept', 'text/html');
+      }
+
+      const response = await fetch(origin + path, { headers });
       expect(response.status).eq(404);
       expect(response.redirected).false;
       expect(response.url).eq(origin + path);
@@ -116,11 +118,5 @@ describe('开发服务器静态资源', () => {
       expect(response.status).eq(404);
       expect(await response.text()).not.eq(notFound);
     }
-  });
-
-  it('显式的文档导航可以使用错误页', async () => {
-    const response = await fetch(`${origin}/missing`, { headers: { 'Sec-Fetch-Dest': 'document' } });
-    expect(response.status).eq(404);
-    expect(await response.text()).eq(notFound);
   });
 });

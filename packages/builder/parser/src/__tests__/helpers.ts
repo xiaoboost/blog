@@ -26,7 +26,7 @@ export async function compilePost(
       module: ModuleKind.CommonJS, jsx: JsxEmit.ReactJSX, target: ScriptTarget.ES2022,
     },
   }).outputText;
-  const exports = {} as PostExportData & { default: (props?: object) => unknown };
+  const exports = {} as Pick<PostExportData, 'data' | 'resources'> & { default: (props?: object) => unknown };
   const jsx = (type: string | ((props: object) => unknown), props: object): unknown => (
     typeof type === 'function' ? type(props) : { type, props }
   );

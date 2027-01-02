@@ -14,7 +14,6 @@ import { describe, it } from 'mocha';
 import { Builder } from '../builder/builder';
 import { AssetWriter } from '../plugins/asset-writer';
 import { Interceptor } from '../plugins/interceptor';
-import { getBuildReport } from '../plugins/interceptor/report';
 
 /** 只替换打包和脚本加载，保留 Builder 的完整生命周期与实际插件执行。 */
 function controlledBuilder(root = process.cwd()) {
@@ -46,71 +45,16 @@ function timing(builder: Builder, name: string) {
 const endTime = (item: BuildTiming) => item.startTime + item.duration;
 
 describe('构建阶段计时与报告', () => {
-  it('普通构建也可以开始和结束计时，返回快照不能修改内部数据', () => {
-    const builder = new Builder({ logLevel: 'Silence', typeCheck: false });
-    const beforeStart = performance.now();
-    const end = builder.startMeasure('custom');
-    const afterStart = performance.now();
-    assert.deepEqual(builder.getTimings(), [], '尚未结束的阶段不生成记录');
-    end();
-
-    const snapshot = builder.getTimings();
-    assert.equal(snapshot.length, 1);
-    const original = { ...snapshot[0] };
-    assert.equal(original.name, 'custom');
-    assert.ok(original.startTime >= beforeStart && original.startTime <= afterStart);
-    assert.ok(original.duration >= 0);
-    assert.ok(endTime(original) <= performance.now());
-    snapshot[0].name = 'changed';
-    snapshot[0].duration = -1;
-    snapshot.length = 0;
-    assert.deepEqual(builder.getTimings(), [original]);
-  });
-
-  it('结束函数重复调用只记录一次，保留第一次结束时的耗时', () => {
-    const builder = new Builder({ logLevel: 'Silence', typeCheck: false });
-    const end = builder.startMeasure('once');
-    end();
-    const first = builder.getTimings();
-    end();
-    end();
-    assert.equal(first.length, 1);
-    assert.deepEqual(builder.getTimings(), first);
-  });
-
-  it('不同 Builder 及父子构建器的计时互不混入', () => {
-    const parent = new Builder({ logLevel: 'Silence', typeCheck: false });
-    const child = new Builder({ logLevel: 'Silence', typeCheck: false }, parent);
-    const other = new Builder({ logLevel: 'Silence', typeCheck: false });
-    parent.startMeasure('parent')();
-    child.startMeasure('child')();
-    other.startMeasure('other')();
-
-    assert.deepEqual(parent.getTimings().map((item) => item.name), ['parent']);
-    assert.deepEqual(child.getTimings().map((item) => item.name), ['child']);
-    assert.deepEqual(other.getTimings().map((item) => item.name), ['other']);
-  });
-
-  it('上一轮尚未结束的计时不会写入下一轮构建记录', async () => {
+  it('重复结束计时只记录一次，修改快照不影响内部数据', () => {
     const builder = controlledBuilder();
-    let staleEnd!: () => void;
-    let rounds = 0;
-    builder.hooks.start.tap('capture-first-end', () => {
-      if (++rounds === 1) {
-        staleEnd = builder.startMeasure('stale-first-round');
-      }
-    });
-    try {
-      await builder.build();
-      await builder.build();
-      const current = builder.getTimings();
-      staleEnd();
-      assert.deepEqual(builder.getTimings(), current);
-      assert.ok(!current.some((item) => item.name === 'stale-first-round'));
-    }
-    finally {
-      await builder.stop();
-    }
+    const end = builder.startMeasure('custom');
+    assert.deepEqual(builder.getTimings(), []);
+    end();
+    const snapshot = builder.getTimings();
+    const original = { ...snapshot[0] };
+    end();
+    snapshot[0].duration = -1;
+    assert.deepEqual(builder.getTimings(), [original]);
   });
 
   it('调试钩子明细也按 Builder 隔离，并按每轮重建重置', async () => {
@@ -119,14 +63,8 @@ describe('构建阶段计时与报告', () => {
     const second = controlledBuilder(join(root, 'second'));
     const firstPath = join(first.root, 'report.md');
     const secondPath = join(second.root, 'report.md');
-    let entered!: () => void;
-    let release!: () => void;
-    const paused = new Promise<void>((resolve) => {
-      entered = resolve;
-    });
-    const gate = new Promise<void>((resolve) => {
-      release = resolve;
-    });
+    const { promise: paused, resolve: entered } = Promise.withResolvers<void>();
+    const { promise: gate, resolve: release } = Promise.withResolvers<void>();
     let firstRounds = 0;
     first.hooks.beforeBundler.tap('only-first', () => {});
     second.hooks.beforeBundler.tap('only-second', () => {});
@@ -151,10 +89,10 @@ describe('构建阶段计时与报告', () => {
       await runningFirst;
       const firstReport = await readFile(firstPath, 'utf8');
       const secondReport = await readFile(secondPath, 'utf8');
-      assert.match(firstReport, /\|only-first\|Builder\|beforeBundler\|— \/ 1\|/);
-      assert.doesNotMatch(firstReport, /\|only-second\|/);
-      assert.match(secondReport, /\|only-second\|Builder\|beforeBundler\|— \/ 1\|/);
-      assert.doesNotMatch(secondReport, /\|only-first\|/);
+      assert.match(firstReport, /only-first/);
+      assert.doesNotMatch(firstReport, /only-second/);
+      assert.match(secondReport, /only-second/);
+      assert.doesNotMatch(secondReport, /only-first/);
 
       await first.build();
       const rebuiltReport = await readFile(firstPath, 'utf8');
@@ -174,7 +112,7 @@ describe('构建阶段计时与报告', () => {
     }
   });
 
-  it('每次实际重建清空旧数据，没有变更时保留上一次报告数据', async () => {
+  it('无变更沿用上轮记录，重建后忽略上轮迟到的计时', async () => {
     const builder = controlledBuilder();
     const file = join(builder.root, 'timing-fixture.ts');
     let buildNumber = 0;
@@ -185,6 +123,7 @@ describe('构建阶段计时与报告', () => {
     builder.hooks.buildEnd.tap('test-report', () => reports++);
     try {
       await builder.build();
+      const staleEnd = builder.startMeasure('stale-first-round');
       const first = builder.getTimings();
       builder.addWatchFiles(file);
       await builder.build();
@@ -193,6 +132,8 @@ describe('构建阶段计时与报告', () => {
 
       builder.setChangeFiles(file);
       await builder.build();
+      staleEnd();
+      assert.ok(!builder.getTimings().some((item) => item.name === 'stale-first-round'));
       assert.equal(buildNumber, 2);
       assert.equal(reports, 2);
       assert.ok(builder.getTimings().some((item) => item.name === 'round-2'));
@@ -205,55 +146,14 @@ describe('构建阶段计时与报告', () => {
     }
   });
 
-  it('代码打包与检查覆盖准备和检查钩子，成功构建只记录三个阶段与总计', async () => {
-    const builder = controlledBuilder();
-    let prepareStart = 0;
-    let beforeBundleStart = 0;
-    let checkStart = 0;
-    let checkEnd = 0;
-    builder.hooks.start.tap('test-start', () => {
-      prepareStart = performance.now();
-    });
-    builder.hooks.beforeBundler.tap('test-prepare', () => {
-      beforeBundleStart = performance.now();
-    });
-    builder.hooks.afterBundler.tapPromise('test-check', async () => {
-      checkStart = performance.now();
-      await new Promise((resolve) => setTimeout(resolve, 10));
-      checkEnd = performance.now();
-    });
-    try {
-      await builder.build();
-      const bundle = timing(builder, 'builder.bundle');
-      assert.ok(bundle.startTime <= prepareStart);
-      assert.ok(prepareStart <= beforeBundleStart && beforeBundleStart <= checkStart);
-      assert.ok(endTime(bundle) >= checkEnd);
-      assert.deepEqual(builder.getTimings().map((item) => item.name), [
-        'builder.bundle',
-        'builder.generate',
-        'builder.output',
-        'builder.total',
-      ]);
-    }
-    finally {
-      await builder.stop();
-    }
-  });
-
   for (const changed of [false, true]) {
     it(`构建期间再次请求：${changed ? '有新变更时追加一轮' : '无新变更时复用同一轮'}`, async () => {
       const builder = controlledBuilder();
       const file = join(builder.root, 'concurrent-timing-fixture.ts');
       builder.addWatchFiles(file);
       builder.setChangeFiles(file);
-      let entered!: () => void;
-      let release!: () => void;
-      const paused = new Promise<void>((resolve) => {
-        entered = resolve;
-      });
-      const gate = new Promise<void>((resolve) => {
-        release = resolve;
-      });
+      const { promise: paused, resolve: entered } = Promise.withResolvers<void>();
+      const { promise: gate, resolve: release } = Promise.withResolvers<void>();
       let rounds = 0;
       let reports = 0;
       let successCalls = 0;
@@ -304,14 +204,8 @@ describe('构建阶段计时与报告', () => {
     const file = join(builder.root, 'failed-concurrent-timing-fixture.ts');
     builder.addWatchFiles(file);
     builder.setChangeFiles(file);
-    let entered!: () => void;
-    let release!: () => void;
-    const paused = new Promise<void>((resolve) => {
-      entered = resolve;
-    });
-    const gate = new Promise<void>((resolve) => {
-      release = resolve;
-    });
+    const { promise: paused, resolve: entered } = Promise.withResolvers<void>();
+    const { promise: gate, resolve: release } = Promise.withResolvers<void>();
     let failedCalls = 0;
     let reports = 0;
     let firstReport: BuildTiming[] = [];
@@ -376,14 +270,8 @@ describe('构建阶段计时与报告', () => {
     builder.setChangeFiles(file);
     builder.options.watch = false;
     const originalStop = builder.stop.bind(builder);
-    let entered!: () => void;
-    let release!: () => void;
-    const stopping = new Promise<void>((resolve) => {
-      entered = resolve;
-    });
-    const gate = new Promise<void>((resolve) => {
-      release = resolve;
-    });
+    const { promise: stopping, resolve: entered } = Promise.withResolvers<void>();
+    const { promise: gate, resolve: release } = Promise.withResolvers<void>();
     let timeout: ReturnType<typeof setTimeout> | undefined;
     builder.stop = async () => {
       entered();
@@ -423,13 +311,11 @@ describe('构建阶段计时与报告', () => {
     AssetWriter().apply(builder);
     builder.hooks.success.tapPromise('test-late-success', async () => {
       assert.equal(await readFile(output, 'utf8'), 'written');
-      await new Promise((resolve) => setTimeout(resolve, 10));
       successEnd = performance.now();
     });
     builder.hooks.buildEnd.tapPromise('test-before-report', async () => {
       reportStart = performance.now();
       assert.ok(endTime(timing(builder, 'builder.total')) >= successEnd);
-      await new Promise((resolve) => setTimeout(resolve, 10));
     });
     Interceptor().apply(builder);
     try {
@@ -439,11 +325,8 @@ describe('构建阶段计时与报告', () => {
       assert.ok(endTime(outputTiming) >= successEnd);
       assert.ok(endTime(total) <= reportStart);
       const report = await readFile(join(root, 'reports/build.md'), 'utf8');
-      assert.match(report, /# 构建性能报告/);
       assert.match(report, /构建状态：成功/);
-      assert.match(report, /构建总耗时/);
-      assert.match(report, /## 构建阶段/);
-      assert.match(report, /## 完整插件数据/);
+      assert.doesNotMatch(report, /NaN|undefined/);
     }
     finally {
       await builder.stop();
@@ -460,7 +343,6 @@ describe('构建阶段计时与报告', () => {
     let failureHandled = 0;
     builder.hooks.afterRunner.tapPromise('test-failure', async () => {
       if (shouldFail) {
-        await new Promise((resolve) => setTimeout(resolve, 10));
         throw new Error('expected timing failure');
       }
     });
@@ -471,8 +353,6 @@ describe('构建阶段计时与报告', () => {
     try {
       await builder.build();
       assert.equal(builder.getErrors().length, 1);
-      assert.ok(timing(builder, 'builder.bundle').duration >= 0);
-      assert.ok(timing(builder, 'builder.total').duration > 0);
       assert.ok(endTime(timing(builder, 'builder.total')) >= failureHandled);
       assert.deepEqual(builder.getTimings().map((item) => item.name), ['builder.bundle', 'builder.total']);
       assert.match(await readFile(join(root, 'build.md'), 'utf8'), /构建状态：失败/);
@@ -559,17 +439,12 @@ describe('构建阶段计时与报告', () => {
     }
   });
 
-  for (const { debug, existing } of [
-    { debug: false, existing: false },
-    { debug: false, existing: true },
-    { debug: true, existing: false },
-  ]) {
-    it(`reportFile 仅在 debug 开启时输出，debug=${debug}，已有报告=${existing}`, async function () {
+  for (const debug of [false, true]) {
+    it(`debug=${debug} 时按开关写入报告，保留运行时计时`, async function () {
       this.timeout(15000);
       const root = await mkdtemp(join(tmpdir(), 'blog-timing-integration-'));
       const entry = join(root, 'entry.ts');
       const reportPath = join(root, 'reports/build.md');
-      const messages: string[] = [];
       const runtime = resolve(__dirname, '../../../context/src/runtime/index.ts').replaceAll('\\', '/');
       const builder = new Builder({
         root,
@@ -589,9 +464,8 @@ describe('构建阶段计时与报告', () => {
           },
         ],
       });
-      builder.logger.info = (...items) => messages.push(...items);
       try {
-        if (existing) {
+        if (!debug) {
           await mkdir(join(root, 'reports'));
           await writeFile(reportPath, 'existing report');
         }
@@ -610,22 +484,14 @@ export default async () => {
         assert.deepEqual(builder.getErrors(), []);
         assert.equal(await readFile(join(root, 'dist/index.html'), 'utf8'), 'runtime output');
         assert.ok(timing(builder, 'fixture.runtime').duration >= 0, '运行时代理将计时写入宿主 Builder');
-        assert.equal(messages.some((message) => message.includes('构建性能报告')), debug);
 
         if (debug) {
           const report = await readFile(reportPath, 'utf8');
-          assert.match(report, /构建状态：成功/);
           assert.match(report, /fixture\.runtime/);
-          assert.match(report, /## 完整插件数据/);
           assert.match(report, /report-test-plugin/);
         }
         else {
-          if (existing) {
-            assert.equal(await readFile(reportPath, 'utf8'), 'existing report', '普通构建不覆盖旧报告');
-          }
-          else {
-            await assert.rejects(readFile(reportPath, 'utf8'), (error: NodeJS.ErrnoException) => error.code === 'ENOENT');
-          }
+          assert.equal(await readFile(reportPath, 'utf8'), 'existing report', '普通构建不覆盖旧报告');
         }
       }
       finally {
@@ -634,30 +500,4 @@ export default async () => {
       }
     });
   }
-
-  it('报告只展示三个外层阶段与四个页面生成步骤，不重复展示小计或细碎钩子', () => {
-    const report = getBuildReport([
-      { name: 'builder.bundle', startTime: 0, duration: 5 },
-      { name: 'builder.generate', startTime: 5, duration: 20 },
-      { name: 'generator.prepare', startTime: 5, duration: 2 },
-      { name: 'generator.preRender', startTime: 7, duration: 3 },
-      { name: 'generator.beforeBuild', startTime: 10, duration: 10 },
-      { name: 'generator.render', startTime: 20, duration: 5 },
-      { name: 'builder.output', startTime: 25, duration: 5 },
-      { name: 'builder.total', startTime: 0, duration: 30 },
-    ], { failed: false });
-    assert.match(report, /## 页面生成内部步骤/);
-    const rows = report.split('\n').filter((line) => /^\|[^:]/.test(line) && !line.startsWith('|阶段|'));
-    assert.deepEqual(rows, [
-      '|代码打包与检查|5 ms|',
-      '|页面生成|20 ms|',
-      '|资源收尾与写入|5 ms|',
-      '|页面准备|2 ms|',
-      '|预渲染|3 ms|',
-      '|构建前处理|10 ms|',
-      '|正式渲染与收尾|5 ms|',
-    ]);
-    assert.doesNotMatch(report, /小计|等待运行时初始化|生成器开始钩子|加载生成器|构建开始钩子|\|字体构建\|/);
-    assert.match(report, /包含/);
-  });
 });

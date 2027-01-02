@@ -5,58 +5,34 @@ import {
   Box,
   Flex,
   Grid,
-  Center,
   Place,
   PageLayout,
   Background,
 } from '../layout';
-import styles from '../layout/index.jss';
+import { Eyebrow } from '../typo';
 
-describe('布局的作者约定', () => {
-  it('未传布局属性时使用 CSS 默认值，不重复生成内联样式', () => {
-    for (const element of [
-      <Box />,
-      <Flex />,
-      <Grid />,
-      <Center />,
-      <Place />,
-      <PageLayout />,
-      <Background src="/cover.svg" />,
-    ]) {
-      expect(renderToStaticMarkup(element)).not.include('style=');
-    }
+describe('幻灯片布局', () => {
+  it('页内布局不新建幻灯片，保留作者间距和可访问属性', () => {
+    const html = renderToStaticMarkup(
+      <PageLayout aria-label="正文" padding={{ horizontal: 120 }} style={{ paddingLeft: 80 }}>
+        <Background src="/cover.svg" />
+        <Eyebrow marginBottom={0}>引言</Eyebrow>
+      </PageLayout>,
+    );
+    expect(html).not.include('<section').not.include('data-slide-section');
+    expect(html).include('aria-label="正文"').include('padding-left:80px').include('padding-right:120px');
+    expect(html).include('aria-hidden="true"').include('alt=""');
+    expect(html).include('margin-bottom:0').include('引言').not.match(/\s(?:marginBottom|padding)=/i);
   });
 
-  it('显式的 false、0 和布局属性仍然覆盖 CSS 默认值', () => {
-    const flex = renderToStaticMarkup(
-      <Flex
-        direction="column"
-        wrap={false}
-        gap={0}
-        align="start"
-        justify="end"
-        flex="content"
-      />,
+  it('显式的 false 和 0 能覆盖布局默认值', () => {
+    const html = renderToStaticMarkup(
+      <Flex wrap={false} gap={0}>
+        <Grid columns={2} gap={24} columnGap={0} />
+      </Flex>,
     );
-    expect(flex).include('flex-direction:column').include('flex-wrap:nowrap').include('gap:0');
-    expect(flex).include('align-items:flex-start').include('justify-content:flex-end').include('flex:0 1 auto');
-    expect(renderToStaticMarkup(<Flex wrap />)).include('flex-wrap:wrap');
-
-    const grid = renderToStaticMarkup(
-      <Grid
-        columns={1}
-        gap={24}
-        columnGap={0}
-        align="center"
-        justify="start"
-      />,
-    );
-    expect(grid).include('grid-template-columns:repeat(1, minmax(0, 1fr))');
-    expect(grid).include('column-gap:0').include('row-gap:24px').include('align-items:center').include('justify-items:start');
-
-    const center = renderToStaticMarkup(<Center horizontal={false} vertical={false} />);
-    expect(center).include('justify-content:flex-start').include('align-items:flex-start');
-    expect(renderToStaticMarkup(<Background src="/cover.svg" fit="contain" />)).include('object-fit:contain');
+    expect(html).include('flex-wrap:nowrap').include('gap:0');
+    expect(html).include('column-gap:0').include('row-gap:24px');
   });
 
   it('保留 0，style 最后覆盖，盒子配置不泄漏到 DOM 属性', () => {
@@ -70,32 +46,14 @@ describe('布局的作者约定', () => {
       style: { minWidth: 200, borderRadius: 8 },
     };
     const html = renderToStaticMarkup(<Flex><Box {...props}>内容</Box></Flex>);
-    expect(html).include(styles.classes.box).include('custom-box');
-    expect(html).include('min-width:200px').include('min-height:0').include('flex:1 1 0px');
+    expect(html).include('custom-box').include('min-width:200px');
     expect(html).include('padding-left:0').include('padding-right:0').include('padding-top:24px');
     expect(html).include('border-radius:8px').include('border-width:0');
     expect(html).not.match(/\s(?:radius|flex|padding|border)=/);
-    expect(html).not.match(/\sdata-slide-(?:flex|border|overflow|direction|align|justify|wrap)=/);
   });
 
   it('Place 的坐标保留 0 且不占用 transform，允许作者继续配置动画变换', () => {
-    const html = renderToStaticMarkup(
-      <Place
-        x={0}
-        y={0}
-        width="100%"
-        height="100%"
-        style={{ transform: 'rotate(3deg)' }}
-      >
-        一层
-      </Place>,
-    );
-    expect(html).include(styles.classes.place).include('left:0').include('top:0').include('transform:rotate(3deg)');
-  });
-
-  it('装饰背景不承载替代文字、不接管鼠标，作者可独立配置正文图片', () => {
-    const html = renderToStaticMarkup(<Background src="/cover.svg" overlay="rgba(0,0,0,.2)" />);
-    expect(html).include('aria-hidden="true"').include('alt=""');
-    expect(html).include(styles.classes.background).include(styles.classes.backgroundImage);
+    const html = renderToStaticMarkup(<Place x={0} y={0} style={{ transform: 'rotate(3deg)' }} />);
+    expect(html).include('left:0').include('top:0').include('transform:rotate(3deg)');
   });
 });

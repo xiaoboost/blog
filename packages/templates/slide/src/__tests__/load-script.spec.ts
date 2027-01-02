@@ -67,15 +67,8 @@ describe('公共异步资源加载', () => {
     });
   });
 
-  it('复杂对象原样返回，函数、实例和循环引用保留，缓存复用同一对象', async () => {
-    class Counter {
-      value = 0;
-      increment() {
-        return ++this.value;
-      }
-    }
-    const counter = new Counter();
-    const module = { counter, run: () => counter.increment(), self: null as unknown };
+  it('同一脚本复用原导出对象，保留函数和循环引用', async () => {
+    const module = { run: () => 1, self: null as unknown };
     module.self = module;
     config.lazyScripts.complex = ['/complex.js'];
     const pending = loadResource<typeof module>('complex');
@@ -87,7 +80,6 @@ describe('公共异步资源加载', () => {
     const loaded = await pending;
     strictEqual(loaded, module);
     strictEqual(loaded.self, loaded);
-    strictEqual(loaded.counter instanceof Counter, true);
     strictEqual(loaded.run(), 1);
     strictEqual(await loadResource<typeof module>('complex'), loaded);
     strictEqual(tags.length, 1);

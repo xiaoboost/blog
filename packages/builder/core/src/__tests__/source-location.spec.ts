@@ -149,18 +149,7 @@ describe('构建期源文件位置', function () {
     assert.equal((await loadAndTransform(builder, bundler.hooks, args('virtual', 'fixture'), {}))!.contents, 'export default __filename;');
   });
 
-  it('MDX 编译成 JSX 后仍指向原 MDX 文件', async () => {
-    const entry = join(root, 'post.mdx');
-    await writeFile(entry, '---\ntitle: Paths\ncreate: 2026-01-01\nupdate: 2026-01-01\n---\n\nexport const location = [__dirname, __filename, import.meta.url];\n\n# Paths');
-    const loaded = await loadAndTransform(builder, bundler.hooks, args(entry, 'mdx-loader'), {});
-    assert.equal(loaded!.loader, 'jsx');
-    assert.ok(String(loaded!.contents).includes(JSON.stringify(entry)));
-    assert.ok(String(loaded!.contents).includes(JSON.stringify(pathToFileURL(entry).href)));
-    const location = String(loaded!.contents).match(/export const location = (\[[^\n]+\]);/)![1];
-    assert.deepEqual(JSON.parse(location), [root, entry, pathToFileURL(entry).href]);
-  });
-
-  it('MDX 中连续字体块的 JSX 结束标签不干扰路径替换', async () => {
+  it('MDX 编译成 JSX 后导出和连续字体块仍指向原始文件', async () => {
     builder.options.mode = 'production';
     const entry = join(root, 'blocks.mdx');
     await writeFile(entry, [
@@ -170,13 +159,16 @@ describe('构建期源文件位置', function () {
       'update: 2026-01-01',
       '---',
       '',
+      'export const location = [__dirname, __filename, import.meta.url];',
+      '',
       ...Array.from({ length: 3 }, () => '<FontBlock baseDir={__dirname} src="../../../fonts/font.ttf">\n文字\n</FontBlock>\n\n正文\n'),
       '<Spacer /><FontBlock baseDir={__dirname} src="./font.ttf" />',
     ].join('\n'));
     const loaded = await loadAndTransform(builder, bundler.hooks, args(entry, 'mdx-loader'), {});
     const code = String(loaded!.contents);
-    const render = code.slice(code.indexOf('function _createMdxContent'));
-    const directories = [...render.matchAll(/baseDir=\{("(?:\\.|[^"\\])*")\}/g)]
+    const location = code.match(/export const location = (\[[^\n]+\]);/)![1];
+    assert.deepEqual(JSON.parse(location), [root, entry, pathToFileURL(entry).href]);
+    const directories = [...code.matchAll(/baseDir=\{("(?:\\.|[^"\\])*")\}/g)]
       .map((match) => JSON.parse(match[1]));
     assert.deepEqual(directories, Array(4).fill(root));
   });

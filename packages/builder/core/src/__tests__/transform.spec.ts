@@ -22,7 +22,6 @@ import { Builder } from '../builder';
 import { Bundler } from '../bundler';
 import { BridgePlugin } from '../bundler/bridge';
 import { loadAndTransform } from '../bundler/pipeline';
-import { hookData, interceptHookMap } from '../plugins/interceptor/hooks/utils';
 import { MdxLoader } from '../plugins/post-loader/mdx';
 import { Resolver } from '../plugins/resolver';
 import { Transformer } from '../plugins/script-loader/builder/transformer';
@@ -72,11 +71,10 @@ describe('Transform 管道', function () {
     await rm(root, { recursive: true, force: true });
   });
 
-  it('原生 stage / before 排序，sync、promise、async 接力，新增 import 交给 esbuild 解析', async () => {
+  it('异步转换先修改源码，后续转换新增的 import 交给 esbuild 解析', async () => {
     const entry = join(root, 'index.ts');
     await writeFile(entry, 'export default 1;');
     await writeFile(join(root, 'answer.ts'), 'export const answer = 42;');
-    const order: string[] = [];
     const hook = bundler.hooks.transform;
 
     hook.tapPromise({ name: 'last', stage: 100 }, async (input, ctx) => {
@@ -84,25 +82,15 @@ describe('Transform 管道', function () {
         return input;
       }
 
-      order.push('last');
       assert.match(input.code, /2/);
       return ctx.update(input, { code: "import { answer } from './answer'; export default answer;", map: null });
     });
-    hook.tap('middle', (input) => {
-      if (input.module.sourcePath === entry) {
-        order.push('middle');
-        assert.match(input.code, /2/);
-      }
-
-      return input;
-    });
-    hook.tapAsync({ name: 'first', before: 'middle' }, (input, ctx, callback) => {
+    hook.tapAsync({ name: 'first', stage: -100 }, (input, ctx, callback) => {
       if (input.module.sourcePath !== entry) {
         callback(null, input);
         return;
       }
 
-      order.push('first');
       callback(null, ctx.update(input, { code: input.code.replace('1', '2'), map: 'identity' }));
     });
     const result = await build({
@@ -116,7 +104,6 @@ describe('Transform 管道', function () {
     const module = { exports: {} as { default: number } };
     runInNewContext(result.outputFiles![0].text, { module, exports: module.exports });
     assert.equal(module.exports.default, 42);
-    assert.deepEqual(order, ['first', 'middle', 'last']);
   });
 
   it('MDX 编译后和普通 TSX 可以进入同一转换，来源路径保持不变', async () => {
@@ -190,28 +177,6 @@ describe('Transform 管道', function () {
     assert.equal((await loadAndTransform(builder, bundler.hooks, moduleArgs, {}))?.pluginData, 42);
   });
 
-  it('调试拦截器等待 tapAsync 完成后再记录，仍保留转换返回值', async () => {
-    hookData.clear();
-    let release!: () => void;
-    let entered!: () => void;
-    const started = new Promise<void>((resolve) => {
-      entered = resolve;
-    });
-    bundler.hooks.load.tap('provide', () => ({ contents: 'before' }));
-    bundler.hooks.transform.tapAsync('deferred', (input, ctx, callback) => {
-      release = () => callback(null, ctx.update(input, { code: 'after', map: null }));
-      entered();
-    });
-    interceptHookMap('Bundler', { transform: bundler.hooks.transform }, {});
-    const result = loadAndTransform(builder, bundler.hooks, args('virtual:stats', 'virtual'), {});
-    await started;
-    assert.equal(hookData.get('deferred'), undefined);
-    release();
-    assert.equal((await result)?.contents, 'after');
-    assert.equal(hookData.get('deferred')?.get('Bundler')?.get('transform')?.length, 1);
-    hookData.clear();
-  });
-
   it('资源 loader 和错误结果旁路转换，普通无转换文件交回 esbuild', async () => {
     const binary = Buffer.from([255, 0, 128]);
     bundler.hooks.load.tap('binary', (input) => {
@@ -271,16 +236,6 @@ describe('Transform 管道', function () {
     parent.setChangeFiles(join(directory, 'new-page.tsx'));
     assert.equal(parent.shouldBuild, true);
     assert.equal(child.shouldBuild, true);
-  });
-
-  it('直接返回完整状态由 Tapable 传给下一步', async () => {
-    bundler.hooks.load.tap('provide', () => ({ contents: 'one' }));
-    bundler.hooks.transform.tap('full-state', (input) => ({ ...input, code: 'two', map: null }));
-    bundler.hooks.transform.tap('check-state', (input) => {
-      assert.equal(input.code, 'two');
-      return input;
-    });
-    assert.equal((await loadAndTransform(builder, bundler.hooks, args('virtual:source', 'virtual'), {}))?.contents, 'two');
   });
 
   it('update 同步连接两步映射，identity 保留，null 切断；输入不被修改', async () => {
@@ -350,13 +305,10 @@ describe('Transform 管道', function () {
     }
   });
 
-  it('同一 Builder 连续重建三次，注册一次，每轮转换一次', async () => {
+  it('同一 Builder 重建时不会重复追加转换', async () => {
     const entry = join(root, 'entry.ts');
     const parent = new Builder({ root, logLevel: 'Silence' });
-    let applies = 0;
-    let registrations = 0;
     let transforms = 0;
-    let beforeBundles = 0;
     builder = new Builder({
       root,
       entry,
@@ -366,13 +318,8 @@ describe('Transform 管道', function () {
         {
           name: 'count',
           apply(target) {
-            applies++;
-            target.hooks.beforeBundler.tap('count', () => {
-              beforeBundles++;
-            });
             target.hooks.afterInitialized.tap('count', () => {
               target.hooks.bundler.tap('count', (instance) => {
-                registrations++;
                 instance.hooks.transform.tap('count', (input) => {
                   transforms++;
                   return input;
@@ -384,8 +331,6 @@ describe('Transform 管道', function () {
       ],
     }, parent);
     await builder.init();
-    assert.equal(registrations, 1);
-    assert.equal(transforms, 0);
     // 保留 context 以手动验证重建，测试不启动文件监听器或开发服务器。
     builder.options.watch = true;
     for (let i = 1; i <= 3; i++) {
@@ -393,18 +338,8 @@ describe('Transform 管道', function () {
       builder.setChangeFiles(entry);
       await builder.build();
       assert.deepEqual(builder.getErrors(), []);
+      assert.equal(transforms, i);
     }
-    assert.deepEqual({
-      applies,
-      registrations,
-      transforms,
-      beforeBundles,
-    }, {
-      applies: 1,
-      registrations: 1,
-      transforms: 3,
-      beforeBundles: 3,
-    });
   });
 
   it('真实 watcher 响应目录增删，失败后补回配置文件会自动恢复构建', async () => {

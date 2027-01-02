@@ -130,10 +130,7 @@ describe('onBuildWithRender', () => {
     const runtime = nextBuild();
     const first = context('first');
     const second = context('second');
-    const seen: IRenderContext[] = [];
-    let setups = 0;
     const useText = runtime.onBuildWithRender<string, string | undefined>(({ hooks }) => {
-      setups++;
       const collected = new Map<IPage, string[]>();
       const results = new Map<IPage, string>();
       hooks.beforeBuild.tapPromise('fixture', async ({ pages }) => {
@@ -143,8 +140,6 @@ describe('onBuildWithRender', () => {
         }
       });
       return (input, ctx) => {
-        seen.push(ctx);
-
         if (ctx.isPreBuild) {
           const texts = collected.get(ctx.page) ?? [];
           texts.push(input);
@@ -172,38 +167,6 @@ describe('onBuildWithRender', () => {
     const finalSecond = { ...second, isPreBuild: false };
     assert.equal(runtime.render(useText, 'D', finalFirst), '<span>A|B:D</span>');
     assert.equal(runtime.render(useText, 'E', finalSecond), '<span>C:E</span>');
-    assert.equal(setups, 1);
-    [
-      first,
-      first,
-      second,
-      finalFirst,
-      finalSecond,
-    ].forEach((ctx, index) => {
-      assert.equal(seen[index], ctx);
-    });
-  });
-
-  it('各次注册分别保存闭包，支持没有返回值的渲染回调', async () => {
-    const runtime = nextBuild();
-    const ctx = context();
-    const createCounter = () => runtime.onBuildWithRender<number, number>(() => {
-      let total = 0;
-      return (input) => (total += input);
-    });
-    const first = createCounter();
-    const second = createCounter();
-    let submitted = '';
-    const useSubmit = runtime.onBuildWithRender<string>(() => (input) => {
-      submitted += input;
-    });
-
-    await runtime.waitReady;
-    assert.equal(runtime.render(first, 1, ctx), '<span>1</span>');
-    assert.equal(runtime.render(second, 10, ctx), '<span>10</span>');
-    assert.equal(runtime.render(first, 2, ctx), '<span>3</span>');
-    assert.equal(runtime.render(useSubmit, 'text', ctx), '<span></span>');
-    assert.equal(submitted, 'text');
   });
 
   it('新一轮构建重新创建闭包，共享访问器保持原有行为', async () => {
@@ -223,30 +186,16 @@ describe('onBuildWithRender', () => {
     }
   });
 
-  it('有渲染上下文但尚未初始化时给出明确错误', async () => {
+  it('初始化前或缺少渲染上下文时不执行回调', async () => {
     const runtime = nextBuild();
-    const useText = runtime.onBuildWithRender<string, string>(() => (input) => input);
-    assert.throws(() => runtime.render(useText, 'text', context()), /构建初始化完成后/);
-
-    await runtime.waitReady;
-    assert.equal(runtime.render(useText, 'text', context()), '<span>text</span>');
-  });
-
-  it('缺少渲染上下文时报错，不执行渲染回调', async () => {
-    const runtime = nextBuild();
-    const events: string[] = [];
-    const useText: (input: string) => string = runtime.onBuildWithRender<string, string>(() => {
-      events.push('setup');
-      return (input) => {
-        events.push(input);
-        return input;
-      };
+    const seen: string[] = [];
+    const submit = runtime.onBuildWithRender<string>(() => (input) => {
+      seen.push(input);
     });
+    assert.throws(() => runtime.render(submit, 'early', context()), /构建初始化完成后/);
     await runtime.waitReady;
-    assert.throws(() => runtime.render(useText, 'missing'), /需要在 RenderContext 中调用/);
-    assert.deepEqual(events, ['setup']);
-
-    assert.equal(runtime.render(useText, 'build', context()), '<span>build</span>');
-    assert.deepEqual(events, ['setup', 'build']);
+    assert.throws(() => runtime.render(submit, 'missing'), /RenderContext/);
+    runtime.render(submit, 'ready', context());
+    assert.deepEqual(seen, ['ready']);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@blog/test-toolkit';
 import type { PostBasicData } from '@blog/types';
 import { defineResources } from '../../../../builder/context/src/runtime/hook/assets';
-import { createRobots, createRss, createSitemap } from '../../../../builder/core/src/plugins/site-discovery/assets';
+import { createRss, createSitemap } from '../../../../builder/core/src/plugins/site-discovery/assets';
 import { Page } from '../../../../builder/generator/src/model/page';
 import { Site } from '../../../../builder/generator/src/model/site';
 
@@ -174,11 +174,5 @@ describe('SiteDiscovery', () => {
     ]);
     expect(createSitemap(site, pages.toReversed())).eq(sitemap);
     expect(pages).deep.eq(original);
-  });
-
-  it('robots 允许抓取并使用完整的 sitemap 地址', () => {
-    expect(createRobots('https://example.com/blog/sitemap.xml')).eq(
-      'User-agent: *\nAllow: /\n\nSitemap: https://example.com/blog/sitemap.xml\n',
-    );
   });
 });

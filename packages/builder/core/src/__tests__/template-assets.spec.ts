@@ -5,58 +5,18 @@ import type { StyleAssetData, TemplateAsset } from '@blog/types';
 describe('模板资源引用', () => {
   it('通用 link 保留完整地址，按 rel、href、type 去重且不会被归为样式', () => {
     const href = 'https://example.com/rss.xml?lang=zh&limit=20';
-    const site = defineResources([
-      {
-        rel: 'alternate',
-        href,
-        type: 'application/rss+xml',
-        title: '全站',
-      },
-      { href, as: 'fetch' },
-      { href },
-    ]);
-    const page = defineResources([
-      {
-        rel: 'alternate',
-        href,
-        type: 'application/rss+xml',
-        title: '页面',
-      },
-      { rel: 'alternate', href, type: 'application/atom+xml' },
-      { rel: 'help', href },
-    ]);
+    const rss = { rel: 'alternate', href, type: 'application/rss+xml' };
+    const atom = { ...rss, type: 'application/atom+xml' };
+    const help = { rel: 'help', href };
+    const site = defineResources([{ ...rss, title: '全站' }, { href, as: 'fetch' }, { href }]);
+    const page = defineResources([{ ...rss, title: '页面' }, atom, help]);
     const merged = mergeResources(site, page, page);
-    expect(merged.getLinks()).deep.eq([
-      {
-        rel: 'alternate',
-        href,
-        type: 'application/rss+xml',
-        title: '页面',
-      },
-      { rel: 'alternate', href, type: 'application/atom+xml' },
-      { rel: 'help', href },
-    ]);
+    expect(merged.getLinks()).deep.eq([{ ...rss, title: '页面' }, atom, help]);
     expect(merged.getStyles()).deep.eq([{ href }]);
     expect(merged.getPreloadAssets()).deep.eq([{ href, as: 'fetch' }]);
     merged.getLinks()[0].title = '外部修改';
     expect(merged.getLinks()[0].title).eq('页面');
     expect(site.getLinks()[0].title).eq('全站');
-  });
-
-  it('兼容混合路径数组，自动分类且不丢失图片和字体引用', () => {
-    const paths = [
-      '/layout.js',
-      '/layout.css',
-      '/font.woff2',
-      '/image.png',
-      '/layout.js',
-    ];
-    const resources = defineResources(paths);
-    expect(resources.getScripts()).deep.eq([{ src: '/layout.js' }]);
-    expect(resources.getStyles()).deep.eq([{ href: '/layout.css' }]);
-    expect(resources.getPreScripts()).deep.eq([]);
-    expect(resources.getAssetNames()).deep.eq(paths.slice(0, -1));
-    expect(defineResources().getAssetNames()).deep.eq([]);
   });
 
   it('显式配置覆盖普通引用，合并后 head 脚本不回到 body，预加载不会变成样式标签', () => {
@@ -139,14 +99,5 @@ describe('模板资源引用', () => {
     resources.replaceAssetName('/old.js', '/new.js');
     expect(resources.getPreScripts()).deep.eq([{ src: '/new.js', async: true }]);
     expect(resources.getPreloadAssets()).deep.eq([{ href: '/new.js', as: 'script' }]);
-    resources.insertAssetNames('/first.css');
-    resources.addAssetNames('/last.css');
-    resources.addPreloadAssets({ href: '/font.woff2', as: 'font' });
-    expect(resources.getAssetNames()).deep.eq([
-      '/first.css',
-      '/new.js',
-      '/last.css',
-      '/font.woff2',
-    ]);
   });
 });

@@ -17,6 +17,7 @@ async function main() {
     mode,
     watch,
     hmr: watch,
+    defined: { CUSTOM: '"yes"', 'process.env.NODE_ENV': '"custom"' },
     debug: command.endsWith(':debug'),
     port: 0,
     logLevel: 'Silence',
@@ -27,6 +28,7 @@ async function main() {
   assert.equal(process.env.NODE_ENV, previous);
   assert.equal(builder.options.defined['process.env.NODE_ENV'], JSON.stringify(mode));
   assert.equal(builder.options.defined['process.env.HMR'], String(watch));
+  assert.equal(builder.options.defined.CUSTOM, '"yes"');
 
   const load = createRequire(builder.options.entry);
   const React = load('react');
