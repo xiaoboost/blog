@@ -70,8 +70,11 @@ export const FontMono = /* @__PURE__ */ [
 export const mainWidth = 900;
 /** 文章主体和顶栏的空隙高度 */
 export const headerBodyMargin = 20;
+// 每个模板字符串单独用纯函数调用包裹，便于 esbuild 移除未使用的媒体查询。
+/** 移动端判断，供 matchMedia 使用 */
+export const mediaPhoneQuery: string = /* @__PURE__ */ (() => `only screen and (max-width: ${mainWidth}px)`)();
 /** 移动端判断 */
-export const mediaPhone: string = /* @__PURE__ */ (() => `@media only screen and (max-width: ${mainWidth}px)`)();
+export const mediaPhone: string = /* @__PURE__ */ (() => `@media ${mediaPhoneQuery}`)();
 /** PC 端判断 */
 export const mediaPc: string = /* @__PURE__ */ (() => `@media only screen and (min-width: ${mainWidth}px)`)();
 /** 暗色模式 */

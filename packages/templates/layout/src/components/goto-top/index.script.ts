@@ -1,71 +1,80 @@
 import { ModuleLoader } from '@blog/context/web';
-import { fadeIn, fadeOut, getCurrentScriptSrc } from '@blog/web';
-import { supportsPassive } from '@xiao-ai/utils/web';
-import { scrollTopLimit, fadeTime } from './constant';
+import { mediaPhoneQuery } from '@blog/styles/common';
+import { getCurrentScriptSrc } from '@blog/web';
+import { scrollTopLimit, revealDistance, idleDelay } from './constant';
 
 import styles from './index.jss';
 
 function active() {
-  let btn = document.body.querySelector<HTMLElement>(`.${styles.classes.gotoTop}`);
-  let body = btn?.parentElement;
+  const container = document.body.querySelector<HTMLElement>(`.${styles.classes.gotoTop}`);
 
-  if (!btn || !body) {
-    return () => {
-      btn = null;
-      body = null;
-    };
+  if (!container) {
+    return () => {};
   }
 
-  const options: AddEventListenerOptions | boolean = !supportsPassive
-    ? false
-    : {
-      passive: true,
-      capture: false,
-    };
+  const phone = window.matchMedia(mediaPhoneQuery);
+  const events = new AbortController();
+  const { signal } = events;
+  let origin = window.scrollY;
+  let timer = 0;
 
-  let inScrollTop = false;
-
-  const scrollEvent = () => {
-    if (!btn) {
-      return;
+  // 宽屏越过阈值后始终显示，切换屏幕宽度时重置手机端的滚动方向。
+  const reset = () => {
+    window.clearTimeout(timer);
+    origin = window.scrollY;
+    container.toggleAttribute('inert', phone.matches || origin <= scrollTopLimit);
+  };
+  const hide = () => {
+    if (!container.inert && !container.matches(':focus-within')) {
+      container.inert = true;
     }
+  };
 
+  const onScroll = () => {
     const top = window.scrollY;
 
-    if (top > scrollTopLimit) {
-      fadeIn(btn, fadeTime);
-    }
-    else {
-      fadeOut(btn, fadeTime);
-      inScrollTop = false;
-    }
-  };
-  const clickBtn = (event: MouseEvent) => {
-    if (inScrollTop) {
+    if (!phone.matches || top <= scrollTopLimit) {
+      reset();
       return;
     }
 
-    inScrollTop = true;
-    event.preventDefault();
+    if (top > origin) {
+      origin = top;
+      hide();
+      return;
+    }
 
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    if (container.inert) {
+      if (origin - top < revealDistance) {
+        return;
+      }
+
+      container.inert = false;
+    }
+
+    origin = top;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(hide, idleDelay);
   };
 
-  // 初始化
-  scrollEvent();
-
-  window.addEventListener('scroll', scrollEvent, options);
-  btn.addEventListener('click', clickBtn);
+  reset();
+  phone.addEventListener('change', reset, { signal });
+  window.addEventListener('scroll', onScroll, { passive: true, signal });
+  container.addEventListener('focusout', () => {
+    if (phone.matches) {
+      hide();
+    }
+  }, { signal });
+  container.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }, { signal });
 
   return () => {
-    window.removeEventListener('scroll', scrollEvent, options);
-    btn?.removeEventListener('click', clickBtn);
-
-    btn = null;
-    body = null;
+    events.abort();
+    window.clearTimeout(timer);
   };
 }
 
